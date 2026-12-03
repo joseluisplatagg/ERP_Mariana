@@ -200,12 +200,28 @@ Listo cuando: creo un usuario, le asigno un rol y al iniciar sesión ve solo lo 
 
 ## Sesión 4: expedientes, inicio y limpieza
 
-- [ ] `/employeeFiles`: empleados reales (hoy muestra una tabla de roles médicos).
-- [ ] Inicio: quitar `useQuery({ queryFn: useLogin })` y las cifras fijas.
-- [ ] Registrar el icono `xmark` que falta en el botón del menú.
-- [ ] `GenericTable`: botones configurables; inactivar en vez de eliminar.
-- [ ] `/providersSettings` y `/priceServicesSettings`: dirigir a los catálogos correspondientes.
-- [ ] Corregir los errores de lint restantes.
+- [x] `/employeeFiles`: empleados reales. Ya estaba conectada al catálogo `employees` desde la sesión 1; aquí se verificó contra la API.
+- [x] Inicio: el `useQuery({ queryFn: useLogin })` ya no existía. Las cifras 12 y 10 salen de `GET /employees/registration-summary` (`nomina.ver`); sin ese permiso se muestra el total de empleados activos (`catalogos.ver`). El monto fijo de nómina se quitó.
+- [x] Icono `xmark` del botón del menú: ya estaba importado desde la sesión 1; se verificó en el navegador.
+- [ ] `GenericTable`: botones configurables; inactivar en vez de eliminar. No se tocó (fuera del prompt) y hoy ninguna pantalla lo usa: decidir si se borra.
+- [x] `/providersSettings` redirige a `/catalogs/suppliers`; `/priceServicesSettings` enlaza a categorías, servicios, paquetes, listas y precios.
+- [x] Errores de lint: `npx eslint src` pasa.
+- [x] Datos de otro giro: se quitó la sección de paciente en Registro (el envío sigue igual, solo escribe en consola) y se borraron archivos sin uso de otro proyecto (`App.jsx`, `App.css`, `Jobs`, `Skills`, `CardOpinion`, `Email`, `Title`) y el import de `devicon`.
+
+**Probado (03-dic-2026):** `npx eslint src`, `vite build` y navegador contra la API en el commit `de4f0a6` (copia sin cambios locales) con una base PostgreSQL desechable. Inicio como administrador (1 con alta, 3 sin alta) y como Ventas (4 activos); `/employeeFiles` (listado); redirección de proveedores; enlaces de servicios y precios; botón del menú; Registro; inicio a 375 px emulado; sin errores en consola.
+**No probado:** la base de datos habitual, un teléfono físico, alta y edición de empleados desde `/employeeFiles`, un usuario sin `catalogos.ver`, el mensaje de error del inicio con la API caída y el envío del formulario de Registro.
+
+### Falta en el backend
+
+1. Total de nómina por periodo, para volver a mostrar el monto en el inicio.
+2. `registration-summary` solo cuenta empleados con relación laboral vigente; falta informar cuántos activos no tienen ninguna.
+3. Documentos del expediente (adjuntos por empleado): no vi endpoint.
+
+### Pendiente de decidir
+
+- `/employeeFiles` sigue pidiendo `catalogos.ver`, así que Ventas y Lavador pueden verla.
+- La pantalla de mantenimiento conserva textos fijos (módulo de Finanzas, `soporte@tuempresa.com`, "menos de 15 minutos").
+- Quitar de `package.json` las dependencias que quedaron sin uso (`devicon`, `aos`).
 
 ```text
 Sesión 4: expedientes, inicio y limpieza.

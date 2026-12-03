@@ -1,7 +1,4 @@
-// ui elements
-import Title from "./Title";
-
-export default function Hero({ title, image, className = "" }) {
+export default function Hero({ title }) {
   return (
     <div className="relative w-full min-h-50 flex flex-col items-center justify-center  overflow-hidden 
                       bg-linear-to-r from-emerald-950 via-emerald-800 to-cyan-700 text-white select-none

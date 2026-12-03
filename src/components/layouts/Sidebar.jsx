@@ -30,7 +30,7 @@ export function Sidebar({ isOpen, setIsOpen }) {
       label: ' Recursos Humanos', 
       isDropdown: true,
       submenu: [
-        { to: '/employeeFiles', label: ' Expendiente de Empleados', icon: faAddressBook},
+        { to: '/employeeFiles', label: ' Expediente de Empleados', icon: faAddressBook},
         { to: '/employeeAttendence', label: ' Tiempos y Asistencia', icon: faStopwatch },
         { to: '/payrollCalculate', label: ' Cálculo de Nómina', icon: faMoneyBill1Wave },
         { to: '/benefits', label: ' Beneficios y Prestaciones', icon: faPersonCirclePlus },

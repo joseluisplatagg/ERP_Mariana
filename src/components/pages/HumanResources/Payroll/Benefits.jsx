@@ -29,7 +29,7 @@ const Benefits = () =>{
   const [isPendingFilter, startTransition] = useTransition();
 
   // React v19 useActionState para gestionar el guardado y recálculo fiscal de fondo
-  const [formState, formAction, isUpdating] = useActionState(async (prevState, formData) => {
+  const [, formAction, isUpdating] = useActionState(async (prevState, formData) => {
     const result = await updateBenefitStatusAction(prevState, formData);
     if (result.success) {
       setBenefits((prev) =>
