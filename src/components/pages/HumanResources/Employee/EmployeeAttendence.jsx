@@ -13,8 +13,7 @@ const EmployeeAttendence = () => {
   const user = useQuery({ queryKey: ['current-user'], queryFn: getUserState, staleTime: 5 * 60 * 1000, retry: false })
 
   // La API valida los permisos; aquí solo se ocultan las acciones no permitidas.
-  // TEMPORAL-SIN-BACKEND: si no se puede consultar el usuario, se muestra todo para revisar la pantalla.
-  const can = (permission) => (user.data ? user.data.permissions.includes(permission) : user.isError)
+  const can = (permission) => Boolean(user.data?.permissions.includes(permission))
   const supervisor = can('nomina.ver')
 
   return (

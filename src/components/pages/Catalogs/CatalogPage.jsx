@@ -66,9 +66,7 @@ export default function CatalogPage({ definition }) {
   })
   const user = useQuery({ queryKey: ['current-user'], queryFn: getUserState, staleTime: 5 * 60 * 1000 })
   // La API valida los permisos; aquí solo se ocultan las acciones no permitidas.
-  // TEMPORAL-SIN-BACKEND: se muestran todas las acciones para revisar la pantalla.
-  // const can = (verb) => !isReadOnly && Boolean(user.data?.permissions.includes(`${definition.module}.${verb}`))
-  const can = () => !isReadOnly
+  const can = (verb) => !isReadOnly && Boolean(user.data?.permissions.includes(`${definition.module}.${verb}`))
 
   const ownerField = definition.fields.find((field) => field.name === definition.owner)
   const owners = useQuery({
