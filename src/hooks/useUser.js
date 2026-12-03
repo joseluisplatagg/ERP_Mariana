@@ -1,10 +1,6 @@
-import { useQuery } from "@tanstack/react-query";
-import { getUserState } from "../api/auth";
+import { useQuery } from '@tanstack/react-query';
+import { userStateQuery } from '../api/auth';
 
-export default function useUser(){
-    return useQuery({
-        queryKey:['current-user'],
-        queryFn:getUserState,
-        staleTime: 1000 * 60 * 5
-    });
+export default function useUser() {
+  return useQuery(userStateQuery);
 }

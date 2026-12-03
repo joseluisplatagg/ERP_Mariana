@@ -1,3 +1,4 @@
+import { faFloppyDisk, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { useState, useMemo } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faHouse, faCalendarDays, faCalendarCheck, faGears, faGear
@@ -214,6 +215,7 @@ const UsersSettings = () => {
                     onClick={() => setEsEdicion(false)}
                     className='flex-1 py-2 px-3 border border-gray-200 text-gray-500 hover:bg-gray-50 rounded-xl text-xs font-bold transition-colors cursor-pointer text-center'
                   >
+                    <FontAwesomeIcon className='mr-1.5' icon={faXmark} />
                     Cancelar
                   </button>
                   <button 
@@ -223,6 +225,7 @@ const UsersSettings = () => {
                     }}
                     className='flex-1 bg-emerald-900 hover:bg-emerald-800 text-white py-2 px-3 rounded-xl text-xs font-bold shadow-xs transition-colors cursor-pointer text-center'
                   >
+                    <FontAwesomeIcon className='mr-1.5' icon={faFloppyDisk} />
                     Guardar
                   </button>
                 </div>

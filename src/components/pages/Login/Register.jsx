@@ -1,3 +1,4 @@
+import { faRightToBracket, faUserPlus } from '@fortawesome/free-solid-svg-icons'
 import React, { useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -131,6 +132,7 @@ export default function Register() {
         type='submit' 
         disabled={isLoading}
       >
+        <FontAwesomeIcon className='mr-1.5' icon={faUserPlus} />
         {isLoading ? 'Registrando...' : 'Finalizar Registro'}
       </button>
 
@@ -143,6 +145,7 @@ export default function Register() {
             onClick={() => navigate({ to: '/login' })}
             className='font-bold text-emerald-900 hover:text-emerald-900 hover:underline bg-transparent border-none cursor-pointer focus:outline-none p-0 inline-block'
           >
+            <FontAwesomeIcon className='mr-1.5' icon={faRightToBracket} />
             Inicia sesión
           </button>
         </p>

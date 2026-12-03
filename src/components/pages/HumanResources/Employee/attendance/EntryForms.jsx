@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faFloppyDisk, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { useState } from 'react'
 import { timeEntryApi } from '../../../../../api/timeEntries'
 import { toIso, toLocalInput } from './time'
@@ -9,8 +11,8 @@ function Frame({ title, saving, onSubmit, onCancel, children }) {
       <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider">{title}</h3>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">{children}</div>
       <div className="flex gap-3">
-        <button type="submit" disabled={saving} className={primary}>{saving ? 'Guardando…' : 'Guardar'}</button>
-        <button type="button" onClick={onCancel} className={secondary}>Cancelar</button>
+        <button type="submit" disabled={saving} className={primary}><FontAwesomeIcon className='mr-1.5' icon={faFloppyDisk} />{saving ? 'Guardando…' : 'Guardar'}</button>
+        <button type="button" onClick={onCancel} className={secondary}><FontAwesomeIcon className='mr-1.5' icon={faXmark} />Cancelar</button>
       </div>
     </form>
   )
@@ -31,18 +33,24 @@ function useValues(initial) {
   return [values, bind]
 }
 
-/** Captura de supervisor. La salida es opcional: sin ella la jornada queda abierta. */
+/**
+ * Captura de supervisor. Con salida se guarda la jornada completa, que puede ser de un día anterior a otros
+ * ya registrados. Sin salida queda abierta, y la API solo la admite si no hay registros posteriores.
+ */
 export function CaptureForm({ employeeId, ...frame }) {
-  const [values, bind] = useValues({ start: '', end: '', breakMinutes: '0', location: '' })
+  const [values, bind] = useValues({ start: '', end: '', breakMinutes: '0', location: '', reason: '' })
 
-  const run = async () => {
-    const entry = await timeEntryApi.clockIn({ employeeId, time: toIso(values.start), location: values.location || null })
-    if (!values.end) return entry
-    try {
-      return await timeEntryApi.clockOut(entry.id, { time: toIso(values.end), breakMinutes: Number(values.breakMinutes) })
-    } catch (error) {
-      throw new Error(`La entrada quedó registrada, pero la salida no: ${error.message} Ciérrela desde la tabla.`)
-    }
+  const run = () => {
+    const location = values.location || null
+    if (!values.end) return timeEntryApi.clockIn({ employeeId, time: toIso(values.start), location })
+    return timeEntryApi.capture({
+      employeeId,
+      clockIn: toIso(values.start),
+      clockOut: toIso(values.end),
+      breakMinutes: Number(values.breakMinutes),
+      reason: values.reason,
+      location,
+    })
   }
 
   return (
@@ -51,6 +59,7 @@ export function CaptureForm({ employeeId, ...frame }) {
       <Field title="Salida (opcional)" type="datetime-local" {...bind('end')} />
       <Field title="Descanso (minutos)" type="number" min="0" step="1" disabled={!values.end} {...bind('breakMinutes')} />
       <Field title="Ubicación (opcional)" maxLength={200} {...bind('location')} />
+      <Field title="Motivo" required={Boolean(values.end)} disabled={!values.end} maxLength={300} {...bind('reason')} />
     </Frame>
   )
 }

@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faHouse, faMoneyBill1Wave, faStopwatch, faCarCrash
@@ -7,11 +8,17 @@ import { faHouse, faMoneyBill1Wave, faStopwatch, faCarCrash
   ,faSackDollar, faFilterCircleDollar, faClock, faChartLine, faReceipt,
   faCirclePlus, faBoxesStacked ,faCashRegister, faList
 } from '@fortawesome/free-solid-svg-icons';
+import { canOpen } from '../../access/permissions'
 import { logout } from '../../api/auth'
+import useUser from '../../hooks/useUser'
 import logoImg from '../../../public/pasion.gif'
 
 export function Sidebar({ isOpen, setIsOpen }) {
   const navigate = useNavigate()
+  const queryClient = useQueryClient()
+  const permissions = useUser().data?.permissions
+  // En teléfono el menú tapa la pantalla: se cierra al elegir una opción.
+  const closeOnMobile = () => { if (window.innerWidth < 768) setIsOpen(false) }
   
   // Estado para controlar qué dropdown está abierto de manera independiente
   const [openDropdowns, setOpenDropdowns] = useState({})
@@ -25,8 +32,8 @@ export function Sidebar({ isOpen, setIsOpen }) {
       submenu: [
         { to: '/employeeFiles', label: ' Expendiente de Empleados', icon: faAddressBook},
         { to: '/employeeAttendence', label: ' Tiempos y Asistencia', icon: faStopwatch },
-        { to: '/payrollCalculate', label: ' Calcúlo de Nómina REQUIRED', icon: faMoneyBill1Wave },
-        { to: '/benefits', label: '  Beneficios y Prestaciones*', icon: faPersonCirclePlus },
+        { to: '/payrollCalculate', label: ' Cálculo de Nómina', icon: faMoneyBill1Wave },
+        { to: '/benefits', label: ' Beneficios y Prestaciones', icon: faPersonCirclePlus },
       ]
     },
     { 
@@ -34,7 +41,7 @@ export function Sidebar({ isOpen, setIsOpen }) {
       isDropdown: true,
       submenu: [
         { to: '/accountingModule', label: ' Contabilidad General', icon: faFileInvoice},
-        { to: '/accountPerPay', label: '  Cuentas por Pagar REQUIRED', icon: faCashRegister },
+        { to: '/accountPerPay', label: ' Cuentas por Pagar', icon: faCashRegister },
         { to: '/cashFlow', label: ' Flujo de efectivo', icon: faSackDollar },
         { to: '/controlCosts', label: ' Control y costos', icon: faFilterCircleDollar }
       ]
@@ -44,7 +51,7 @@ export function Sidebar({ isOpen, setIsOpen }) {
       isDropdown: true,
       submenu: [
         { to: '/sales', label: ' Crear Venta', icon: faCirclePlus},
-        { to: '/saleshistory', label: ' Historial de Ventas', icon: faFileInvoice},
+        { to: '/salesHistory', label: ' Historial de Ventas', icon: faFileInvoice},
       ]
     },
     { 
@@ -75,12 +82,12 @@ export function Sidebar({ isOpen, setIsOpen }) {
       isDropdown: true,
       submenu: [
         { to: '/catalogs', label: ' Catálogos', icon: faList },
-        { to: '/usersSettings', label: ' Usuarios REQUIRED', icon: faUsers },
+        { to: '/usersSettings', label: ' Usuarios', icon: faUsers },
         { to: '/permissionsSettings', label: ' Roles y Permisos', icon: faDiceD6 },
         { to: '/priceServicesSettings', label: ' Servicios y Precios', icon: faCarCrash },
         { to: '/providersSettings', label: ' Proveedores', icon: faAddressBook },
-        { to: '/payrollSettings', label: ' Configuración de Nómina REQUIRED', icon: faMoneyCheckDollar },
-        { to: '/timeAttendenceSettings', label: ' Control de Tiempos y Faltas REQUIRED', icon: faClock }
+        { to: '/payrollSettings', label: ' Configuración de Nómina', icon: faMoneyCheckDollar },
+        { to: '/timeAttendenceSettings', label: ' Control de Tiempos y Faltas', icon: faClock }
       ]
     },
   ]
@@ -88,7 +95,8 @@ export function Sidebar({ isOpen, setIsOpen }) {
   const handleLogout = async () => {
     await logout()
     localStorage.clear()
-    navigate({ to: '/login' })
+    await navigate({ to: '/login' })
+    queryClient.removeQueries()
   }
   // Alternar el estado abierto/cerrado de un menú desplegable específico
   const toggleDropdown = (label) => {
@@ -98,7 +106,11 @@ export function Sidebar({ isOpen, setIsOpen }) {
     }))
   }
 
+  // Solo lo que el usuario puede abrir; una sección sin opciones no se muestra.
+  const allowed = (link) => canOpen(link.to, permissions)
   const activeMenu = menuPersonal
+    .map((link) => (link.isDropdown ? { ...link, submenu: link.submenu.filter(allowed) } : link))
+    .filter((link) => (link.isDropdown ? link.submenu.length > 0 : allowed(link)))
 
   // Función Limpiadora de texto (Remueve emojis, viñetas y espacios sobrantes)
   const cleanLabel = (label) => label.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑ() ]/g, '').trim()
@@ -136,7 +148,7 @@ export function Sidebar({ isOpen, setIsOpen }) {
                 <Link
                   key={subIndex}
                   to={subItem.to}
-                  onClick={() => setIsOpen(false)} // Cierra el sidebar principal en móviles
+                  onClick={closeOnMobile}
                   className='flex items-center gap-3 px-3 rounded-lg text-xs font-medium text-white/70 hover:bg-white/10 hover:text-white transition-colors cursor-pointer'
                   activeProps={{
                     className: 'bg-white/15 text-white font-bold border-l-4 border-emerald-400 pl-2'
@@ -158,7 +170,7 @@ export function Sidebar({ isOpen, setIsOpen }) {
         key={index}
         to={link.to}
         search={link.search} // Soporta parámetros query como { step: 1 } de TanStack
-        onClick={() => setIsOpen(false)}
+        onClick={closeOnMobile}
         className='flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-white/90 hover:bg-white/10 hover:text-white transition-all duration-200 cursor-pointer'
         activeProps={{
           className: 'bg-white/20 text-white font-bold border-l-4 border-emerald-400 pl-2 shadow-inner'

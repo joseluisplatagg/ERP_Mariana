@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faClock, faUsers } from '@fortawesome/free-solid-svg-icons'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { getUserState } from '../../../../api/auth'
@@ -25,8 +27,8 @@ const EmployeeAttendence = () => {
 
       {supervisor && (
         <nav className="flex gap-2">
-          <button type="button" onClick={() => setTab('mine')} className={tabClass(tab === 'mine')}>Mi jornada</button>
-          <button type="button" onClick={() => setTab('team')} className={tabClass(tab === 'team')}>Supervisión</button>
+          <button type="button" onClick={() => setTab('mine')} className={tabClass(tab === 'mine')}><FontAwesomeIcon className='mr-1.5' icon={faClock} />Mi jornada</button>
+          <button type="button" onClick={() => setTab('team')} className={tabClass(tab === 'team')}><FontAwesomeIcon className='mr-1.5' icon={faUsers} />Supervisión</button>
         </nav>
       )}
 

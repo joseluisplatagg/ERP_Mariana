@@ -1,3 +1,4 @@
+import { faPaperPlane } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEnvelope, faCommentAlt, faPen } from '@fortawesome/free-solid-svg-icons';
 import { useState } from 'react';
@@ -74,6 +75,7 @@ const Email = () =>{
                 type='submit' 
                 className='w-full h-10 bg-emerald-900 hover:bg-emerald-800 text-white font-medium rounded-md shadow-lg shadow-emerald-950/20 transition-colors duration-200 sm:text-sm'
             >
+                <FontAwesomeIcon className='mr-1.5' icon={faPaperPlane} />
                 Enviar Mensaje
             </button>
         </form>

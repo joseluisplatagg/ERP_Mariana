@@ -1,3 +1,4 @@
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
 import { useMemo, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faMagnifyingGlass, faPlus, faMinus, faTrash } from '@fortawesome/free-solid-svg-icons'
@@ -175,7 +176,7 @@ const PublicSale = ({
           onClick={onContinue}
           className="bg-emerald-900 hover:bg-emerald-800 disabled:opacity-40 disabled:pointer-events-none text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-2xs cursor-pointer"
         >
-          {isChecking ? 'Validando…' : 'Continuar a confirmación'}
+          {isChecking ? 'Validando…' : 'Continuar a confirmación'}<FontAwesomeIcon className='ml-1.5' icon={faArrowRight} />
         </button>
       </section>
     </div>

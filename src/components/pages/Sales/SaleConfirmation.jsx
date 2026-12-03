@@ -1,3 +1,4 @@
+import { faCheck, faUsers } from '@fortawesome/free-solid-svg-icons'
 import { useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faFileInvoice, faArrowLeft } from '@fortawesome/free-solid-svg-icons'
@@ -97,6 +98,7 @@ const SaleConfirmation = ({
                 : 'bg-gray-50 text-gray-600 border-gray-200 hover:bg-emerald-50'
             }`}
           >
+            <FontAwesomeIcon className='mr-1.5' icon={faFileInvoice} />
             Sí, requiere factura
           </button>
           <button
@@ -108,6 +110,7 @@ const SaleConfirmation = ({
                 : 'bg-gray-50 text-gray-600 border-gray-200 hover:bg-emerald-50'
             }`}
           >
+            <FontAwesomeIcon className='mr-1.5' icon={faUsers} />
             No, público en general
           </button>
         </div>
@@ -156,6 +159,7 @@ const SaleConfirmation = ({
             onClick={handleConfirm}
             className="flex-1 bg-emerald-900 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-2xs cursor-pointer"
           >
+            <FontAwesomeIcon className='mr-1.5' icon={faCheck} />
             Confirmar venta
           </button>
         </div>

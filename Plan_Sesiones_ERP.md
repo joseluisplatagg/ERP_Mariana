@@ -60,13 +60,26 @@ El orden sigue el plan del desglose, salvo Inventario, que se adelanta porque el
 
 ## Sesión 1: acceso, rutas y permisos
 
-- [ ] Reactivar la validación de sesión comentada como `PRUEBA LOCAL` en `catalogs.index`, `catalogs.$catalogKey`, `employeeAttendence` y `sales`.
-- [ ] Quitar `loginUser()`, que siempre devuelve `true`.
-- [ ] Unificar la protección en una ruta layout; hoy se repite en cada archivo de `src/routes`.
-- [ ] Filtrar menú y rutas por permisos (`modulo.accion`) de `/login/user-state`.
-- [ ] Revisar `ProtectedRoute` y `PermissionGate`: importan contextos que no coinciden con lo que se usa.
-- [ ] Quitar textos `REQUIRED` del menú y rutas duplicadas o sin uso (`accountabilityGeneral`, `bonusSettings`).
-- [ ] Registro y Recuperar contraseña solo escriben en consola: conectar o retirar.
+- [x] Reactivar la validación de sesión comentada como `PRUEBA LOCAL` en `catalogs.index`, `catalogs.$catalogKey`, `employeeAttendence` y `sales`.
+- [x] Quitar `loginUser()`, que siempre devuelve `true`.
+- [x] Unificar la protección en una ruta layout: `src/routes/__authenticated.jsx`; las pantallas privadas viven en `src/routes/__authenticated/`.
+- [x] Filtrar menú y rutas por permisos (`modulo.accion`) de `/login/user-state`. Mapa en `src/access/permissions.js`.
+- [x] Revisar `ProtectedRoute` y `PermissionGate`: borrados, junto con `context/` y `types/permissions.ts` (vacíos).
+- [x] Quitar textos `REQUIRED` del menú y rutas duplicadas o sin uso (`accountabilityGeneral`, `bonusSettings`, `dashboard`, `settings`).
+- [ ] Registro y Recuperar contraseña:
+  - [x] Recuperar contraseña conectada: `/forgotPassword` y `/resetPassword` usan `forgot-password` y `reset-password`; el login tiene el enlace.
+  - [ ] Registro sigue escribiendo en consola. **Decisión (03-dic-2026): se deja como está por ahora.** `POST /login/register` existe, pero con `AllowSelfRegistration = false` pide sesión con `usuarios.crear` (salvo el primer usuario). Opción para la sesión 3: dar de alta desde `/usersSettings`.
+
+**Falta en el backend para que la recuperación funcione fuera de desarrollo:**
+1. Una implementación real de `IEmailSender`; hoy `LogEmailSender` solo escribe el correo en el log (en Development).
+2. Configurar `PasswordReset:ResetUrl` = `https://<dominio-del-front>/resetPassword?token={token}`. Sin ella el correo trae solo el código, que también se puede capturar a mano.
+
+**Probado (03-dic-2026):** eslint de los archivos tocados, `vite build` y navegador contra una **API simulada**. Falta repetirlo contra la API real.
+
+**Pendientes detectados:**
+- Front sin pantalla de cambio de contraseña: con `mustChangePassword` la API responde 403 en las acciones con permiso (sesión 3).
+- Confirmar el permiso asignado a las pantallas que aún no tienen API (tableros, finanzas, beneficios, configuración).
+- El rol de ventas necesita `ventas.ver`, `servicios.ver` y `catalogos.ver` para que `/sales` cargue sus datos.
 
 ```text
 Sesión 1: acceso, rutas y permisos.
@@ -76,11 +89,66 @@ Listo cuando: sin sesión ninguna pantalla privada abre y un usuario sin permiso
 
 ## Sesión 2: registro de jornada contra la API real
 
-- [ ] Levantar el backend y probar entrada, salida, resumen semanal, captura, corrección, aceptación y exportación CSV.
-- [ ] Probar usuario sin empleado ligado y usuario sin permisos.
-- [ ] Revisar la semana de 46 h y las horas extra contra lo que calcula la API.
-- [ ] Revisar uso en teléfono y manejo de zona horaria (las horas viajan en UTC).
-- [ ] Definir una medida temporal si no queda listo a tiempo.
+- [x] Levantar el backend y probar entrada, salida, resumen semanal, captura, corrección, aceptación y exportación CSV. **Con una limitación:** el supervisor no puede capturar un día anterior a registros ya guardados (punto 1 del backend).
+- [x] Probar usuario sin empleado ligado y usuario sin permisos (la API responde 403 o `UserHasNoEmployee`).
+- [x] Revisar la semana y las horas extra contra lo que calcula la API. Con los valores 2026 aprobados, 72 h dan 48 ordinarias, 9 dobles, 4 triples y 11 fuera de tope. La semana de **46 h (2027) no se probó** con registros: la API no admite horas futuras.
+- [x] Revisar uso en teléfono y manejo de zona horaria.
+- [ ] Definir una medida temporal si no queda listo a tiempo (propuesta abajo; falta decidir).
+
+**Corregido en el front (sin commit):**
+- En teléfono los registros se muestran en fichas; antes la tabla escondía columnas y botones.
+- Fondo gris en las pantallas con sesión cuando el equipo usa modo oscuro (`UserLayout.jsx`).
+- Jornada abierta más de 24 h: se avisa al trabajador que la debe cerrar el supervisor.
+- Captura de supervisor: se valida el periodo antes de guardar, para no dejar una entrada a medias, y se explica el rechazo por traslape.
+- Turno nocturno: la salida muestra su fecha. Los parámetros faltantes se nombran en español y dicen dónde aprobarlos.
+
+**Probado (03-dic-2026):** API en el commit `f7cafdd` (sin los cambios locales de Inventory) con una base PostgreSQL desechable y datos de prueba. Trabajador: entrada, salida y aceptación. Supervisor: captura, cierre, corrección y CSV (7 renglones con BOM, corregidos incluidos). Teléfono emulado a 375 px. eslint de los archivos de jornada y `UserLayout.jsx`, y `vite build`.
+**No probado:** la base de datos habitual, un teléfono físico, la renovación de sesión a media captura, capturas simultáneas, una semana de 2027 y el guardado del CSV en disco (se leyó el contenido en el navegador).
+
+### Antes de usarlo con datos reales
+
+- Aprobar en Catálogos → Valores de parámetros: `JORNADA_SEMANAL`, `EXTRA_DOBLE_SEM`, `EXTRA_TRIPLE_SEM` y `JORNADA_TOTAL_DIA`, **también los periodos de 2027**. Sin aprobar no hay reparto de extras.
+- Dar al supervisor un rol con `nomina.ver`, `nomina.crear`, `nomina.editar` y `catalogos.ver`.
+- Capturar cada empleado con su cuenta de usuario.
+
+### Falta en el backend
+
+1. **Bloqueante para el supervisor:** `POST /time-entries/clock-in` valida la entrada como un periodo sin fin, así que responde `TimeEntryOverlaps` si existe cualquier registro posterior. No se puede capturar un día olvidado. Se necesita un alta cerrada en una sola operación (por ejemplo `POST /time-entries` con `employeeId`, `clockIn`, `clockOut`, `breakMinutes`, `reason`, permiso `nomina.crear`) que valide el traslape con inicio y fin, y exija motivo.
+2. El rol **Supervisor** sembrado no tiene permisos `nomina.*` (Contador sí). Decidir si se agregan.
+3. Anular un registro capturado por error, con motivo y sin borrarlo. Hoy solo se puede corregir.
+4. Registros pendientes de conformidad de todas las semanas, y forma de que el trabajador manifieste desacuerdo.
+5. Exportación: incluir clave del empleado y totales semanales (ordinarias, dobles, triples); permitir al trabajador exportar lo propio.
+6. Resumen semanal de todos los empleados en una sola consulta, para supervisión.
+7. Turnos, tolerancias, descansos y festivos: no vi controladores. Los necesita `/timeAttendenceSettings`.
+8. Alertas de jornada abierta olvidada (más de 24 h).
+9. Zona horaria por centro de trabajo, si habrá personal fuera de la zona de Ciudad de México. Hoy es una sola (`Payroll:TimeZone` en la API y `time.js` en el front).
+
+### Comparación con la sección 6 del desglose
+
+| Requisito de `/employeeAttendence` | Estado |
+|---|---|
+| Registro electrónico ligado a empleado | Hecho |
+| Semana de 46 h | La API toma el valor vigente al lunes de la semana; falta aprobar el de 2027 |
+| Extras dobles y triples | Hecho, por acumulado semanal |
+| Aceptación del trabajador | Parcial: registro por registro y semana por semana |
+| Exportación | Hecho (CSV), sin totales |
+
+**Falta en el front:** `/timeAttendenceSettings` (depende del punto 7), captura de días olvidados (punto 1), lista de pendientes de aceptar (punto 4), vista de toda la plantilla (punto 6) y aviso para cambiar contraseña (sesión 3).
+
+### Requisitos legales: por confirmar
+
+Ninguno se verificó en fuente oficial en esta sesión.
+- Obligación del registro electrónico desde el 01-ene-2027, sus datos mínimos y la multa: **por confirmar**.
+- Jornada de 46 h en 2027 y calendario hasta 2030: **por confirmar**.
+- Topes de extras (9 dobles, 4 triples, 12 h diarias): **por confirmar**.
+- Cálculo por acumulado semanal sin tope diario de jornada ordinaria: **por confirmar**.
+- La semana del 28-dic-2026 al 03-ene-2027 usa el valor de 2026 (48 h): **por confirmar**.
+- Turno nocturno contado completo en el día y la semana en que empieza; jornadas nocturna y mixta, prima dominical y festivos no se calculan: **por confirmar**.
+- Plazo de conservación de registros y validez de la aceptación en pantalla: **por confirmar**.
+
+### Medida temporal (propuesta)
+
+Si el sistema no está en producción el 01-ene-2027: hoja diaria con empleado, fecha, entrada, salida, descanso y firma. Después se captura en el sistema **en orden cronológico** por empleado y antes de que registre días posteriores (por el punto 1). Validar con el contador o abogado que sirve mientras tanto.
 
 ```text
 Sesión 2: registro de jornada.

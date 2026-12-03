@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faFileCsv, faLock, faPenToSquare, faPlus } from '@fortawesome/free-solid-svg-icons'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { fetchAll } from '../../../../../api/catalogs'
@@ -35,7 +37,7 @@ function Export({ employeeId, week }) {
         <input type="checkbox" checked={onlySelected} disabled={!employeeId} onChange={(e) => setOnlySelected(e.target.checked)} />
         Solo el empleado elegido
       </label>
-      <button type="submit" disabled={download.isPending} className={secondary}>Exportar CSV</button>
+      <button type="submit" disabled={download.isPending} className={secondary}><FontAwesomeIcon className='mr-1.5' icon={faFileCsv} />Exportar CSV</button>
       {download.error && <p role="alert" className={`${errorBox} w-full`}>{download.error.message}</p>}
     </form>
   )
@@ -72,7 +74,7 @@ export default function Supervision({ can }) {
         </label>
         <WeekPicker week={week} onChange={setWeek} />
         {can('nomina.crear') && (
-          <button type="button" disabled={!id} onClick={() => open({ type: 'capture' })} className={primary}>Capturar jornada</button>
+          <button type="button" disabled={!id} onClick={() => open({ type: 'capture' })} className={primary}><FontAwesomeIcon className='mr-1.5' icon={faPlus} />Capturar jornada</button>
         )}
       </div>
 
@@ -95,8 +97,8 @@ export default function Supervision({ can }) {
             includeSuperseded={showHistory}
             actions={(entry) => can('nomina.editar') && (
               <>
-                {!entry.clockOut && <button type="button" onClick={() => open({ type: 'close', entry })} className={`${link} text-cyan-700`}>Cerrar</button>}
-                <button type="button" onClick={() => open({ type: 'correct', entry })} className={`${link} text-emerald-700`}>Corregir</button>
+                {!entry.clockOut && <button type="button" onClick={() => open({ type: 'close', entry })} className={`${link} text-cyan-700`}><FontAwesomeIcon className='mr-1.5' icon={faLock} />Cerrar</button>}
+                <button type="button" onClick={() => open({ type: 'correct', entry })} className={`${link} text-emerald-700`}><FontAwesomeIcon className='mr-1.5' icon={faPenToSquare} />Corregir</button>
               </>
             )}
           />

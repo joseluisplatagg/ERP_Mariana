@@ -1,10 +1,8 @@
 import { createFileRoute, redirect } from '@tanstack/react-router'
-import UserLayout from '../components/layouts/UserLayout'
 
 export const Route = createFileRoute('/')({
+  // Sin sesión, la ruta layout privada envía a /login.
   beforeLoad: () => {
-    // -> HomePagePrincipal
-    throw redirect({ to: '/login' })
-    },
-  component: UserLayout, 
+    throw redirect({ to: '/homePage' })
+  },
 })

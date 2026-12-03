@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faFilter, faMoneyBillWave, faPaperPlane, faXmark } from '@fortawesome/free-solid-svg-icons'
 import React, { useState, useTransition, useActionState } from 'react';
 
 // Catálogo maestro de facturas y obligaciones vigentes con proveedores
@@ -114,6 +116,7 @@ const AccountsPerPay = () =>{
                     filterStatus === status ? 'bg-white text-emerald-950 shadow-3xs font-bold' : 'text-gray-500'
                   }`}
                 >
+                  <FontAwesomeIcon className='mr-1.5' icon={faFilter} />
                   {status}
                 </button>
               ))}
@@ -172,6 +175,7 @@ const AccountsPerPay = () =>{
                             onClick={() => setSelectedInvoice(fac)}
                             className="text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 hover:bg-emerald-800 hover:text-white px-2.5 py-1.5 rounded-lg transition-all cursor-pointer"
                           >
+                            <FontAwesomeIcon className='mr-1.5' icon={faMoneyBillWave} />
                             Pagar
                           </button>
                         ) : <span className="text-gray-300 text-center block">—</span>}
@@ -190,7 +194,7 @@ const AccountsPerPay = () =>{
             <div>
               <div className="flex justify-between items-start mb-4">
                 <h4 className="font-bold text-gray-900 text-sm">Programación de SPEI / Egreso</h4>
-                <button type="button" onClick={() => setSelectedInvoice(null)} className="text-gray-400 hover:text-gray-600 text-xs cursor-pointer">✕</button>
+                <button type="button" onClick={() => setSelectedInvoice(null)} className="text-gray-400 hover:text-gray-600 text-xs cursor-pointer"><FontAwesomeIcon icon={faXmark} /></button>
               </div>
 
               <div className="bg-white p-3 rounded-xl border border-gray-200 shadow-3xs space-y-2 mb-4">
@@ -236,7 +240,7 @@ const AccountsPerPay = () =>{
                       <span className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
                       Autorizando Transferencia...
                     </>
-                  ) : 'Autorizar Dispersión SPEI'}
+                  ) : <><FontAwesomeIcon className='mr-1.5' icon={faPaperPlane} />Autorizar Dispersión SPEI</>}
                 </button>
               </form>
             </div>
