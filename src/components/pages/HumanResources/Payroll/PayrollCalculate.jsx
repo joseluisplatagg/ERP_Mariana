@@ -1,6 +1,6 @@
 import React, { useActionState } from 'react';
 import { jsPDF } from 'jspdf';
-import 'jspdf-autotable';
+import autoTable from 'jspdf-autotable';
 async function calculatePayrollAction(prevState, formData) {
   const baseSalary = parseFloat(formData.get('baseSalary') || 0);
   const bonuses = parseFloat(formData.get('bonuses') || 0);
@@ -54,7 +54,7 @@ const downloadPayrollPDF = (data) => {
   const lightBg =  '#f0fdfa';   // Emerald 50  (#f0fdfa)
 
   // --- ENCABEZADO ESTILO PRESTIGIO ---
-  doc.setFillColor(...primaryColor);
+  doc.setFillColor(primaryColor);
   doc.rect(0, 0, 216, 38, 'F'); // Bloque superior completo
 
   doc.setTextColor(255, 255, 255);
@@ -103,7 +103,7 @@ const downloadPayrollPDF = (data) => {
     ['D002', 'Otras Deducciones (IMSS / Ajustes)', '', `-$${data.deductions.toFixed(2)}`],
   ];
 
-  doc.autoTable({
+  autoTable(doc, {
     startY: 74,
     head: [['Código', 'Concepto / Descripción', 'Percepciones (+)', 'Deducciones (-)']],
     body: tableRows,
@@ -122,12 +122,12 @@ const downloadPayrollPDF = (data) => {
   let finalY = doc.lastAutoTable.finalY + 8;
 
   // Fondo destacado para el Neto Recibido
-  doc.setFillColor(...lightBg);
+  doc.setFillColor(lightBg);
   doc.rect(120, finalY, 82, 34, 'F');
-  doc.setDrawColor(...accentColor);
+  doc.setDrawColor(accentColor);
   doc.rect(120, finalY, 82, 34, 'D');
 
-  doc.setTextColor(...primaryColor);
+  doc.setTextColor(primaryColor);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
   doc.text('Total Percepciones Brutas:', 124, finalY + 7);
@@ -142,7 +142,7 @@ const downloadPayrollPDF = (data) => {
   doc.line(124, finalY + 19, 198, finalY + 19);
 
   // NETO GRANDE
-  doc.setTextColor(...primaryColor);
+  doc.setTextColor(primaryColor);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
   doc.text('NETO RECIBIDO:', 124, finalY + 26);

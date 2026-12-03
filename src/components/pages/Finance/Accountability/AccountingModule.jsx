@@ -1,11 +1,12 @@
-import React, { useState, useActionState, useTransition  } from 'react';
+import React, { useState, useActionState } from 'react';
 
-// Cuentas iniciales simuladas de una PyME
+// Datos de ejemplo del mismo periodo: los saldos finales de la balanza alimentan el balance,
+// sus cuentas de resultados el estado de resultados y los movimientos de caja el flujo.
 const INITIAL_BALANCE_DATA = {
   activoCirculante: [
-    { code: '1101', name: 'Caja y Bancos', amount: 450000 },
+    { code: '1101', name: 'Caja y Bancos', amount: 535000 },
     { code: '1102', name: 'Clientes / Cuentas por Cobrar', amount: 280000 },
-    { code: '1103', name: 'Inventarios / Almacén', amount: 350000 }
+    { code: '1103', name: 'Inventario de Insumos', amount: 350000 }
   ],
   activoNoCirculante: [
     { code: '1201', name: 'Mobiliario y Equipo de Oficina', amount: 120000 },
@@ -15,25 +16,27 @@ const INITIAL_BALANCE_DATA = {
   pasivoCortoPlazo: [
     { code: '2101', name: 'Proveedores', amount: 190000 },
     { code: '2102', name: 'Acreedores Diversos', amount: 45000 },
-    { code: '2103', name: 'Impuestos por Pagar', amount: 35000 }
+    { code: '2103', name: 'Impuestos por Pagar', amount: 87450 },
+    { code: '2104', name: 'PTU por Pagar', amount: 29150 }
   ],
   pasivoLargoPlazo: [
     { code: '2201', name: 'Créditos Bancarios LP', amount: 200000 }
   ],
   capitalContable: [
     { code: '3101', name: 'Capital Social (Aportaciones)', amount: 600000 },
-    { code: '3102', name: 'Utilidades Retenidas', amount: 195000 }
+    { code: '3102', name: 'Utilidades Retenidas', amount: 18500 },
+    { code: '3103', name: 'Resultado del Ejercicio', amount: 174900 }
   ]
 };
 
 // Estructura contable base del Estado de Resultados de una PyME
 const INITIAL_INCOME_DATA = {
   ingresos: [
-    { code: '4101', name: 'Ventas Totales de Mercancías', amount: 1250000 },
-    { code: '4102', name: 'Devoluciones y Descuentos sobre Ventas', amount: -35000 }
+    { code: '4101', name: 'Ingresos por Servicios de Lavado', amount: 1250000 },
+    { code: '4102', name: 'Devoluciones y Descuentos sobre Servicios', amount: -35000 }
   ],
   costos: [
-    { code: '5101', name: 'Costo de Ventas (Adquisiciones / Producción)', amount: 620000 }
+    { code: '5101', name: 'Costo de los Servicios (Insumos)', amount: 620000 }
   ],
   gastosOperativos: [
     { code: '6101', name: 'Gastos de Administración (Sueldos, Renta, Luz)', amount: 180000 },
@@ -42,7 +45,7 @@ const INITIAL_INCOME_DATA = {
   ],
   resultadoFinanciero: [
     { code: '7101', name: 'Gastos Financieros (Intereses de Créditos)', amount: 18000 },
-    { code: '7102', name: 'Productos Financieros (Intereses Ganados)', amount: 4500 }
+    { code: '7102', name: 'Productos Financieros (Intereses Ganados)', amount: 4500, isIncome: true }
   ],
   impuestosFiscales: {
     tasaISR: 30, // 30% corporativo estándar
@@ -53,8 +56,9 @@ const INITIAL_INCOME_DATA = {
 // Estructura contable base del Flujo de Efectivo de una PyME
 const INITIAL_CASHFLOW_DATA = {
   operacion: [
-    { code: '1101-O', name: 'Cobranza en Efectivo a Clientes', amount: 1320000 },
-    { code: '1102-O', name: 'Pago en Efectivo a Proveedores de Mercancías', amount: -680000 },
+    { code: '1101-O', name: 'Cobranza en Efectivo a Clientes', amount: 1315500 },
+    { code: '1105-O', name: 'Intereses Cobrados', amount: 4500 },
+    { code: '1102-O', name: 'Pago en Efectivo a Proveedores de Insumos', amount: -680000 },
     { code: '1103-O', name: 'Pago de Gastos Operativos y Nóminas', amount: -240000 },
     { code: '1104-O', name: 'Pago de Impuestos / Retenciones fiscales', amount: -45000 }
   ],
@@ -73,29 +77,37 @@ const INITIAL_CASHFLOW_DATA = {
 };
 
 const INITIAL_BALANZA_DATA = [
-  // Cuentas de Activo (Naturaleza Deudora)
-  { id: '1101', name: 'Caja y Bancos', type: 'Deudora', initial: 150000, debit: 450000, credit: 150000 },
-  { id: '1102', name: 'Clientes y Cuentas por Cobrar', type: 'Deudora', initial: 220000, debit: 180000, credit: 120000 },
-  { id: '1103', name: 'Almacén / Inventarios', type: 'Deudora', initial: 300000, debit: 150000, credit: 100000 },
+  // Cuentas de Activo (Naturaleza Deudora, salvo la depreciación acumulada)
+  { id: '1101', name: 'Caja y Bancos', type: 'Deudora', initial: 185000, debit: 1482000, credit: 1132000 },
+  { id: '1102', name: 'Clientes y Cuentas por Cobrar', type: 'Deudora', initial: 380500, debit: 1250000, credit: 1350500 },
+  { id: '1103', name: 'Inventario de Insumos', type: 'Deudora', initial: 320000, debit: 650000, credit: 620000 },
   { id: '1201', name: 'Mobiliario y Equipo de Oficina', type: 'Deudora', initial: 120000, debit: 0, credit: 0 },
-  
+  { id: '1202', name: 'Equipo de Cómputo', type: 'Deudora', initial: 12000, debit: 85000, credit: 12000 },
+  { id: '1203', name: 'Depreciación Acumulada', type: 'Acreedora', initial: 10000, debit: 0, credit: 15000 },
+
   // Cuentas de Pasivo (Naturaleza Acreedora)
-  { id: '2101', name: 'Proveedores Nacionales', type: 'Acreedora', initial: 140000, debit: 90000, credit: 140000 },
-  { id: '2102', name: 'Acreedores Diversos', type: 'Acreedora', initial: 30000, debit: 15000, credit: 30000 },
-  { id: '2201', name: 'Créditos Bancarios LP', type: 'Acreedora', initial: 250000, debit: 50000, credit: 0 },
-  
+  { id: '2101', name: 'Proveedores Nacionales', type: 'Acreedora', initial: 220000, debit: 680000, credit: 650000 },
+  { id: '2102', name: 'Acreedores Diversos', type: 'Acreedora', initial: 10000, debit: 240000, credit: 275000 },
+  { id: '2103', name: 'Impuestos por Pagar', type: 'Acreedora', initial: 45000, debit: 45000, credit: 87450 },
+  { id: '2104', name: 'PTU por Pagar', type: 'Acreedora', initial: 0, debit: 0, credit: 29150 },
+  { id: '2201', name: 'Créditos Bancarios LP', type: 'Acreedora', initial: 64000, debit: 14000, credit: 150000 },
+
   // Cuentas de Capital (Naturaleza Acreedora)
   { id: '3101', name: 'Capital Social', type: 'Acreedora', initial: 600000, debit: 0, credit: 0 },
-  { id: '3102', name: 'Utilidades Retenidas', type: 'Acreedora', initial: 195000, debit: 0, credit: 0 },
-  
-  // Cuentas de Ingresos (Naturaleza Acreedora)
-  { id: '4101', name: 'Ingresos por Ventas', type: 'Acreedora', initial: 0, debit: 35000, credit: 1250000 },
-  
-  // Cuentas de Costos y Gastos (Naturaleza Deudora)
-  { id: '5101', name: 'Costo de Ventas', type: 'Deudora', initial: 0, debit: 620000, credit: 0 },
+  { id: '3102', name: 'Utilidades Retenidas', type: 'Acreedora', initial: 68500, debit: 50000, credit: 0 },
+
+  // Cuentas de Ingresos (Naturaleza Acreedora, salvo devoluciones)
+  { id: '4101', name: 'Ingresos por Servicios', type: 'Acreedora', initial: 0, debit: 0, credit: 1250000 },
+  { id: '4102', name: 'Devoluciones y Descuentos', type: 'Deudora', initial: 0, debit: 35000, credit: 0 },
+  { id: '7102', name: 'Productos Financieros', type: 'Acreedora', initial: 0, debit: 0, credit: 4500 },
+
+  // Cuentas de Costos, Gastos e Impuestos (Naturaleza Deudora)
+  { id: '5101', name: 'Costo de los Servicios', type: 'Deudora', initial: 0, debit: 620000, credit: 0 },
   { id: '6101', name: 'Gastos de Administración', type: 'Deudora', initial: 0, debit: 180000, credit: 0 },
   { id: '6102', name: 'Gastos de Venta', type: 'Deudora', initial: 0, debit: 95000, credit: 0 },
-  { id: '7101', name: 'Gastos Financieros', type: 'Deudora', initial: 0, debit: 18500, credit: 500 }
+  { id: '6103', name: 'Depreciaciones del Periodo', type: 'Deudora', initial: 0, debit: 15000, credit: 0 },
+  { id: '7101', name: 'Gastos Financieros', type: 'Deudora', initial: 0, debit: 18000, credit: 0 },
+  { id: '8101', name: 'Provisión de ISR y PTU', type: 'Deudora', initial: 0, debit: 116600, credit: 0 }
 ];
 
 // Server Action para simular el guardado o actualización de saldos en la base de datos
@@ -498,7 +510,10 @@ function EstadoResultadosTab() {
   const margenOperativo = totalIngresosNetos > 0 ? (utilidadOperacion / totalIngresosNetos) * 100 : 0;
 
   // Resultado Integral de Financiamiento (RIF)
-  const totalRIF = sumSection(incomeData.resultadoFinanciero); // Gastos son positivos, productos financieros restan carga
+  // Costo neto: los gastos suman y los productos financieros restan.
+  const totalRIF = incomeData.resultadoFinanciero.reduce(
+    (sum, item) => sum + (item.isIncome ? -item.amount : item.amount), 0
+  );
   const utilidadAntesImpuestos = utilidadOperacion - totalRIF;
 
   // Impuestos Provisiones (ISR y PTU si la utilidad es positiva)
@@ -836,7 +851,7 @@ function EstadoFlujoTab() {
             <tr className="bg-amber-50/20 font-bold text-xs border-y border-amber-100/60">
               <td colSpan="2" className="py-2.5 px-4 text-amber-900 pl-6">(=) Flujo Neto de Actividades de Financiamiento</td>
               <td className={`py-2.5 px-4 font-mono text-right ${flujoNetoFinanciamiento >= 0 ? 'text-emerald-800' : 'text-rose-600'}`}>
-                \${flujoNetoFinanciamiento.toLocaleString('es-MX', { minimumFractionDigits: 2 })}
+                ${flujoNetoFinanciamiento.toLocaleString('es-MX', { minimumFractionDigits: 2 })}
               </td>
               <td></td>
             </tr>
@@ -846,13 +861,13 @@ function EstadoFlujoTab() {
             <tr className="text-xs text-gray-700 font-medium">
               <td colSpan="2" className="py-2.5 px-4 pl-6">Incremento / (Disminución) Neto en el Efectivo</td>
               <td className={`py-2.5 px-4 font-mono text-right ${incrementoNetoEfectivo >= 0 ? 'text-emerald-800' : 'text-rose-600'}`}>
-                \${incrementoNetoEfectivo.toLocaleString('es-MX', { minimumFractionDigits: 2 })}
+                ${incrementoNetoEfectivo.toLocaleString('es-MX', { minimumFractionDigits: 2 })}
               </td>
               <td></td>
             </tr>
             <tr className="text-xs text-gray-700 border-b border-gray-200">
               <td colSpan="2" className="py-2.5 px-4 pl-6">Efectivo y Equivalentes al Inicio del Periodo</td>
-              <td className="py-2.5 px-4 font-mono text-right text-gray-900">\${efectivoAlInicio.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</td>
+              <td className="py-2.5 px-4 font-mono text-right text-gray-900">${efectivoAlInicio.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</td>
               <td></td>
             </tr>
 
@@ -860,7 +875,7 @@ function EstadoFlujoTab() {
           <tfoot>
             <tr className="bg-emerald-950 text-white font-bold text-sm border-t">
               <td colSpan="2" className="py-4 px-4 rounded-bl-xl uppercase tracking-wider">(=) EFECTIVO Y EQUIVALENTES AL FINAL DEL PERIODO</td>
-              <td className="py-4 px-4 font-mono text-right">\${efectivoAlFinal.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</td>
+              <td className="py-4 px-4 font-mono text-right">${efectivoAlFinal.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</td>
               <td className="rounded-br-xl"></td>
             </tr>
           </tfoot>
@@ -884,7 +899,7 @@ function EstadoFlujoTab() {
               <div>
                 <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">Monto de Liquidez</label>
                 <div className="relative">
-                  <span className="absolute left-3 top-2.5 text-gray-400 text-sm">\$</span>
+                  <span className="absolute left-3 top-2.5 text-gray-400 text-sm">$</span>
                   <input
                     type="number"
                     name="newAmount"
@@ -929,9 +944,8 @@ function EstadoFlujoTab() {
 function BalanzaComprobacionTab() {
   const [balanza] = useState(INITIAL_BALANZA_DATA);
   const [search, setSearch] = useState('');
-  const [isPendingFilter, startTransition] = useTransition();
 
-  // Filtrado ultra fluido utilizando useTransition para grandes catálogos de cuentas (SAT)
+  // Filtro por código o nombre de cuenta
   const filteredBalanza = balanza.filter(
     (account) =>
       account.name.toLowerCase().includes(search.toLowerCase()) ||
@@ -1042,16 +1056,16 @@ function BalanzaComprobacionTab() {
                   <td className="py-2 px-4 font-sans text-gray-900 text-left font-medium">{acc.name}</td>
                   
                   {/* Saldos Iniciales */}
-                  <td className="py-2 px-3 text-right text-gray-600">{acc.type === 'Deudora' ? `$${acc.initial.toLocaleString('es-MX')}` : '\$-'}</td>
-                  <td className="py-2 px-3 text-right text-gray-600">{acc.type === 'Acreedora' ? `$${acc.initial.toLocaleString('es-MX')}` : '\$-'}</td>
+                  <td className="py-2 px-3 text-right text-gray-600">{acc.type === 'Deudora' ? `$${acc.initial.toLocaleString('es-MX')}` : '$-'}</td>
+                  <td className="py-2 px-3 text-right text-gray-600">{acc.type === 'Acreedora' ? `$${acc.initial.toLocaleString('es-MX')}` : '$-'}</td>
                   
                   {/* Movimientos */}
-                  <td className="py-2 px-3 text-right text-emerald-800">{acc.debit > 0 ? `$${acc.debit.toLocaleString('es-MX')}` : '\$-'}</td>
-                  <td className="py-2 px-3 text-right text-rose-700">{acc.credit > 0 ? `$${acc.credit.toLocaleString('es-MX')}` : '\$-'}</td>
+                  <td className="py-2 px-3 text-right text-emerald-800">{acc.debit > 0 ? `$${acc.debit.toLocaleString('es-MX')}` : '$-'}</td>
+                  <td className="py-2 px-3 text-right text-rose-700">{acc.credit > 0 ? `$${acc.credit.toLocaleString('es-MX')}` : '$-'}</td>
                   
                   {/* Saldos Finales */}
-                  <td className="py-2 px-3 text-right text-gray-900 font-bold">{finalDeudor > 0 ? `$${finalDeudor.toLocaleString('es-MX')}` : '\$-'}</td>
-                  <td className="py-2 px-3 text-right text-gray-900 font-bold">{finalAcreedor > 0 ? `$${finalAcreedor.toLocaleString('es-MX')}` : '\$-'}</td>
+                  <td className="py-2 px-3 text-right text-gray-900 font-bold">{finalDeudor > 0 ? `$${finalDeudor.toLocaleString('es-MX')}` : '$-'}</td>
+                  <td className="py-2 px-3 text-right text-gray-900 font-bold">{finalAcreedor > 0 ? `$${finalAcreedor.toLocaleString('es-MX')}` : '$-'}</td>
                 </tr>
               );
             })}
@@ -1060,12 +1074,12 @@ function BalanzaComprobacionTab() {
             {/* Fila totalizadora maestra de doble línea contable */}
             <tr className="bg-emerald-950 text-white font-bold text-[11px] text-right divide-x divide-emerald-900 border-t-4 border-double border-emerald-900">
               <td colSpan="2" className="py-3 px-4 text-left font-sans tracking-wide rounded-bl-xl">SUMAS IGUALES</td>
-              <td className="py-3 px-3">\${totalInitialDeudor.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</td>
-              <td className="py-3 px-3">\${totalInitialAcreedor.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</td>
-              <td className="py-3 px-3">\${totalDebits.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</td>
-              <td className="py-3 px-3">\${totalCredits.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</td>
-              <td className="py-3 px-3">\${totalFinalDeudor.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</td>
-              <td className="py-3 px-3 rounded-br-xl">\${totalFinalAcreedor.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</td>
+              <td className="py-3 px-3">${totalInitialDeudor.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</td>
+              <td className="py-3 px-3">${totalInitialAcreedor.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</td>
+              <td className="py-3 px-3">${totalDebits.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</td>
+              <td className="py-3 px-3">${totalCredits.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</td>
+              <td className="py-3 px-3">${totalFinalDeudor.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</td>
+              <td className="py-3 px-3 rounded-br-xl">${totalFinalAcreedor.toLocaleString('es-MX', { minimumFractionDigits: 2 })}</td>
             </tr>
           </tfoot>
         </table>
