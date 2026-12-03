@@ -1,6 +1,6 @@
 # Especificación Backend: inventario, insumos y consumo por auto
 
-**Versión:** 2.0 (unificada) · **Fecha:** 03-dic-2026
+**Versión:** 2.1 (entregas A a E) · **Fecha:** 03-dic-2026
 **Destino:** API `WS-02-ERP-SYSTEM_11_2026` (.NET 10, monolito modular, PostgreSQL)
 **Fuente única del diseño de inventario.** Desarrolla el paso 6 de `Instrucciones_Backend_Por_Modulo.md`, cuyas reglas para todos los módulos siguen aplicando. SQL de referencia: `bd/03_inv_inventory.sql`. Investigación de fondo: `Analisis_ER_Inventario_Insumos.md`.
 
@@ -82,9 +82,9 @@ Cantidades `numeric(14,4)` en **unidad de consumo**; costos unitarios `numeric(1
 | `inv.costo_producto` | Costo promedio y último | Uno por producto |
 | `inv.compra`, `inv.compra_detalle` | Compra y partidas; factor copiado | Folio y UUID fiscal únicos |
 | `inv.movimiento`, `inv.movimiento_detalle` | Kárdex | Llave de idempotencia única; reversa única |
-| `inv.consumo` | Consumo teórico, real y pendiente por renglón de orden o venta | Una línea `RECETA` por renglón y producto |
+| `inv.consumo` | Consumo teórico, real y pendiente por renglón de orden o venta; copia la cantidad del renglón (`cantidad_servicio`) | Una línea `RECETA` por renglón y producto |
 | `inv.uso_reutilizable` | Usos y costo por uso | Uno por consumo |
-| `inv.conteo`, `inv.conteo_detalle` | Conteo físico | Un conteo abierto por almacén |
+| `inv.conteo`, `inv.conteo_detalle` | Conteo físico; guarda a todos los que capturaron (`capturadores`) | Un conteo abierto por almacén |
 | `inv.preparacion` | Bitácora de diluciones | No mueve existencia |
 | `inv.evento_fallido` | Eventos que no se pudieron procesar | Para reproceso |
 
@@ -158,7 +158,7 @@ Los eventos no llevan lo que confirma el operario, así que se captura en `Inven
 |---|---|
 | Insumo opcional o extra | `POST /consumption/extra` con clase `OPCIONAL` o `EXTRA` |
 | Retrabajo | Igual, clase `RETRABAJO`, motivo obligatorio. Puede ocurrir antes de `TER` |
-| Cantidad real distinta | `PUT /consumption/{id}/actual` genera un movimiento por la diferencia |
+| Cantidad real distinta | `PUT /consumption/{id}/actual` genera un movimiento por la diferencia. En reutilizables corrige los usos (enteros; 0 los anula): no mueve existencia ni edita `inv.uso_reutilizable` |
 | Error | Contramovimiento (`revierte_id`); nunca se edita ni se borra |
 
 ### 5.6 Confiabilidad
@@ -177,7 +177,7 @@ Los eventos de MediatR corren en el proceso y cada módulo guarda por separado.
 | Costo de entrada | `precio_compra_sin_IVA_acreditable / factor` |
 | Costo promedio | `(existencia × promedio + entrada × costo) / (existencia + entrada)`; existencia = todos los almacenes más tránsito; si es 0, el costo de la entrada |
 | Dilución `1:N` | `solucion = concentrado × (1 + N)` |
-| Costo por auto | `Σ (real ?? teorico) × costo_unitario + Σ usos × costo_por_uso` |
+| Costo por auto | `Σ (real ?? teorico) × costo_unitario + Σ (real ?? usos) × costo_por_uso`, entre la suma de cantidades de los renglones |
 | Costo por uso | `costo_promedio_pieza / vida_util_usos` |
 | Disponible | `existencia no caducada ni bloqueada − pendiente` (mínimo 0) |
 | Autos posibles | `mínimo por insumo de ENTERO(disponible / cantidad_receta)`, sin reutilizables ni opcionales |
@@ -187,11 +187,17 @@ Los eventos de MediatR corren en el proceso y cada módulo guarda por separado.
 | Consumo real del periodo | `inicial + entradas + recibido − enviado − mermas − salidas − conteo final` |
 | Desviación | `(real − teorico) / teorico × 100`; sin teórico, nulo |
 | Piezas por reponer | `ENTERO(usos sin reponer / vida_util_usos)` |
+| Usos sin reponer | `usos − piezas en MERMA vigente por desgaste × vida_util_usos` (mínimo 0), por almacén y producto |
+| Consumo diario promedio | consumo `real ?? teorico` sin revertir, incluido el pendiente, de los últimos 30 días (`?days=` de 1 a 365) entre esos días |
 
 - El punto de reorden sale de `cat.producto.punto_reorden`. En móviles se usa el mínimo de `cat.producto_almacen` y se sugiere un traspaso.
 - `en_camino` = traspasos en tránsito hacia el almacén más compras en `BORRADOR` con destino a él.
 - Redondear solo al final.
-- La baja de un reutilizable por desgaste es una `MERMA`; su costo ya se asignó por uso y no se vuelve a cargar al servicio.
+- La baja de un reutilizable por desgaste es una `MERMA` con el motivo `MERMA-DESGASTE` (`Inventory:WearReasonCode`); su costo ya se asignó por uso y no se vuelve a cargar al servicio.
+- El sugerido usa el máximo y el punto de reorden propios del almacén (`cat.producto_almacen`) o, si no hay, los del producto. En móviles es la cantidad a traspasar, en unidad de consumo.
+- Los reutilizables no tienen días de cobertura: se reportan sus piezas por reponer.
+- Autos posibles: por servicio y tamaño con receta vigente y validada, esté o no activo el servicio. La modalidad se indica o se toma del almacén (`MOVIL` = `EN_SITIO`; si no, `INSTALACION`).
+- Costo por auto: cuenta recetas, opcionales, extras, retrabajos, pendientes y cerrados por conteo; no lo revertido. Las fechas filtran por el registro del consumo.
 
 ### Conteo físico
 
@@ -200,24 +206,30 @@ Los eventos de MediatR corren en el proceso y cada módulo guarda por separado.
 3. Al aplicar, si hay faltante, primero se atribuye a los pendientes anteriores al corte (movimiento `CONSUMO`); lo demás es `AJUSTE` por la diferencia, sin sobrescribir movimientos posteriores.
 4. Los pendientes anteriores al corte que queden se cierran como `CERRADO_POR_CONTEO`.
 5. Se marca para investigar la desviación mayor a la tolerancia.
-6. Quien aprueba es distinto de quien capturó.
+6. Quien aprueba es distinto de todos los que capturaron.
+
+### Recepción de traspasos
+
+Un traspaso se recibe una sola vez. Las partidas que no se indiquen llegaron completas. Si de una partida llega menos de lo enviado, hay que indicar qué pasa con la diferencia: `REGRESA` al origen o `MERMA` (con motivo de ese tipo).
 
 ## 7. API (`/api/v1`)
 
 | Ruta | Función | Permiso |
 |---|---|---|
-| `GET /stock`, `/stock/alerts`, `/stock/capacity` | Existencias, alertas, autos posibles | `inventario.ver` |
+| `GET /stock`, `/stock/alerts` | Existencias, alertas | `inventario.ver` |
+| `GET /stock/replenishment` (`warehouseId`, `productId`, `days`, `onlyActionable`) | Sugerido de compra o traspaso, días de cobertura, costo por uso y piezas por reponer | `ver` |
+| `GET /stock/capacity` (`warehouseId` obligatorio; `modalityId`, `serviceId`, `vehicleTypeId`) | Autos posibles | `ver` |
 | `GET /stock-movements`; `POST /stock-movements` | Kárdex; saldo inicial, salida, merma, ajuste | `ver`; `crear` |
 | `POST /stock-movements/{id}/reverse` | Reversa | `editar` |
-| `GET`, `POST /transfers`; `POST /transfers/{id}/receive` | Traspasos | `ver`, `crear`; `editar` |
+| `GET`, `POST /transfers`; `GET /transfers/{id}`; `POST /transfers/{id}/receive` | Traspasos, con recepción parcial | `ver`, `crear`; `editar` |
 | `GET`, `POST`, `PUT /purchases`; `POST /purchases/{id}/receive`, `cancel` | Compras | `ver`, `crear`, `editar` |
 | `GET`, `PUT /lots` | Lotes y bloqueo | `ver`, `editar` |
-| `GET`, `POST /stock-counts`; `PUT /stock-counts/{id}/lines`; `POST /stock-counts/{id}/apply`, `cancel` | Conteos | `ver`, `crear`; `editar` para aplicar o cancelar |
+| `GET`, `POST /stock-counts`; `GET /stock-counts/{id}`; `PUT /stock-counts/{id}/lines`; `POST /stock-counts/{id}/apply`, `cancel` | Conteos | `ver`, `crear`; `editar` para aplicar o cancelar |
 | `GET /consumption`, `/consumption/deviation` | Consumo y desviación | `ver` |
 | `POST /consumption/extra`, `pending/retry`, `reprocess` | Ajustes y reintentos | `crear` |
 | `PUT /consumption/{id}/actual` | Cantidad real | `editar` |
 | `POST /dilutions` | Bitácora de preparación | `crear` |
-| `GET /costs/per-vehicle` | Costo por orden, venta, servicio, tamaño | `ver` |
+| `GET /costs/per-vehicle` (`groupBy` = `ORDEN`, `VENTA`, `SERVICIO` o `TAMANO`; `originType`, `originId`, `serviceId`, `vehicleTypeId`, `warehouseId`, `from`, `to`) | Costo por orden, venta, servicio, tamaño | `ver` |
 
 Agregar constantes `PermissionCatalog.Inventario` y revisar qué ven Supervisor y Lavador. Listados paginados; los `POST` que mueven existencia aceptan llave de idempotencia. Al recibir una compra publicar `PurchaseReceivedEvent`.
 
@@ -234,7 +246,7 @@ Agregar constantes `PermissionCatalog.Inventario` y revisar qué ven Supervisor 
 | `movimiento_detalle`, `preparacion`, `uso_reutilizable` | `creado_en/por` | No |
 | `existencia`, `costo_producto`, `evento_fallido` | `actualizado_en` | No |
 
-Sin servicio de logs nuevo: Serilog estructurado (folio, almacén, producto), métricas en el `/metrics` existente (consumos aplicados, fallidos, pendientes, conflictos, duración) y Grafana sobre Prometheus cuando haya despliegue. Las alertas de negocio se sirven en `GET /stock/alerts`.
+Sin servicio de logs nuevo: Serilog estructurado (folio, almacén, producto), métricas en el `/metrics` existente (`inventory_consumptions_applied_total`, `inventory_consumptions_pending_total`, `inventory_events_failed_total`, `inventory_concurrency_conflicts_total`, `inventory_event_duration_seconds`) y Grafana sobre Prometheus cuando haya despliegue. Las alertas de negocio se sirven en `GET /stock/alerts`.
 
 ## 9. Pruebas de aceptación
 

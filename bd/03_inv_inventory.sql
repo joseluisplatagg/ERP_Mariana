@@ -74,13 +74,14 @@ CREATE TABLE inv.conteo (
     almacen_id      bigint        NOT NULL,
     fecha_corte     timestamptz   NOT NULL DEFAULT now(),
     estatus         varchar(10)   NOT NULL DEFAULT 'ABIERTO' CHECK (estatus IN ('ABIERTO','CAPTURADO','APLICADO','CANCELADO')),
-    capturado_por   varchar(256),
+    capturado_por   varchar(256),                         -- el último que capturó
+    capturadores    text[]        NOT NULL DEFAULT '{}',  -- todos: ninguno puede aprobar
     aprobado_por    varchar(256),
     creado_en       timestamptz   NOT NULL DEFAULT now(),
     creado_por      varchar(256)  NOT NULL,
     actualizado_en  timestamptz,
     actualizado_por varchar(256),
-    CHECK (aprobado_por IS NULL OR aprobado_por IS DISTINCT FROM capturado_por)
+    CHECK (aprobado_por IS NULL OR (aprobado_por IS DISTINCT FROM capturado_por AND NOT (aprobado_por = ANY (capturadores))))
 );
 CREATE UNIQUE INDEX ux_conteo_abierto ON inv.conteo (almacen_id) WHERE estatus IN ('ABIERTO','CAPTURADO');
 
@@ -137,6 +138,7 @@ CREATE TABLE inv.consumo (
     origen_detalle_id  bigint        NOT NULL,
     tipo_vehiculo_id   bigint        NOT NULL,              -- copia
     servicio_id        bigint        NOT NULL,              -- copia
+    cantidad_servicio  numeric(14,4) NOT NULL DEFAULT 1 CHECK (cantidad_servicio > 0), -- cantidad del renglón
     producto_id        bigint        NOT NULL,
     almacen_id         bigint        NOT NULL,
     servicio_insumo_id bigint,                              -- línea de receta aplicada
