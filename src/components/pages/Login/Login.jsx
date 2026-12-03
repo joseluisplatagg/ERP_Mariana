@@ -1,8 +1,9 @@
-import React , {useState} from 'react';
-import { useNavigate } from '@tanstack/react-router';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faCircleQuestion, faRightToBracket } from '@fortawesome/free-solid-svg-icons'
+import { useState } from 'react';
+import { Link, useRouter, useSearch } from '@tanstack/react-router';
 import { faKey, faUser } from '@fortawesome/free-solid-svg-icons';
-import Hero from '../../layouts/Hero'
+import { AuthLayout, AuthField, cardClass, buttonClass, linkClass } from './AuthLayout'
 import AlertComponent from '../../layouts/Alert';
 import { useLogin } from '../../../hooks/useLogin';
 
@@ -10,77 +11,37 @@ import { useLogin } from '../../../hooks/useLogin';
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const navigate = useNavigate();
+  const router = useRouter();
+  const { redirect } = useSearch({ strict: false });
   const { mutate, isPending, error } = useLogin();
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    mutate({ email, password }, { onSuccess: () => navigate({ to: '/catalogs' }) });
+    // Solo rutas internas: nunca se redirige a otro sitio.
+    const target = /^\/(?![/\\])/.test(redirect ?? '') ? redirect : '/homePage';
+    mutate({ email, password }, { onSuccess: () => router.history.push(target) });
   };
 
   return (
-    <>
-    <div className='bg-radial-[at_25%_25%] from-white to-orange-700/10'>
-      <div className=''>
-                {error ? (
-                    <AlertComponent  message={error.message} type='error'/>
-                ) : null}
-      </div>
+    <AuthLayout title='Ingresa'>
+      <form onSubmit={handleSubmit} className={cardClass}>
+        {error ? <AlertComponent message={error.message} type='error' /> : null}
 
-      <div className="">
-          <Hero title={"Ingresa"} image={""} className=""/>                
-      </div> 
+        <AuthField id='email' label='Correo' icon={faUser} type='email' autoComplete='email'
+          placeholder='usuario@empresa.com' value={email} onChange={(e) => setEmail(e.target.value)} />
+        <AuthField id='password' label='Contraseña' icon={faKey} type='password' autoComplete='current-password'
+          placeholder='••••••••' value={password} onChange={(e) => setPassword(e.target.value)} />
 
-      <section className="w-full max-w-7xl mx-auto px-5  md:py-16 flex flex-col gap-10 ">
+        <button className={buttonClass} type='submit' disabled={isPending}>
+          <FontAwesomeIcon className='mr-1.5' icon={faRightToBracket} />
+          {isPending ? 'Iniciando ...' : 'Iniciar Sesión'}
+        </button>
 
-        <form onSubmit={handleSubmit} className=' flex flex-col items-center justify-center w-full '>
-
-          <div className='flex items-center justify-center w-full max-w-sm'>
-            <FontAwesomeIcon 
-              className='pr-2 text-3xl text-cyan-700' 
-              icon={faUser} 
-            />
-            <input 
-              className='mb-1 h-9 w-full border border-gray-300 hover:text-emerald-900 placeholder:text-emerald-900 rounded-md shadow-lg shadow-emerald-900 focus:outline-none focus:ring-emerald-900 focus:border-emerald-900 sm:text-sm' 
-              placeholder='Correo'
-              type="email" 
-              id='email'
-              value={email} 
-              onChange={(e) => setEmail(e.target.value)} 
-              required 
-            />
-          </div>
-
-          <div className='pt-5 flex items-center justify-center w-full max-w-sm'>
-            <FontAwesomeIcon 
-              className='pr-2 text-3xl text-emerald-900' 
-              icon={faKey}
-            />
-            <input 
-              className='h-9 w-full border border-gray-300 hover:text-emerald-900 placeholder:text-emerald-900 rounded-md shadow-lg shadow-emerald-900 focus:outline-none focus:ring-emerald-900 focus:border-emerald-900 sm:text-sm' 
-              placeholder='Contraseña'
-              type="password" 
-              id='password'
-              value={password} 
-              onChange={(e) => setPassword(e.target.value)} 
-              required 
-            />
-          </div>
-          
-          <button 
-            className='mt-7 border rounded-full w-35 h-10 font-bold border-gray-300 text-white shadow-lg shadow-emerald-900 focus:outline-none focus:ring-emerald-900 focus:border-emerald-900 sm:text-sm bg-emerald-900 hover:text-emerald-900 hover:bg-white transition-colors' 
-            type="submit" 
-            disabled={isPending}
-          >
-            {isPending ? 'Iniciando ...' : 'Iniciar Sesión'}
-          </button>
-
-
-        </form>
-      </section>
-    </div>
-      
-    </>
+        <Link to='/forgotPassword' className={linkClass}>
+          <FontAwesomeIcon className='mr-1.5' icon={faCircleQuestion} />¿Olvidaste tu contraseña?
+        </Link>
+      </form>
+    </AuthLayout>
   );
 };
 

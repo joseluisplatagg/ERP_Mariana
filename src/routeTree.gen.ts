@@ -12,37 +12,35 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as _authenticatedRouteImport } from './routes/__authenticated'
 import { Route as _publicRouteImport } from './routes/__public'
-import { Route as AccountPerPayRouteImport } from './routes/accountPerPay'
-import { Route as AccountabilityGeneralRouteImport } from './routes/accountabilityGeneral'
-import { Route as AccountingModuleRouteImport } from './routes/accountingModule'
-import { Route as BenefitsRouteImport } from './routes/benefits'
-import { Route as BonusSettingsRouteImport } from './routes/bonusSettings'
-import { Route as CashFlowRouteImport } from './routes/cashFlow'
-import { Route as ControlCostsRouteImport } from './routes/controlCosts'
-import { Route as EmployeeAttendenceRouteImport } from './routes/employeeAttendence'
-import { Route as EmployeeFilesRouteImport } from './routes/employeeFiles'
-import { Route as GeneralDashboardRouteImport } from './routes/generalDashboard'
-import { Route as InventoryRouteImport } from './routes/inventory'
-import { Route as PayrollCalculateRouteImport } from './routes/payrollCalculate'
-import { Route as PayrollSettingsRouteImport } from './routes/payrollSettings'
-import { Route as PermissionsSettingsRouteImport } from './routes/permissionsSettings'
-import { Route as PriceServicesSettingsRouteImport } from './routes/priceServicesSettings'
-import { Route as ProvidersSettingsRouteImport } from './routes/providersSettings'
-import { Route as PurchasesRouteImport } from './routes/purchases'
-import { Route as PurchasesHistoryRouteImport } from './routes/purchasesHistory'
-import { Route as SalesRouteImport } from './routes/sales'
-import { Route as SalesHistoryRouteImport } from './routes/salesHistory'
-import { Route as SalesIncomesRouteImport } from './routes/salesIncomes'
-import { Route as TimeAttendenceSettingsRouteImport } from './routes/timeAttendenceSettings'
-import { Route as UsersSettingsRouteImport } from './routes/usersSettings'
-import { Route as _authenticatedDashboardRouteImport } from './routes/__authenticated/dashboard'
+import { Route as _authenticatedAccountPerPayRouteImport } from './routes/__authenticated/accountPerPay'
+import { Route as _authenticatedAccountingModuleRouteImport } from './routes/__authenticated/accountingModule'
+import { Route as _authenticatedBenefitsRouteImport } from './routes/__authenticated/benefits'
+import { Route as _authenticatedCashFlowRouteImport } from './routes/__authenticated/cashFlow'
+import { Route as _authenticatedControlCostsRouteImport } from './routes/__authenticated/controlCosts'
+import { Route as _authenticatedEmployeeAttendenceRouteImport } from './routes/__authenticated/employeeAttendence'
+import { Route as _authenticatedEmployeeFilesRouteImport } from './routes/__authenticated/employeeFiles'
+import { Route as _authenticatedGeneralDashboardRouteImport } from './routes/__authenticated/generalDashboard'
 import { Route as _authenticatedHomePageRouteImport } from './routes/__authenticated/homePage'
-import { Route as _authenticatedSettingsRouteImport } from './routes/__authenticated/settings'
+import { Route as _authenticatedInventoryRouteImport } from './routes/__authenticated/inventory'
+import { Route as _authenticatedPayrollCalculateRouteImport } from './routes/__authenticated/payrollCalculate'
+import { Route as _authenticatedPayrollSettingsRouteImport } from './routes/__authenticated/payrollSettings'
+import { Route as _authenticatedPermissionsSettingsRouteImport } from './routes/__authenticated/permissionsSettings'
+import { Route as _authenticatedPriceServicesSettingsRouteImport } from './routes/__authenticated/priceServicesSettings'
+import { Route as _authenticatedProvidersSettingsRouteImport } from './routes/__authenticated/providersSettings'
+import { Route as _authenticatedPurchasesRouteImport } from './routes/__authenticated/purchases'
+import { Route as _authenticatedPurchasesHistoryRouteImport } from './routes/__authenticated/purchasesHistory'
+import { Route as _authenticatedSalesRouteImport } from './routes/__authenticated/sales'
+import { Route as _authenticatedSalesHistoryRouteImport } from './routes/__authenticated/salesHistory'
+import { Route as _authenticatedSalesIncomesRouteImport } from './routes/__authenticated/salesIncomes'
+import { Route as _authenticatedTimeAttendenceSettingsRouteImport } from './routes/__authenticated/timeAttendenceSettings'
+import { Route as _authenticatedUnauthorizedRouteImport } from './routes/__authenticated/unauthorized'
+import { Route as _authenticatedUsersSettingsRouteImport } from './routes/__authenticated/usersSettings'
 import { Route as _publicForgotPasswordRouteImport } from './routes/__public/forgotPassword'
 import { Route as _publicLoginRouteImport } from './routes/__public/login'
 import { Route as _publicRegisterRouteImport } from './routes/__public/register'
-import { Route as CatalogsIndexRouteImport } from './routes/catalogs.index'
-import { Route as CatalogsCatalogKeyRouteImport } from './routes/catalogs.$catalogKey'
+import { Route as _publicResetPasswordRouteImport } from './routes/__public/resetPassword'
+import { Route as _authenticatedCatalogsIndexRouteImport } from './routes/__authenticated/catalogs.index'
+import { Route as _authenticatedCatalogsCatalogKeyRouteImport } from './routes/__authenticated/catalogs.$catalogKey'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -57,136 +55,138 @@ const _publicRoute = _publicRouteImport.update({
   id: '/__public',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AccountPerPayRoute = AccountPerPayRouteImport.update({
-  id: '/accountPerPay',
-  path: '/accountPerPay',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AccountabilityGeneralRoute = AccountabilityGeneralRouteImport.update({
-  id: '/accountabilityGeneral',
-  path: '/accountabilityGeneral',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AccountingModuleRoute = AccountingModuleRouteImport.update({
-  id: '/accountingModule',
-  path: '/accountingModule',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BenefitsRoute = BenefitsRouteImport.update({
+const _authenticatedAccountPerPayRoute =
+  _authenticatedAccountPerPayRouteImport.update({
+    id: '/accountPerPay',
+    path: '/accountPerPay',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
+const _authenticatedAccountingModuleRoute =
+  _authenticatedAccountingModuleRouteImport.update({
+    id: '/accountingModule',
+    path: '/accountingModule',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
+const _authenticatedBenefitsRoute = _authenticatedBenefitsRouteImport.update({
   id: '/benefits',
   path: '/benefits',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BonusSettingsRoute = BonusSettingsRouteImport.update({
-  id: '/bonusSettings',
-  path: '/bonusSettings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CashFlowRoute = CashFlowRouteImport.update({
-  id: '/cashFlow',
-  path: '/cashFlow',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ControlCostsRoute = ControlCostsRouteImport.update({
-  id: '/controlCosts',
-  path: '/controlCosts',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EmployeeAttendenceRoute = EmployeeAttendenceRouteImport.update({
-  id: '/employeeAttendence',
-  path: '/employeeAttendence',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EmployeeFilesRoute = EmployeeFilesRouteImport.update({
-  id: '/employeeFiles',
-  path: '/employeeFiles',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GeneralDashboardRoute = GeneralDashboardRouteImport.update({
-  id: '/generalDashboard',
-  path: '/generalDashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InventoryRoute = InventoryRouteImport.update({
-  id: '/inventory',
-  path: '/inventory',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PayrollCalculateRoute = PayrollCalculateRouteImport.update({
-  id: '/payrollCalculate',
-  path: '/payrollCalculate',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PayrollSettingsRoute = PayrollSettingsRouteImport.update({
-  id: '/payrollSettings',
-  path: '/payrollSettings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PermissionsSettingsRoute = PermissionsSettingsRouteImport.update({
-  id: '/permissionsSettings',
-  path: '/permissionsSettings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PriceServicesSettingsRoute = PriceServicesSettingsRouteImport.update({
-  id: '/priceServicesSettings',
-  path: '/priceServicesSettings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProvidersSettingsRoute = ProvidersSettingsRouteImport.update({
-  id: '/providersSettings',
-  path: '/providersSettings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PurchasesRoute = PurchasesRouteImport.update({
-  id: '/purchases',
-  path: '/purchases',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PurchasesHistoryRoute = PurchasesHistoryRouteImport.update({
-  id: '/purchasesHistory',
-  path: '/purchasesHistory',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SalesRoute = SalesRouteImport.update({
-  id: '/sales',
-  path: '/sales',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SalesHistoryRoute = SalesHistoryRouteImport.update({
-  id: '/salesHistory',
-  path: '/salesHistory',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SalesIncomesRoute = SalesIncomesRouteImport.update({
-  id: '/salesIncomes',
-  path: '/salesIncomes',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TimeAttendenceSettingsRoute = TimeAttendenceSettingsRouteImport.update({
-  id: '/timeAttendenceSettings',
-  path: '/timeAttendenceSettings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const UsersSettingsRoute = UsersSettingsRouteImport.update({
-  id: '/usersSettings',
-  path: '/usersSettings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const _authenticatedDashboardRoute = _authenticatedDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
   getParentRoute: () => _authenticatedRoute,
 } as any)
+const _authenticatedCashFlowRoute = _authenticatedCashFlowRouteImport.update({
+  id: '/cashFlow',
+  path: '/cashFlow',
+  getParentRoute: () => _authenticatedRoute,
+} as any)
+const _authenticatedControlCostsRoute =
+  _authenticatedControlCostsRouteImport.update({
+    id: '/controlCosts',
+    path: '/controlCosts',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
+const _authenticatedEmployeeAttendenceRoute =
+  _authenticatedEmployeeAttendenceRouteImport.update({
+    id: '/employeeAttendence',
+    path: '/employeeAttendence',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
+const _authenticatedEmployeeFilesRoute =
+  _authenticatedEmployeeFilesRouteImport.update({
+    id: '/employeeFiles',
+    path: '/employeeFiles',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
+const _authenticatedGeneralDashboardRoute =
+  _authenticatedGeneralDashboardRouteImport.update({
+    id: '/generalDashboard',
+    path: '/generalDashboard',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
 const _authenticatedHomePageRoute = _authenticatedHomePageRouteImport.update({
   id: '/homePage',
   path: '/homePage',
   getParentRoute: () => _authenticatedRoute,
 } as any)
-const _authenticatedSettingsRoute = _authenticatedSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
+const _authenticatedInventoryRoute = _authenticatedInventoryRouteImport.update({
+  id: '/inventory',
+  path: '/inventory',
   getParentRoute: () => _authenticatedRoute,
 } as any)
+const _authenticatedPayrollCalculateRoute =
+  _authenticatedPayrollCalculateRouteImport.update({
+    id: '/payrollCalculate',
+    path: '/payrollCalculate',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
+const _authenticatedPayrollSettingsRoute =
+  _authenticatedPayrollSettingsRouteImport.update({
+    id: '/payrollSettings',
+    path: '/payrollSettings',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
+const _authenticatedPermissionsSettingsRoute =
+  _authenticatedPermissionsSettingsRouteImport.update({
+    id: '/permissionsSettings',
+    path: '/permissionsSettings',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
+const _authenticatedPriceServicesSettingsRoute =
+  _authenticatedPriceServicesSettingsRouteImport.update({
+    id: '/priceServicesSettings',
+    path: '/priceServicesSettings',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
+const _authenticatedProvidersSettingsRoute =
+  _authenticatedProvidersSettingsRouteImport.update({
+    id: '/providersSettings',
+    path: '/providersSettings',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
+const _authenticatedPurchasesRoute = _authenticatedPurchasesRouteImport.update({
+  id: '/purchases',
+  path: '/purchases',
+  getParentRoute: () => _authenticatedRoute,
+} as any)
+const _authenticatedPurchasesHistoryRoute =
+  _authenticatedPurchasesHistoryRouteImport.update({
+    id: '/purchasesHistory',
+    path: '/purchasesHistory',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
+const _authenticatedSalesRoute = _authenticatedSalesRouteImport.update({
+  id: '/sales',
+  path: '/sales',
+  getParentRoute: () => _authenticatedRoute,
+} as any)
+const _authenticatedSalesHistoryRoute =
+  _authenticatedSalesHistoryRouteImport.update({
+    id: '/salesHistory',
+    path: '/salesHistory',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
+const _authenticatedSalesIncomesRoute =
+  _authenticatedSalesIncomesRouteImport.update({
+    id: '/salesIncomes',
+    path: '/salesIncomes',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
+const _authenticatedTimeAttendenceSettingsRoute =
+  _authenticatedTimeAttendenceSettingsRouteImport.update({
+    id: '/timeAttendenceSettings',
+    path: '/timeAttendenceSettings',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
+const _authenticatedUnauthorizedRoute =
+  _authenticatedUnauthorizedRouteImport.update({
+    id: '/unauthorized',
+    path: '/unauthorized',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
+const _authenticatedUsersSettingsRoute =
+  _authenticatedUsersSettingsRouteImport.update({
+    id: '/usersSettings',
+    path: '/usersSettings',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
 const _publicForgotPasswordRoute = _publicForgotPasswordRouteImport.update({
   id: '/forgotPassword',
   path: '/forgotPassword',
@@ -202,136 +202,136 @@ const _publicRegisterRoute = _publicRegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => _publicRoute,
 } as any)
-const CatalogsIndexRoute = CatalogsIndexRouteImport.update({
-  id: '/catalogs/',
-  path: '/catalogs/',
-  getParentRoute: () => rootRouteImport,
+const _publicResetPasswordRoute = _publicResetPasswordRouteImport.update({
+  id: '/resetPassword',
+  path: '/resetPassword',
+  getParentRoute: () => _publicRoute,
 } as any)
-const CatalogsCatalogKeyRoute = CatalogsCatalogKeyRouteImport.update({
-  id: '/catalogs/$catalogKey',
-  path: '/catalogs/$catalogKey',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const _authenticatedCatalogsIndexRoute =
+  _authenticatedCatalogsIndexRouteImport.update({
+    id: '/catalogs/',
+    path: '/catalogs/',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
+const _authenticatedCatalogsCatalogKeyRoute =
+  _authenticatedCatalogsCatalogKeyRouteImport.update({
+    id: '/catalogs/$catalogKey',
+    path: '/catalogs/$catalogKey',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/accountPerPay': typeof AccountPerPayRoute
-  '/accountabilityGeneral': typeof AccountabilityGeneralRoute
-  '/accountingModule': typeof AccountingModuleRoute
-  '/benefits': typeof BenefitsRoute
-  '/bonusSettings': typeof BonusSettingsRoute
-  '/cashFlow': typeof CashFlowRoute
-  '/controlCosts': typeof ControlCostsRoute
-  '/employeeAttendence': typeof EmployeeAttendenceRoute
-  '/employeeFiles': typeof EmployeeFilesRoute
-  '/generalDashboard': typeof GeneralDashboardRoute
-  '/inventory': typeof InventoryRoute
-  '/payrollCalculate': typeof PayrollCalculateRoute
-  '/payrollSettings': typeof PayrollSettingsRoute
-  '/permissionsSettings': typeof PermissionsSettingsRoute
-  '/priceServicesSettings': typeof PriceServicesSettingsRoute
-  '/providersSettings': typeof ProvidersSettingsRoute
-  '/purchases': typeof PurchasesRoute
-  '/purchasesHistory': typeof PurchasesHistoryRoute
-  '/sales': typeof SalesRoute
-  '/salesHistory': typeof SalesHistoryRoute
-  '/salesIncomes': typeof SalesIncomesRoute
-  '/timeAttendenceSettings': typeof TimeAttendenceSettingsRoute
-  '/usersSettings': typeof UsersSettingsRoute
-  '/dashboard': typeof _authenticatedDashboardRoute
+  '/accountPerPay': typeof _authenticatedAccountPerPayRoute
+  '/accountingModule': typeof _authenticatedAccountingModuleRoute
+  '/benefits': typeof _authenticatedBenefitsRoute
+  '/cashFlow': typeof _authenticatedCashFlowRoute
+  '/controlCosts': typeof _authenticatedControlCostsRoute
+  '/employeeAttendence': typeof _authenticatedEmployeeAttendenceRoute
+  '/employeeFiles': typeof _authenticatedEmployeeFilesRoute
+  '/generalDashboard': typeof _authenticatedGeneralDashboardRoute
   '/homePage': typeof _authenticatedHomePageRoute
-  '/settings': typeof _authenticatedSettingsRoute
+  '/inventory': typeof _authenticatedInventoryRoute
+  '/payrollCalculate': typeof _authenticatedPayrollCalculateRoute
+  '/payrollSettings': typeof _authenticatedPayrollSettingsRoute
+  '/permissionsSettings': typeof _authenticatedPermissionsSettingsRoute
+  '/priceServicesSettings': typeof _authenticatedPriceServicesSettingsRoute
+  '/providersSettings': typeof _authenticatedProvidersSettingsRoute
+  '/purchases': typeof _authenticatedPurchasesRoute
+  '/purchasesHistory': typeof _authenticatedPurchasesHistoryRoute
+  '/sales': typeof _authenticatedSalesRoute
+  '/salesHistory': typeof _authenticatedSalesHistoryRoute
+  '/salesIncomes': typeof _authenticatedSalesIncomesRoute
+  '/timeAttendenceSettings': typeof _authenticatedTimeAttendenceSettingsRoute
+  '/unauthorized': typeof _authenticatedUnauthorizedRoute
+  '/usersSettings': typeof _authenticatedUsersSettingsRoute
   '/forgotPassword': typeof _publicForgotPasswordRoute
   '/login': typeof _publicLoginRoute
   '/register': typeof _publicRegisterRoute
-  '/catalogs/$catalogKey': typeof CatalogsCatalogKeyRoute
-  '/catalogs/': typeof CatalogsIndexRoute
+  '/resetPassword': typeof _publicResetPasswordRoute
+  '/catalogs/$catalogKey': typeof _authenticatedCatalogsCatalogKeyRoute
+  '/catalogs/': typeof _authenticatedCatalogsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/accountPerPay': typeof AccountPerPayRoute
-  '/accountabilityGeneral': typeof AccountabilityGeneralRoute
-  '/accountingModule': typeof AccountingModuleRoute
-  '/benefits': typeof BenefitsRoute
-  '/bonusSettings': typeof BonusSettingsRoute
-  '/cashFlow': typeof CashFlowRoute
-  '/controlCosts': typeof ControlCostsRoute
-  '/employeeAttendence': typeof EmployeeAttendenceRoute
-  '/employeeFiles': typeof EmployeeFilesRoute
-  '/generalDashboard': typeof GeneralDashboardRoute
-  '/inventory': typeof InventoryRoute
-  '/payrollCalculate': typeof PayrollCalculateRoute
-  '/payrollSettings': typeof PayrollSettingsRoute
-  '/permissionsSettings': typeof PermissionsSettingsRoute
-  '/priceServicesSettings': typeof PriceServicesSettingsRoute
-  '/providersSettings': typeof ProvidersSettingsRoute
-  '/purchases': typeof PurchasesRoute
-  '/purchasesHistory': typeof PurchasesHistoryRoute
-  '/sales': typeof SalesRoute
-  '/salesHistory': typeof SalesHistoryRoute
-  '/salesIncomes': typeof SalesIncomesRoute
-  '/timeAttendenceSettings': typeof TimeAttendenceSettingsRoute
-  '/usersSettings': typeof UsersSettingsRoute
-  '/dashboard': typeof _authenticatedDashboardRoute
+  '/accountPerPay': typeof _authenticatedAccountPerPayRoute
+  '/accountingModule': typeof _authenticatedAccountingModuleRoute
+  '/benefits': typeof _authenticatedBenefitsRoute
+  '/cashFlow': typeof _authenticatedCashFlowRoute
+  '/controlCosts': typeof _authenticatedControlCostsRoute
+  '/employeeAttendence': typeof _authenticatedEmployeeAttendenceRoute
+  '/employeeFiles': typeof _authenticatedEmployeeFilesRoute
+  '/generalDashboard': typeof _authenticatedGeneralDashboardRoute
   '/homePage': typeof _authenticatedHomePageRoute
-  '/settings': typeof _authenticatedSettingsRoute
+  '/inventory': typeof _authenticatedInventoryRoute
+  '/payrollCalculate': typeof _authenticatedPayrollCalculateRoute
+  '/payrollSettings': typeof _authenticatedPayrollSettingsRoute
+  '/permissionsSettings': typeof _authenticatedPermissionsSettingsRoute
+  '/priceServicesSettings': typeof _authenticatedPriceServicesSettingsRoute
+  '/providersSettings': typeof _authenticatedProvidersSettingsRoute
+  '/purchases': typeof _authenticatedPurchasesRoute
+  '/purchasesHistory': typeof _authenticatedPurchasesHistoryRoute
+  '/sales': typeof _authenticatedSalesRoute
+  '/salesHistory': typeof _authenticatedSalesHistoryRoute
+  '/salesIncomes': typeof _authenticatedSalesIncomesRoute
+  '/timeAttendenceSettings': typeof _authenticatedTimeAttendenceSettingsRoute
+  '/unauthorized': typeof _authenticatedUnauthorizedRoute
+  '/usersSettings': typeof _authenticatedUsersSettingsRoute
   '/forgotPassword': typeof _publicForgotPasswordRoute
   '/login': typeof _publicLoginRoute
   '/register': typeof _publicRegisterRoute
-  '/catalogs/$catalogKey': typeof CatalogsCatalogKeyRoute
-  '/catalogs': typeof CatalogsIndexRoute
+  '/resetPassword': typeof _publicResetPasswordRoute
+  '/catalogs/$catalogKey': typeof _authenticatedCatalogsCatalogKeyRoute
+  '/catalogs': typeof _authenticatedCatalogsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/__authenticated': typeof _authenticatedRouteWithChildren
   '/__public': typeof _publicRouteWithChildren
-  '/accountPerPay': typeof AccountPerPayRoute
-  '/accountabilityGeneral': typeof AccountabilityGeneralRoute
-  '/accountingModule': typeof AccountingModuleRoute
-  '/benefits': typeof BenefitsRoute
-  '/bonusSettings': typeof BonusSettingsRoute
-  '/cashFlow': typeof CashFlowRoute
-  '/controlCosts': typeof ControlCostsRoute
-  '/employeeAttendence': typeof EmployeeAttendenceRoute
-  '/employeeFiles': typeof EmployeeFilesRoute
-  '/generalDashboard': typeof GeneralDashboardRoute
-  '/inventory': typeof InventoryRoute
-  '/payrollCalculate': typeof PayrollCalculateRoute
-  '/payrollSettings': typeof PayrollSettingsRoute
-  '/permissionsSettings': typeof PermissionsSettingsRoute
-  '/priceServicesSettings': typeof PriceServicesSettingsRoute
-  '/providersSettings': typeof ProvidersSettingsRoute
-  '/purchases': typeof PurchasesRoute
-  '/purchasesHistory': typeof PurchasesHistoryRoute
-  '/sales': typeof SalesRoute
-  '/salesHistory': typeof SalesHistoryRoute
-  '/salesIncomes': typeof SalesIncomesRoute
-  '/timeAttendenceSettings': typeof TimeAttendenceSettingsRoute
-  '/usersSettings': typeof UsersSettingsRoute
-  '/__authenticated/dashboard': typeof _authenticatedDashboardRoute
+  '/__authenticated/accountPerPay': typeof _authenticatedAccountPerPayRoute
+  '/__authenticated/accountingModule': typeof _authenticatedAccountingModuleRoute
+  '/__authenticated/benefits': typeof _authenticatedBenefitsRoute
+  '/__authenticated/cashFlow': typeof _authenticatedCashFlowRoute
+  '/__authenticated/controlCosts': typeof _authenticatedControlCostsRoute
+  '/__authenticated/employeeAttendence': typeof _authenticatedEmployeeAttendenceRoute
+  '/__authenticated/employeeFiles': typeof _authenticatedEmployeeFilesRoute
+  '/__authenticated/generalDashboard': typeof _authenticatedGeneralDashboardRoute
   '/__authenticated/homePage': typeof _authenticatedHomePageRoute
-  '/__authenticated/settings': typeof _authenticatedSettingsRoute
+  '/__authenticated/inventory': typeof _authenticatedInventoryRoute
+  '/__authenticated/payrollCalculate': typeof _authenticatedPayrollCalculateRoute
+  '/__authenticated/payrollSettings': typeof _authenticatedPayrollSettingsRoute
+  '/__authenticated/permissionsSettings': typeof _authenticatedPermissionsSettingsRoute
+  '/__authenticated/priceServicesSettings': typeof _authenticatedPriceServicesSettingsRoute
+  '/__authenticated/providersSettings': typeof _authenticatedProvidersSettingsRoute
+  '/__authenticated/purchases': typeof _authenticatedPurchasesRoute
+  '/__authenticated/purchasesHistory': typeof _authenticatedPurchasesHistoryRoute
+  '/__authenticated/sales': typeof _authenticatedSalesRoute
+  '/__authenticated/salesHistory': typeof _authenticatedSalesHistoryRoute
+  '/__authenticated/salesIncomes': typeof _authenticatedSalesIncomesRoute
+  '/__authenticated/timeAttendenceSettings': typeof _authenticatedTimeAttendenceSettingsRoute
+  '/__authenticated/unauthorized': typeof _authenticatedUnauthorizedRoute
+  '/__authenticated/usersSettings': typeof _authenticatedUsersSettingsRoute
   '/__public/forgotPassword': typeof _publicForgotPasswordRoute
   '/__public/login': typeof _publicLoginRoute
   '/__public/register': typeof _publicRegisterRoute
-  '/catalogs/$catalogKey': typeof CatalogsCatalogKeyRoute
-  '/catalogs/': typeof CatalogsIndexRoute
+  '/__public/resetPassword': typeof _publicResetPasswordRoute
+  '/__authenticated/catalogs/$catalogKey': typeof _authenticatedCatalogsCatalogKeyRoute
+  '/__authenticated/catalogs/': typeof _authenticatedCatalogsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/accountPerPay'
-    | '/accountabilityGeneral'
     | '/accountingModule'
     | '/benefits'
-    | '/bonusSettings'
     | '/cashFlow'
     | '/controlCosts'
     | '/employeeAttendence'
     | '/employeeFiles'
     | '/generalDashboard'
+    | '/homePage'
     | '/inventory'
     | '/payrollCalculate'
     | '/payrollSettings'
@@ -344,28 +344,26 @@ export interface FileRouteTypes {
     | '/salesHistory'
     | '/salesIncomes'
     | '/timeAttendenceSettings'
+    | '/unauthorized'
     | '/usersSettings'
-    | '/dashboard'
-    | '/homePage'
-    | '/settings'
     | '/forgotPassword'
     | '/login'
     | '/register'
+    | '/resetPassword'
     | '/catalogs/$catalogKey'
     | '/catalogs/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/accountPerPay'
-    | '/accountabilityGeneral'
     | '/accountingModule'
     | '/benefits'
-    | '/bonusSettings'
     | '/cashFlow'
     | '/controlCosts'
     | '/employeeAttendence'
     | '/employeeFiles'
     | '/generalDashboard'
+    | '/homePage'
     | '/inventory'
     | '/payrollCalculate'
     | '/payrollSettings'
@@ -378,13 +376,12 @@ export interface FileRouteTypes {
     | '/salesHistory'
     | '/salesIncomes'
     | '/timeAttendenceSettings'
+    | '/unauthorized'
     | '/usersSettings'
-    | '/dashboard'
-    | '/homePage'
-    | '/settings'
     | '/forgotPassword'
     | '/login'
     | '/register'
+    | '/resetPassword'
     | '/catalogs/$catalogKey'
     | '/catalogs'
   id:
@@ -392,68 +389,41 @@ export interface FileRouteTypes {
     | '/'
     | '/__authenticated'
     | '/__public'
-    | '/accountPerPay'
-    | '/accountabilityGeneral'
-    | '/accountingModule'
-    | '/benefits'
-    | '/bonusSettings'
-    | '/cashFlow'
-    | '/controlCosts'
-    | '/employeeAttendence'
-    | '/employeeFiles'
-    | '/generalDashboard'
-    | '/inventory'
-    | '/payrollCalculate'
-    | '/payrollSettings'
-    | '/permissionsSettings'
-    | '/priceServicesSettings'
-    | '/providersSettings'
-    | '/purchases'
-    | '/purchasesHistory'
-    | '/sales'
-    | '/salesHistory'
-    | '/salesIncomes'
-    | '/timeAttendenceSettings'
-    | '/usersSettings'
-    | '/__authenticated/dashboard'
+    | '/__authenticated/accountPerPay'
+    | '/__authenticated/accountingModule'
+    | '/__authenticated/benefits'
+    | '/__authenticated/cashFlow'
+    | '/__authenticated/controlCosts'
+    | '/__authenticated/employeeAttendence'
+    | '/__authenticated/employeeFiles'
+    | '/__authenticated/generalDashboard'
     | '/__authenticated/homePage'
-    | '/__authenticated/settings'
+    | '/__authenticated/inventory'
+    | '/__authenticated/payrollCalculate'
+    | '/__authenticated/payrollSettings'
+    | '/__authenticated/permissionsSettings'
+    | '/__authenticated/priceServicesSettings'
+    | '/__authenticated/providersSettings'
+    | '/__authenticated/purchases'
+    | '/__authenticated/purchasesHistory'
+    | '/__authenticated/sales'
+    | '/__authenticated/salesHistory'
+    | '/__authenticated/salesIncomes'
+    | '/__authenticated/timeAttendenceSettings'
+    | '/__authenticated/unauthorized'
+    | '/__authenticated/usersSettings'
     | '/__public/forgotPassword'
     | '/__public/login'
     | '/__public/register'
-    | '/catalogs/$catalogKey'
-    | '/catalogs/'
+    | '/__public/resetPassword'
+    | '/__authenticated/catalogs/$catalogKey'
+    | '/__authenticated/catalogs/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   _authenticatedRoute: typeof _authenticatedRouteWithChildren
   _publicRoute: typeof _publicRouteWithChildren
-  AccountPerPayRoute: typeof AccountPerPayRoute
-  AccountabilityGeneralRoute: typeof AccountabilityGeneralRoute
-  AccountingModuleRoute: typeof AccountingModuleRoute
-  BenefitsRoute: typeof BenefitsRoute
-  BonusSettingsRoute: typeof BonusSettingsRoute
-  CashFlowRoute: typeof CashFlowRoute
-  ControlCostsRoute: typeof ControlCostsRoute
-  EmployeeAttendenceRoute: typeof EmployeeAttendenceRoute
-  EmployeeFilesRoute: typeof EmployeeFilesRoute
-  GeneralDashboardRoute: typeof GeneralDashboardRoute
-  InventoryRoute: typeof InventoryRoute
-  PayrollCalculateRoute: typeof PayrollCalculateRoute
-  PayrollSettingsRoute: typeof PayrollSettingsRoute
-  PermissionsSettingsRoute: typeof PermissionsSettingsRoute
-  PriceServicesSettingsRoute: typeof PriceServicesSettingsRoute
-  ProvidersSettingsRoute: typeof ProvidersSettingsRoute
-  PurchasesRoute: typeof PurchasesRoute
-  PurchasesHistoryRoute: typeof PurchasesHistoryRoute
-  SalesRoute: typeof SalesRoute
-  SalesHistoryRoute: typeof SalesHistoryRoute
-  SalesIncomesRoute: typeof SalesIncomesRoute
-  TimeAttendenceSettingsRoute: typeof TimeAttendenceSettingsRoute
-  UsersSettingsRoute: typeof UsersSettingsRoute
-  CatalogsCatalogKeyRoute: typeof CatalogsCatalogKeyRoute
-  CatalogsIndexRoute: typeof CatalogsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -479,172 +449,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof _publicRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/accountPerPay': {
-      id: '/accountPerPay'
+    '/__authenticated/accountPerPay': {
+      id: '/__authenticated/accountPerPay'
       path: '/accountPerPay'
       fullPath: '/accountPerPay'
-      preLoaderRoute: typeof AccountPerPayRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof _authenticatedAccountPerPayRouteImport
+      parentRoute: typeof _authenticatedRoute
     }
-    '/accountabilityGeneral': {
-      id: '/accountabilityGeneral'
-      path: '/accountabilityGeneral'
-      fullPath: '/accountabilityGeneral'
-      preLoaderRoute: typeof AccountabilityGeneralRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/accountingModule': {
-      id: '/accountingModule'
+    '/__authenticated/accountingModule': {
+      id: '/__authenticated/accountingModule'
       path: '/accountingModule'
       fullPath: '/accountingModule'
-      preLoaderRoute: typeof AccountingModuleRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof _authenticatedAccountingModuleRouteImport
+      parentRoute: typeof _authenticatedRoute
     }
-    '/benefits': {
-      id: '/benefits'
+    '/__authenticated/benefits': {
+      id: '/__authenticated/benefits'
       path: '/benefits'
       fullPath: '/benefits'
-      preLoaderRoute: typeof BenefitsRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof _authenticatedBenefitsRouteImport
+      parentRoute: typeof _authenticatedRoute
     }
-    '/bonusSettings': {
-      id: '/bonusSettings'
-      path: '/bonusSettings'
-      fullPath: '/bonusSettings'
-      preLoaderRoute: typeof BonusSettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cashFlow': {
-      id: '/cashFlow'
+    '/__authenticated/cashFlow': {
+      id: '/__authenticated/cashFlow'
       path: '/cashFlow'
       fullPath: '/cashFlow'
-      preLoaderRoute: typeof CashFlowRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof _authenticatedCashFlowRouteImport
+      parentRoute: typeof _authenticatedRoute
     }
-    '/controlCosts': {
-      id: '/controlCosts'
+    '/__authenticated/controlCosts': {
+      id: '/__authenticated/controlCosts'
       path: '/controlCosts'
       fullPath: '/controlCosts'
-      preLoaderRoute: typeof ControlCostsRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof _authenticatedControlCostsRouteImport
+      parentRoute: typeof _authenticatedRoute
     }
-    '/employeeAttendence': {
-      id: '/employeeAttendence'
+    '/__authenticated/employeeAttendence': {
+      id: '/__authenticated/employeeAttendence'
       path: '/employeeAttendence'
       fullPath: '/employeeAttendence'
-      preLoaderRoute: typeof EmployeeAttendenceRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof _authenticatedEmployeeAttendenceRouteImport
+      parentRoute: typeof _authenticatedRoute
     }
-    '/employeeFiles': {
-      id: '/employeeFiles'
+    '/__authenticated/employeeFiles': {
+      id: '/__authenticated/employeeFiles'
       path: '/employeeFiles'
       fullPath: '/employeeFiles'
-      preLoaderRoute: typeof EmployeeFilesRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof _authenticatedEmployeeFilesRouteImport
+      parentRoute: typeof _authenticatedRoute
     }
-    '/generalDashboard': {
-      id: '/generalDashboard'
+    '/__authenticated/generalDashboard': {
+      id: '/__authenticated/generalDashboard'
       path: '/generalDashboard'
       fullPath: '/generalDashboard'
-      preLoaderRoute: typeof GeneralDashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/inventory': {
-      id: '/inventory'
-      path: '/inventory'
-      fullPath: '/inventory'
-      preLoaderRoute: typeof InventoryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/payrollCalculate': {
-      id: '/payrollCalculate'
-      path: '/payrollCalculate'
-      fullPath: '/payrollCalculate'
-      preLoaderRoute: typeof PayrollCalculateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/payrollSettings': {
-      id: '/payrollSettings'
-      path: '/payrollSettings'
-      fullPath: '/payrollSettings'
-      preLoaderRoute: typeof PayrollSettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/permissionsSettings': {
-      id: '/permissionsSettings'
-      path: '/permissionsSettings'
-      fullPath: '/permissionsSettings'
-      preLoaderRoute: typeof PermissionsSettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/priceServicesSettings': {
-      id: '/priceServicesSettings'
-      path: '/priceServicesSettings'
-      fullPath: '/priceServicesSettings'
-      preLoaderRoute: typeof PriceServicesSettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/providersSettings': {
-      id: '/providersSettings'
-      path: '/providersSettings'
-      fullPath: '/providersSettings'
-      preLoaderRoute: typeof ProvidersSettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/purchases': {
-      id: '/purchases'
-      path: '/purchases'
-      fullPath: '/purchases'
-      preLoaderRoute: typeof PurchasesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/purchasesHistory': {
-      id: '/purchasesHistory'
-      path: '/purchasesHistory'
-      fullPath: '/purchasesHistory'
-      preLoaderRoute: typeof PurchasesHistoryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sales': {
-      id: '/sales'
-      path: '/sales'
-      fullPath: '/sales'
-      preLoaderRoute: typeof SalesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/salesHistory': {
-      id: '/salesHistory'
-      path: '/salesHistory'
-      fullPath: '/salesHistory'
-      preLoaderRoute: typeof SalesHistoryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/salesIncomes': {
-      id: '/salesIncomes'
-      path: '/salesIncomes'
-      fullPath: '/salesIncomes'
-      preLoaderRoute: typeof SalesIncomesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/timeAttendenceSettings': {
-      id: '/timeAttendenceSettings'
-      path: '/timeAttendenceSettings'
-      fullPath: '/timeAttendenceSettings'
-      preLoaderRoute: typeof TimeAttendenceSettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/usersSettings': {
-      id: '/usersSettings'
-      path: '/usersSettings'
-      fullPath: '/usersSettings'
-      preLoaderRoute: typeof UsersSettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/__authenticated/dashboard': {
-      id: '/__authenticated/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof _authenticatedDashboardRouteImport
+      preLoaderRoute: typeof _authenticatedGeneralDashboardRouteImport
       parentRoute: typeof _authenticatedRoute
     }
     '/__authenticated/homePage': {
@@ -654,11 +512,102 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof _authenticatedHomePageRouteImport
       parentRoute: typeof _authenticatedRoute
     }
-    '/__authenticated/settings': {
-      id: '/__authenticated/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof _authenticatedSettingsRouteImport
+    '/__authenticated/inventory': {
+      id: '/__authenticated/inventory'
+      path: '/inventory'
+      fullPath: '/inventory'
+      preLoaderRoute: typeof _authenticatedInventoryRouteImport
+      parentRoute: typeof _authenticatedRoute
+    }
+    '/__authenticated/payrollCalculate': {
+      id: '/__authenticated/payrollCalculate'
+      path: '/payrollCalculate'
+      fullPath: '/payrollCalculate'
+      preLoaderRoute: typeof _authenticatedPayrollCalculateRouteImport
+      parentRoute: typeof _authenticatedRoute
+    }
+    '/__authenticated/payrollSettings': {
+      id: '/__authenticated/payrollSettings'
+      path: '/payrollSettings'
+      fullPath: '/payrollSettings'
+      preLoaderRoute: typeof _authenticatedPayrollSettingsRouteImport
+      parentRoute: typeof _authenticatedRoute
+    }
+    '/__authenticated/permissionsSettings': {
+      id: '/__authenticated/permissionsSettings'
+      path: '/permissionsSettings'
+      fullPath: '/permissionsSettings'
+      preLoaderRoute: typeof _authenticatedPermissionsSettingsRouteImport
+      parentRoute: typeof _authenticatedRoute
+    }
+    '/__authenticated/priceServicesSettings': {
+      id: '/__authenticated/priceServicesSettings'
+      path: '/priceServicesSettings'
+      fullPath: '/priceServicesSettings'
+      preLoaderRoute: typeof _authenticatedPriceServicesSettingsRouteImport
+      parentRoute: typeof _authenticatedRoute
+    }
+    '/__authenticated/providersSettings': {
+      id: '/__authenticated/providersSettings'
+      path: '/providersSettings'
+      fullPath: '/providersSettings'
+      preLoaderRoute: typeof _authenticatedProvidersSettingsRouteImport
+      parentRoute: typeof _authenticatedRoute
+    }
+    '/__authenticated/purchases': {
+      id: '/__authenticated/purchases'
+      path: '/purchases'
+      fullPath: '/purchases'
+      preLoaderRoute: typeof _authenticatedPurchasesRouteImport
+      parentRoute: typeof _authenticatedRoute
+    }
+    '/__authenticated/purchasesHistory': {
+      id: '/__authenticated/purchasesHistory'
+      path: '/purchasesHistory'
+      fullPath: '/purchasesHistory'
+      preLoaderRoute: typeof _authenticatedPurchasesHistoryRouteImport
+      parentRoute: typeof _authenticatedRoute
+    }
+    '/__authenticated/sales': {
+      id: '/__authenticated/sales'
+      path: '/sales'
+      fullPath: '/sales'
+      preLoaderRoute: typeof _authenticatedSalesRouteImport
+      parentRoute: typeof _authenticatedRoute
+    }
+    '/__authenticated/salesHistory': {
+      id: '/__authenticated/salesHistory'
+      path: '/salesHistory'
+      fullPath: '/salesHistory'
+      preLoaderRoute: typeof _authenticatedSalesHistoryRouteImport
+      parentRoute: typeof _authenticatedRoute
+    }
+    '/__authenticated/salesIncomes': {
+      id: '/__authenticated/salesIncomes'
+      path: '/salesIncomes'
+      fullPath: '/salesIncomes'
+      preLoaderRoute: typeof _authenticatedSalesIncomesRouteImport
+      parentRoute: typeof _authenticatedRoute
+    }
+    '/__authenticated/timeAttendenceSettings': {
+      id: '/__authenticated/timeAttendenceSettings'
+      path: '/timeAttendenceSettings'
+      fullPath: '/timeAttendenceSettings'
+      preLoaderRoute: typeof _authenticatedTimeAttendenceSettingsRouteImport
+      parentRoute: typeof _authenticatedRoute
+    }
+    '/__authenticated/unauthorized': {
+      id: '/__authenticated/unauthorized'
+      path: '/unauthorized'
+      fullPath: '/unauthorized'
+      preLoaderRoute: typeof _authenticatedUnauthorizedRouteImport
+      parentRoute: typeof _authenticatedRoute
+    }
+    '/__authenticated/usersSettings': {
+      id: '/__authenticated/usersSettings'
+      path: '/usersSettings'
+      fullPath: '/usersSettings'
+      preLoaderRoute: typeof _authenticatedUsersSettingsRouteImport
       parentRoute: typeof _authenticatedRoute
     }
     '/__public/forgotPassword': {
@@ -682,33 +631,87 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof _publicRegisterRouteImport
       parentRoute: typeof _publicRoute
     }
-    '/catalogs/': {
-      id: '/catalogs/'
+    '/__public/resetPassword': {
+      id: '/__public/resetPassword'
+      path: '/resetPassword'
+      fullPath: '/resetPassword'
+      preLoaderRoute: typeof _publicResetPasswordRouteImport
+      parentRoute: typeof _publicRoute
+    }
+    '/__authenticated/catalogs/': {
+      id: '/__authenticated/catalogs/'
       path: '/catalogs'
       fullPath: '/catalogs/'
-      preLoaderRoute: typeof CatalogsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof _authenticatedCatalogsIndexRouteImport
+      parentRoute: typeof _authenticatedRoute
     }
-    '/catalogs/$catalogKey': {
-      id: '/catalogs/$catalogKey'
+    '/__authenticated/catalogs/$catalogKey': {
+      id: '/__authenticated/catalogs/$catalogKey'
       path: '/catalogs/$catalogKey'
       fullPath: '/catalogs/$catalogKey'
-      preLoaderRoute: typeof CatalogsCatalogKeyRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof _authenticatedCatalogsCatalogKeyRouteImport
+      parentRoute: typeof _authenticatedRoute
     }
   }
 }
 
 interface _authenticatedRouteChildren {
-  _authenticatedDashboardRoute: typeof _authenticatedDashboardRoute
+  _authenticatedAccountPerPayRoute: typeof _authenticatedAccountPerPayRoute
+  _authenticatedAccountingModuleRoute: typeof _authenticatedAccountingModuleRoute
+  _authenticatedBenefitsRoute: typeof _authenticatedBenefitsRoute
+  _authenticatedCashFlowRoute: typeof _authenticatedCashFlowRoute
+  _authenticatedControlCostsRoute: typeof _authenticatedControlCostsRoute
+  _authenticatedEmployeeAttendenceRoute: typeof _authenticatedEmployeeAttendenceRoute
+  _authenticatedEmployeeFilesRoute: typeof _authenticatedEmployeeFilesRoute
+  _authenticatedGeneralDashboardRoute: typeof _authenticatedGeneralDashboardRoute
   _authenticatedHomePageRoute: typeof _authenticatedHomePageRoute
-  _authenticatedSettingsRoute: typeof _authenticatedSettingsRoute
+  _authenticatedInventoryRoute: typeof _authenticatedInventoryRoute
+  _authenticatedPayrollCalculateRoute: typeof _authenticatedPayrollCalculateRoute
+  _authenticatedPayrollSettingsRoute: typeof _authenticatedPayrollSettingsRoute
+  _authenticatedPermissionsSettingsRoute: typeof _authenticatedPermissionsSettingsRoute
+  _authenticatedPriceServicesSettingsRoute: typeof _authenticatedPriceServicesSettingsRoute
+  _authenticatedProvidersSettingsRoute: typeof _authenticatedProvidersSettingsRoute
+  _authenticatedPurchasesRoute: typeof _authenticatedPurchasesRoute
+  _authenticatedPurchasesHistoryRoute: typeof _authenticatedPurchasesHistoryRoute
+  _authenticatedSalesRoute: typeof _authenticatedSalesRoute
+  _authenticatedSalesHistoryRoute: typeof _authenticatedSalesHistoryRoute
+  _authenticatedSalesIncomesRoute: typeof _authenticatedSalesIncomesRoute
+  _authenticatedTimeAttendenceSettingsRoute: typeof _authenticatedTimeAttendenceSettingsRoute
+  _authenticatedUnauthorizedRoute: typeof _authenticatedUnauthorizedRoute
+  _authenticatedUsersSettingsRoute: typeof _authenticatedUsersSettingsRoute
+  _authenticatedCatalogsCatalogKeyRoute: typeof _authenticatedCatalogsCatalogKeyRoute
+  _authenticatedCatalogsIndexRoute: typeof _authenticatedCatalogsIndexRoute
 }
 
 const _authenticatedRouteChildren: _authenticatedRouteChildren = {
-  _authenticatedDashboardRoute: _authenticatedDashboardRoute,
+  _authenticatedAccountPerPayRoute: _authenticatedAccountPerPayRoute,
+  _authenticatedAccountingModuleRoute: _authenticatedAccountingModuleRoute,
+  _authenticatedBenefitsRoute: _authenticatedBenefitsRoute,
+  _authenticatedCashFlowRoute: _authenticatedCashFlowRoute,
+  _authenticatedControlCostsRoute: _authenticatedControlCostsRoute,
+  _authenticatedEmployeeAttendenceRoute: _authenticatedEmployeeAttendenceRoute,
+  _authenticatedEmployeeFilesRoute: _authenticatedEmployeeFilesRoute,
+  _authenticatedGeneralDashboardRoute: _authenticatedGeneralDashboardRoute,
   _authenticatedHomePageRoute: _authenticatedHomePageRoute,
-  _authenticatedSettingsRoute: _authenticatedSettingsRoute,
+  _authenticatedInventoryRoute: _authenticatedInventoryRoute,
+  _authenticatedPayrollCalculateRoute: _authenticatedPayrollCalculateRoute,
+  _authenticatedPayrollSettingsRoute: _authenticatedPayrollSettingsRoute,
+  _authenticatedPermissionsSettingsRoute:
+    _authenticatedPermissionsSettingsRoute,
+  _authenticatedPriceServicesSettingsRoute:
+    _authenticatedPriceServicesSettingsRoute,
+  _authenticatedProvidersSettingsRoute: _authenticatedProvidersSettingsRoute,
+  _authenticatedPurchasesRoute: _authenticatedPurchasesRoute,
+  _authenticatedPurchasesHistoryRoute: _authenticatedPurchasesHistoryRoute,
+  _authenticatedSalesRoute: _authenticatedSalesRoute,
+  _authenticatedSalesHistoryRoute: _authenticatedSalesHistoryRoute,
+  _authenticatedSalesIncomesRoute: _authenticatedSalesIncomesRoute,
+  _authenticatedTimeAttendenceSettingsRoute:
+    _authenticatedTimeAttendenceSettingsRoute,
+  _authenticatedUnauthorizedRoute: _authenticatedUnauthorizedRoute,
+  _authenticatedUsersSettingsRoute: _authenticatedUsersSettingsRoute,
+  _authenticatedCatalogsCatalogKeyRoute: _authenticatedCatalogsCatalogKeyRoute,
+  _authenticatedCatalogsIndexRoute: _authenticatedCatalogsIndexRoute,
 }
 
 const _authenticatedRouteWithChildren = _authenticatedRoute._addFileChildren(
@@ -719,12 +722,14 @@ interface _publicRouteChildren {
   _publicForgotPasswordRoute: typeof _publicForgotPasswordRoute
   _publicLoginRoute: typeof _publicLoginRoute
   _publicRegisterRoute: typeof _publicRegisterRoute
+  _publicResetPasswordRoute: typeof _publicResetPasswordRoute
 }
 
 const _publicRouteChildren: _publicRouteChildren = {
   _publicForgotPasswordRoute: _publicForgotPasswordRoute,
   _publicLoginRoute: _publicLoginRoute,
   _publicRegisterRoute: _publicRegisterRoute,
+  _publicResetPasswordRoute: _publicResetPasswordRoute,
 }
 
 const _publicRouteWithChildren =
@@ -734,31 +739,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   _authenticatedRoute: _authenticatedRouteWithChildren,
   _publicRoute: _publicRouteWithChildren,
-  AccountPerPayRoute: AccountPerPayRoute,
-  AccountabilityGeneralRoute: AccountabilityGeneralRoute,
-  AccountingModuleRoute: AccountingModuleRoute,
-  BenefitsRoute: BenefitsRoute,
-  BonusSettingsRoute: BonusSettingsRoute,
-  CashFlowRoute: CashFlowRoute,
-  ControlCostsRoute: ControlCostsRoute,
-  EmployeeAttendenceRoute: EmployeeAttendenceRoute,
-  EmployeeFilesRoute: EmployeeFilesRoute,
-  GeneralDashboardRoute: GeneralDashboardRoute,
-  InventoryRoute: InventoryRoute,
-  PayrollCalculateRoute: PayrollCalculateRoute,
-  PayrollSettingsRoute: PayrollSettingsRoute,
-  PermissionsSettingsRoute: PermissionsSettingsRoute,
-  PriceServicesSettingsRoute: PriceServicesSettingsRoute,
-  ProvidersSettingsRoute: ProvidersSettingsRoute,
-  PurchasesRoute: PurchasesRoute,
-  PurchasesHistoryRoute: PurchasesHistoryRoute,
-  SalesRoute: SalesRoute,
-  SalesHistoryRoute: SalesHistoryRoute,
-  SalesIncomesRoute: SalesIncomesRoute,
-  TimeAttendenceSettingsRoute: TimeAttendenceSettingsRoute,
-  UsersSettingsRoute: UsersSettingsRoute,
-  CatalogsCatalogKeyRoute: CatalogsCatalogKeyRoute,
-  CatalogsIndexRoute: CatalogsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

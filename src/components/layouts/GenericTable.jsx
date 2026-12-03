@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faChevronLeft, faChevronRight, faEraser, faPenToSquare, faTrash, faUserPlus } from '@fortawesome/free-solid-svg-icons'
 import { flexRender } from '@tanstack/react-table'
 import {
   useLegacyTable,
@@ -7,7 +9,7 @@ import {
 } from '@tanstack/react-table/legacy'
 import { useMemo, useState } from 'react'
 
-export function GenericTable({ data, columns, isEditable = false, onEdit, onDelete }) {
+export function GenericTable({ data, columns, isEditable = false, onEdit, onDelete, onCreate, createLabel = 'Nuevo' }) {
   const [globalFilter, setGlobalFilter] = useState('')
   // Modificamos las columnas dinámicamente si se requiere edición
   const finalColumns = useMemo(() => {
@@ -27,12 +29,14 @@ export function GenericTable({ data, columns, isEditable = false, onEdit, onDele
                 onClick={() => onEdit?.(rowData)}
                 className="text-xs font-bold text-emerald-700 hover:text-emerald-900 transition-colors uppercase tracking-wider"
               >
+                <FontAwesomeIcon className='mr-1.5' icon={faPenToSquare} />
                 Editar
               </button>
               <button
                 onClick={() => onDelete?.(rowData)}
                 className="text-xs font-bold text-rose-600 hover:text-rose-800 transition-colors uppercase tracking-wider"
               >
+                <FontAwesomeIcon className='mr-1.5' icon={faTrash} />
                 Eliminar
               </button>
             </div>
@@ -76,19 +80,20 @@ export function GenericTable({ data, columns, isEditable = false, onEdit, onDele
               onClick={() => setGlobalFilter('')}
               className="absolute right-3 top-2.5 text-xs font-bold text-emerald-600 hover:text-emerald-800 uppercase tracking-wider"
             >
+              <FontAwesomeIcon className='mr-1.5' icon={faEraser} />
               Limpiar
             </button>
           )}
         </div>
 
-        {/* Agregar nuevo Empleado */}
-        <div className="text-xs font-medium text-emerald-800/80">
-          <button onClick={() => table.nextPage()}
-            className="px-4 py-2 text-xs font-bold border border-emerald-900 bg-emerald-900 text-white hover:bg-emerald-800 disabled:opacity-40 disabled:pointer-events-none transition-all shadow-sm shadow-emerald-950/20 rounded-lg">
-            
-            Registrar Empleado
+        {/* Alta de registros: solo si la pantalla indica qué hacer */}
+        {onCreate && (
+          <button type="button" onClick={onCreate}
+            className="px-4 py-2 text-xs font-bold border border-emerald-900 bg-emerald-900 text-white hover:bg-emerald-800 transition-all shadow-sm shadow-emerald-950/20 rounded-lg">
+            <FontAwesomeIcon className='mr-1.5' icon={faUserPlus} />
+            {createLabel}
           </button>
-        </div>
+        )}
 
         {/* Indicador de registros encontrados */}
         <div className="text-xs font-medium text-emerald-800/80">
@@ -138,6 +143,7 @@ export function GenericTable({ data, columns, isEditable = false, onEdit, onDele
             disabled={!table.getCanPreviousPage()}
             className="px-4 py-2 text-xs font-bold border border-emerald-200/80 rounded-lg bg-white text-emerald-900 hover:bg-emerald-50 disabled:opacity-40 disabled:pointer-events-none transition-all shadow-sm shadow-emerald-950/5"
           >
+            <FontAwesomeIcon className='mr-1.5' icon={faChevronLeft} />
             Anterior
           </button>
           <button
@@ -145,7 +151,7 @@ export function GenericTable({ data, columns, isEditable = false, onEdit, onDele
             disabled={!table.getCanNextPage()}
             className="px-4 py-2 text-xs font-bold border border-emerald-900 bg-emerald-900 text-white hover:bg-emerald-800 disabled:opacity-40 disabled:pointer-events-none transition-all shadow-sm shadow-emerald-950/20 rounded-lg"
           >
-            Siguiente
+            Siguiente<FontAwesomeIcon className='ml-1.5' icon={faChevronRight} />
           </button>
         </div>
       </div>

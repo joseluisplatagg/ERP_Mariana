@@ -16,3 +16,41 @@
     }
   }
 }
+
+/* Hover visible y consistente para botones (y enlaces con aspecto de botón: clase `btn`).
+   Ver .claude/skills/botones-ui/SKILL.md */
+@layer base {
+  button:not(:disabled),
+  .btn {
+    cursor: pointer;
+  }
+
+  button:not(:disabled):hover,
+  .btn:hover {
+    filter: brightness(0.92) drop-shadow(0 4px 6px rgb(2 44 34 / 0.28));
+    translate: 0 -1px;
+  }
+
+  button:not(:disabled):active,
+  .btn:active {
+    translate: 0 0;
+    filter: brightness(0.88);
+  }
+
+  button:focus-visible,
+  .btn:focus-visible {
+    outline: 2px solid var(--color-emerald-600);
+    outline-offset: 2px;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  .btn {
+    translate: none !important;
+  }
+}

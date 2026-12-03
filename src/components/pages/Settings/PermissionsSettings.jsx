@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faFloppyDisk, faGear, faUserShield, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { useState, useMemo } from 'react';
 
 const ROLES_PERMISOS_MOCK = [
@@ -76,7 +78,7 @@ const PermissionsSettings = () => {
               >
                 <div className='flex justify-between items-center w-full'>
                   <span className={`text-xs font-bold ${rolSeleccionado?.id === rol.id ? 'text-white' : 'text-gray-900'}`}>
-                    {rol.nombre}
+                    <FontAwesomeIcon className='mr-1.5' icon={faUserShield} />{rol.nombre}
                   </span>
                   <span className={`text-[9px] font-mono ${rolSeleccionado?.id === rol.id ? 'text-emerald-200' : 'text-gray-400'}`}>
                     {rol.id}
@@ -106,7 +108,8 @@ const PermissionsSettings = () => {
                     onClick={() => setEsEdicion(true)}
                     className='text-[11px] font-bold text-emerald-900 hover:text-emerald-800 transition-colors cursor-pointer bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-100/50'
                   >
-                    ⚙️ Modificar Matriz
+                    <FontAwesomeIcon className='mr-1.5' icon={faGear} />
+                    Modificar Matriz
                   </button>
                 )}
               </div>
@@ -177,6 +180,7 @@ const PermissionsSettings = () => {
                     onClick={() => setEsEdicion(false)}
                     className='px-5 py-2.5 border border-gray-200 text-gray-500 hover:bg-gray-50 rounded-xl text-xs font-bold transition-colors cursor-pointer'
                   >
+                    <FontAwesomeIcon className='mr-1.5' icon={faXmark} />
                     Cancelar
                   </button>
                   <button 
@@ -187,6 +191,7 @@ const PermissionsSettings = () => {
                     }}
                     className='bg-emerald-900 hover:bg-emerald-800 text-white px-6 py-2.5 rounded-xl text-xs font-bold shadow-xs transition-colors cursor-pointer'
                   >
+                    <FontAwesomeIcon className='mr-1.5' icon={faFloppyDisk} />
                     Guardar Cambios
                   </button>
                 </div>

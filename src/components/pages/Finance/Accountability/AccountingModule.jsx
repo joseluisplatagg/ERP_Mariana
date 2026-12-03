@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faChartColumn, faCheck, faPenToSquare, faXmark } from '@fortawesome/free-solid-svg-icons'
 import React, { useState, useActionState } from 'react';
 
 // Datos de ejemplo del mismo periodo: los saldos finales de la balanza alimentan el balance,
@@ -201,6 +203,7 @@ const AccountingModule = () => {
                   : 'text-gray-500 hover:text-gray-900 border-transparent hover:bg-gray-50/50'
               }`}
             >
+              <FontAwesomeIcon className='mr-1.5' icon={faChartColumn} />
               {tab.label}
             </button>
           ))}
@@ -296,6 +299,7 @@ function BalanceGeneralTab() {
             onClick={() => setEditingAccount({ ...acc, sectionKey })}
             className="text-[11px] font-bold text-emerald-800 opacity-0 group-hover:opacity-100 hover:text-emerald-950 transition-all cursor-pointer"
           >
+            <FontAwesomeIcon className='mr-1.5' icon={faPenToSquare} />
             Editar
           </button>
         </td>
@@ -455,6 +459,7 @@ function BalanceGeneralTab() {
                   onClick={() => setEditingAccount(null)}
                   className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer"
                 >
+                  <FontAwesomeIcon className='mr-1.5' icon={faXmark} />
                   Cancelar
                 </button>
                 <button
@@ -462,6 +467,7 @@ function BalanceGeneralTab() {
                   disabled={isSaving}
                   className="flex-1 bg-emerald-800 hover:bg-emerald-900 text-white py-2 rounded-xl text-xs font-semibold transition-colors disabled:opacity-50 cursor-pointer"
                 >
+                  <FontAwesomeIcon className='mr-1.5' icon={faCheck} />
                   {isSaving ? 'Guardando...' : 'Aplicar Ajuste'}
                 </button>
               </div>
@@ -540,6 +546,7 @@ function EstadoResultadosTab() {
             onClick={() => setEditingItem({ ...item, sectionKey })}
             className="text-[11px] font-bold text-emerald-800 opacity-0 group-hover:opacity-100 hover:text-emerald-950 transition-all cursor-pointer"
           >
+            <FontAwesomeIcon className='mr-1.5' icon={faPenToSquare} />
             Editar
           </button>
         </td>
@@ -704,6 +711,7 @@ function EstadoResultadosTab() {
                   onClick={() => setEditingItem(null)}
                   className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer"
                 >
+                  <FontAwesomeIcon className='mr-1.5' icon={faXmark} />
                   Cancelar
                 </button>
                 <button
@@ -711,6 +719,7 @@ function EstadoResultadosTab() {
                   disabled={isSaving}
                   className="flex-1 bg-emerald-800 hover:bg-emerald-900 text-white py-2 rounded-xl text-xs font-semibold transition-colors disabled:opacity-50 cursor-pointer"
                 >
+                  <FontAwesomeIcon className='mr-1.5' icon={faCheck} />
                   {isSaving ? 'Guardando...' : 'Aplicar Ajuste'}
                 </button>
               </div>
@@ -771,6 +780,7 @@ function EstadoFlujoTab() {
             onClick={() => setEditingItem({ ...item, sectionKey })}
             className="text-[11px] font-bold text-emerald-800 opacity-0 group-hover:opacity-100 hover:text-emerald-950 transition-all cursor-pointer"
           >
+            <FontAwesomeIcon className='mr-1.5' icon={faPenToSquare} />
             Editar
           </button>
         </td>
@@ -921,6 +931,7 @@ function EstadoFlujoTab() {
                   onClick={() => setEditingItem(null)}
                   className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer"
                 >
+                  <FontAwesomeIcon className='mr-1.5' icon={faXmark} />
                   Cancelar
                 </button>
                 <button
@@ -928,6 +939,7 @@ function EstadoFlujoTab() {
                   disabled={isSaving}
                   className="flex-1 bg-emerald-800 hover:bg-emerald-900 text-white py-2 rounded-xl text-xs font-semibold transition-colors disabled:opacity-50 cursor-pointer"
                 >
+                  <FontAwesomeIcon className='mr-1.5' icon={faCheck} />
                   {isSaving ? 'Guardando...' : 'Aplicar Ajuste'}
                 </button>
               </div>

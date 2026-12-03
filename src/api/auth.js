@@ -17,9 +17,18 @@ export const logout = async () => {
   }
 };
 
+/** Pide el correo de restablecimiento. La API responde igual exista o no la cuenta. */
+export const forgotPassword = (email) => apiClient.post('/login/forgot-password', { email }, { auth: false });
+
+/** Fija la contraseña con el token de un solo uso del correo; la API cierra todas las sesiones. */
+export const resetPassword = ({ token, newPassword }) =>
+  apiClient.post('/login/reset-password', { token, newPassword }, { auth: false });
+
 /** Roles y permisos (`modulo.accion`) del usuario con sesión. */
 export const getUserState = () => apiClient.get('/login/user-state');
 
-// TEMPORAL: las pantallas anteriores a la API todavía no exigen sesión.
-// Las rutas de catálogos sí la exigen (ver routes/catalogs.*).
-export const loginUser = async () => true;
+export const userStateQuery = {
+  queryKey: ['current-user'],
+  queryFn: getUserState,
+  staleTime: 5 * 60 * 1000,
+};

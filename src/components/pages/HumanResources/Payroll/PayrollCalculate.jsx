@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faCalculator, faFilePdf } from '@fortawesome/free-solid-svg-icons'
 import React, { useActionState } from 'react';
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
@@ -316,7 +318,7 @@ const downloadPayrollPDF = (data) => {
                     Procesando Desglose Financiero...
                   </>
                 ) : (
-                  'Calcular Nómina Completa'
+                  <><FontAwesomeIcon className='mr-1.5' icon={faCalculator} />Calcular Nómina Completa</>
                 )}
               </button>
             </div>
@@ -406,7 +408,7 @@ const downloadPayrollPDF = (data) => {
                     onClick={() => downloadPayrollPDF(data)}
                     className="w-full bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center justify-center gap-2 shadow-2xs cursor-pointer active:scale-[0.99]"
                 >
-                    <span className="text-emerald-800">📄</span> Descargar Recibo de Nómina (PDF)
+                    <FontAwesomeIcon className='mr-1.5' icon={faFilePdf} />Descargar Recibo de Nómina (PDF)
                 </button>
                 </div>
 

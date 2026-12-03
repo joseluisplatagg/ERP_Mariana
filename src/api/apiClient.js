@@ -1,6 +1,8 @@
 // Cliente de la API .NET (WS-02-ERP-SYSTEM). En desarrollo, Vite redirige /api al backend.
 const API_BASE_URL = import.meta.env.VITE_API_URL ?? '/api/v1';
 const SESSION_KEY = 'erp_session';
+/** Evento de `window`: la sesión venció y no se pudo renovar. */
+export const SESSION_EXPIRED = 'erp:session-expired';
 
 export const session = {
   get() {
@@ -57,6 +59,7 @@ function refreshSession() {
     const response = await send('POST', '/login/refresh-session', { body: { refreshToken }, auth: false });
     if (!response.ok) {
       session.clear();
+      window.dispatchEvent(new Event(SESSION_EXPIRED));
       return false;
     }
     session.set((await response.json()).result.data);

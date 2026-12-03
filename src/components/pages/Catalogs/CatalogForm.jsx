@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faFloppyDisk, faPlus, faTrash, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { fetchAll } from '../../../api/catalogs'
@@ -87,12 +89,14 @@ function RowsInput({ field, value, onChange }) {
             </label>
           ))}
           <button type="button" onClick={() => remove(index)} className="pb-3 text-rose-600 uppercase font-bold cursor-pointer">
+            <FontAwesomeIcon className='mr-1.5' icon={faTrash} />
             Quitar
           </button>
         </div>
       ))}
       <button type="button" onClick={add} className="self-start text-emerald-700 uppercase font-bold cursor-pointer">
-        + Agregar renglón
+        <FontAwesomeIcon className='mr-1.5' icon={faPlus} />
+        Agregar renglón
       </button>
     </fieldset>
   )
@@ -142,9 +146,11 @@ export default function CatalogForm({ definition, record, saving, error, onSubmi
       {error && <p role="alert" className="text-xs font-semibold text-rose-600">{error.message}</p>}
       <div className="flex gap-3 justify-end">
         <button type="button" onClick={onCancel} className="border border-gray-200 text-gray-600 hover:bg-gray-50 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
+          <FontAwesomeIcon className='mr-1.5' icon={faXmark} />
           Cancelar
         </button>
         <button type="submit" disabled={saving} className="bg-emerald-900 hover:bg-emerald-800 disabled:opacity-40 text-white px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
+          <FontAwesomeIcon className='mr-1.5' icon={faFloppyDisk} />
           {saving ? 'Guardando…' : 'Guardar'}
         </button>
       </div>

@@ -1,3 +1,4 @@
+import { faPlus } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faReceipt } from '@fortawesome/free-solid-svg-icons'
 import SaleTotals from './SaleTotals'
@@ -86,6 +87,7 @@ const SaleTicket = ({
             onClick={onNewSale}
             className="bg-emerald-900 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-2xs cursor-pointer"
           >
+            <FontAwesomeIcon className='mr-1.5' icon={faPlus} />
             Nueva venta
           </button>
         </div>

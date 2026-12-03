@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faCheck, faFilter, faXmark } from '@fortawesome/free-solid-svg-icons'
 import React, { useState, useTransition, useActionState } from 'react';
 
 // Catálogo maestro de prestaciones y beneficios con su estatus fiscal inicial
@@ -94,6 +96,7 @@ const Benefits = () =>{
                         : 'text-gray-500 hover:text-gray-900'
                     }`}
                   >
+                    <FontAwesomeIcon className='mr-1.5' icon={faFilter} />
                     {type === 'Todos' ? 'Todos' : type.split(' ')[0]}
                   </button>
                 ))}
@@ -151,10 +154,11 @@ const Benefits = () =>{
                         }`}
                       >
                         <span
-                          className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out ${
+                          className={`pointer-events-none inline-flex items-center justify-center text-[10px] text-emerald-900 h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out ${
                             benefit.active ? 'translate-x-5' : 'translate-x-0'
-                          }`}
-                        />
+                          }`}>
+                          <FontAwesomeIcon icon={benefit.active ? faCheck : faXmark} />
+                        </span>
                       </button>
                     </form>
                   </div>

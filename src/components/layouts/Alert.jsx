@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faXmark } from '@fortawesome/free-solid-svg-icons'
  import React, { useState } from 'react';
 
      const Alert = ({ message, type = 'info', onClose }) => {
@@ -41,7 +43,7 @@
                onClick={handleClose}
                className={`ml-4 ${textColorClass} hover:opacity-75 focus:outline-none`}
              >
-               &times;
+               <FontAwesomeIcon icon={faXmark} />
              </button>
            )}
          </div>

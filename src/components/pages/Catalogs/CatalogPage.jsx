@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faBan, faBolt, faCheck, faChevronLeft, faChevronRight, faLock, faPenToSquare, faPlus, faRotateLeft, faTrash } from '@fortawesome/free-solid-svg-icons'
 import { useState } from 'react'
 import { keepPreviousData, useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
 import { catalogApi, fetchAll } from '../../../api/catalogs'
@@ -43,7 +45,7 @@ function useColumns(definition) {
   return { columns, format }
 }
 
-export default function CatalogPage({ definition }) {
+export default function CatalogPage({ definition, createLabel = 'Nuevo', createIcon = faPlus }) {
   const api = catalogApi(definition.path)
   const queryClient = useQueryClient()
   const isVersion = definition.kind === 'version'
@@ -108,20 +110,20 @@ export default function CatalogPage({ definition }) {
     if (isVersion) {
       return (
         <>
-          {definition.approvable && record.pendingValidation && can('editar') && <button type="button" disabled={rowAction.isPending} onClick={() => approve(record)} className={`${linkButton} text-cyan-700`}>Aprobar</button>}
-          {can('editar') && !record.validTo && <button type="button" onClick={() => closePeriod(record)} className={`${linkButton} text-emerald-700`}>Cerrar</button>}
-          {can('eliminar') && <button type="button" onClick={() => deletePeriod(record)} className={`${linkButton} text-rose-600`}>Borrar</button>}
+          {definition.approvable && record.pendingValidation && can('editar') && <button type="button" disabled={rowAction.isPending} onClick={() => approve(record)} className={`${linkButton} text-cyan-700`}><FontAwesomeIcon className='mr-1.5' icon={faCheck} />Aprobar</button>}
+          {can('editar') && !record.validTo && <button type="button" onClick={() => closePeriod(record)} className={`${linkButton} text-emerald-700`}><FontAwesomeIcon className='mr-1.5' icon={faLock} />Cerrar</button>}
+          {can('eliminar') && <button type="button" onClick={() => deletePeriod(record)} className={`${linkButton} text-rose-600`}><FontAwesomeIcon className='mr-1.5' icon={faTrash} />Borrar</button>}
         </>
       )
     }
     return (
       <>
-        {can('editar') && <button type="button" onClick={() => openForm(record)} className={`${linkButton} text-emerald-700`}>Editar</button>}
+        {can('editar') && <button type="button" onClick={() => openForm(record)} className={`${linkButton} text-emerald-700`}><FontAwesomeIcon className='mr-1.5' icon={faPenToSquare} />Editar</button>}
         {can('editar') && record.isActive && definition.actions?.map((action) => (
-          <button key={action.name} type="button" disabled={rowAction.isPending} onClick={() => rowAction.mutate(() => api.action(record.id, action.name))} className={`${linkButton} text-cyan-700`}>{action.label}</button>
+          <button key={action.name} type="button" disabled={rowAction.isPending} onClick={() => rowAction.mutate(() => api.action(record.id, action.name))} className={`${linkButton} text-cyan-700`}><FontAwesomeIcon className='mr-1.5' icon={faBolt} />{action.label}</button>
         ))}
-        {record.isActive && can('eliminar') && <button type="button" onClick={() => deactivate(record)} className={`${linkButton} text-rose-600`}>Inactivar</button>}
-        {!record.isActive && can('editar') && <button type="button" onClick={() => rowAction.mutate(() => api.activate(record.id))} className={`${linkButton} text-cyan-700`}>Activar</button>}
+        {record.isActive && can('eliminar') && <button type="button" onClick={() => deactivate(record)} className={`${linkButton} text-rose-600`}><FontAwesomeIcon className='mr-1.5' icon={faBan} />Inactivar</button>}
+        {!record.isActive && can('editar') && <button type="button" onClick={() => rowAction.mutate(() => api.activate(record.id))} className={`${linkButton} text-cyan-700`}><FontAwesomeIcon className='mr-1.5' icon={faRotateLeft} />Activar</button>}
       </>
     )
   }
@@ -156,7 +158,8 @@ export default function CatalogPage({ definition }) {
           )}
           {can('crear') && (
             <button type="button" onClick={() => openForm(null)} className="bg-emerald-900 hover:bg-emerald-800 text-white px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
-              Nuevo
+              <FontAwesomeIcon className='mr-1.5' icon={createIcon} />
+              {createLabel}
             </button>
           )}
         </div>
@@ -211,8 +214,8 @@ export default function CatalogPage({ definition }) {
       <div className="flex items-center justify-between text-xs font-semibold text-gray-500">
         <span>{list.data?.totalCount ?? 0} registros · página {page} de {Math.max(1, list.data?.totalPages ?? 1)}</span>
         <div className="flex gap-3">
-          <button type="button" disabled={page === 1} onClick={() => setPage(page - 1)} className={linkButton}>Anterior</button>
-          <button type="button" disabled={!list.data?.hasNextPage} onClick={() => setPage(page + 1)} className={linkButton}>Siguiente</button>
+          <button type="button" disabled={page === 1} onClick={() => setPage(page - 1)} className={linkButton}><FontAwesomeIcon className='mr-1.5' icon={faChevronLeft} />Anterior</button>
+          <button type="button" disabled={!list.data?.hasNextPage} onClick={() => setPage(page + 1)} className={linkButton}>Siguiente<FontAwesomeIcon className='ml-1.5' icon={faChevronRight} /></button>
         </div>
       </div>
     </div>

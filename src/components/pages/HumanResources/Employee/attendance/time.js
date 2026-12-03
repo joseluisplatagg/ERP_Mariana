@@ -20,6 +20,9 @@ export function toIso(localInput) {
   return new Date(wanted - offset).toISOString();
 }
 
+/** Duración máxima de una jornada que admite la API. */
+export const MAX_SHIFT_MS = 24 * 60 * 60 * 1000;
+
 export const today = () => toLocalInput(Date.now()).slice(0, 10);
 
 export function addDays(date, days) {
