@@ -77,7 +77,7 @@ El orden sigue el plan del desglose, salvo Inventario, que se adelanta porque el
 **Probado (03-dic-2026):** eslint de los archivos tocados, `vite build` y navegador contra una **API simulada**. Falta repetirlo contra la API real.
 
 **Pendientes detectados:**
-- Front sin pantalla de cambio de contraseña: con `mustChangePassword` la API responde 403 en las acciones con permiso (sesión 3).
+- ~~Front sin pantalla de cambio de contraseña.~~ Resuelto en la sesión 3.
 - Confirmar el permiso asignado a las pantallas que aún no tienen API (tableros, finanzas, beneficios, configuración).
 - El rol de ventas necesita `ventas.ver`, `servicios.ver` y `catalogos.ver` para que `/sales` cargue sus datos.
 
@@ -133,7 +133,7 @@ Listo cuando: sin sesión ninguna pantalla privada abre y un usuario sin permiso
 | Aceptación del trabajador | Parcial: registro por registro y semana por semana |
 | Exportación | Hecho (CSV), sin totales |
 
-**Falta en el front:** `/timeAttendenceSettings` (depende del punto 7), lista de pendientes de aceptar (punto 4), vista de toda la plantilla (punto 6) y aviso para cambiar contraseña (sesión 3).
+**Falta en el front:** `/timeAttendenceSettings` (depende del punto 7), lista de pendientes de aceptar (punto 4) y vista de toda la plantilla (punto 6).
 
 ### Requisitos legales: por confirmar
 
@@ -158,11 +158,39 @@ Listo cuando: un trabajador registra su semana, el supervisor la corrige y se ex
 
 ## Sesión 3: usuarios, roles y permisos
 
-- [ ] Conectar `/usersSettings` (hoy datos fijos y formulario a medias).
-- [ ] Conectar `/permissionsSettings` a roles, módulos y permisos de la API.
-- [ ] Quitar roles de otro sistema ("Médico", "Paciente").
-- [ ] Guardar de verdad (hoy "Guardar Cambios" solo escribe en consola).
-- [ ] Evaluar una pantalla de auditoría (`AuditController`).
+- [x] Conectar `/usersSettings`: listado con filtros y paginación, alta con rol, edición de datos, asignar y quitar roles, inactivar y reactivar.
+- [x] Conectar `/permissionsSettings`: roles (alta, edición, duplicado, inactivación) y matriz de permisos por módulo. Los módulos llegan en `GET /permissions/matrix`.
+- [x] Quitar roles de otro sistema ("Médico", "Paciente"); se muestran los roles base de la API.
+- [x] Guardar de verdad.
+- [x] Pantalla de cambio de contraseña (`/changePassword`); con `mustChangePassword` el front obliga a pasar por ella.
+- [x] Evaluar una pantalla de auditoría (`AuditController`): **conviene** y la API ya la soporta (`GET /audit` y `GET /audit/accesses`, permiso `auditoria.ver`, paginadas). Solo lectura, dos pestañas: cambios y accesos. **Construida después**, ver "Auditoría" abajo.
+- [x] Pantalla de auditoría (`/auditSettings`, menú Configuración, permiso `auditoria.ver`).
+
+**Decisiones:** el alta se hace desde `/usersSettings` (`POST /login/register`). No hay pantalla para crear permisos: nacen del código de la API (`PermissionCatalog`). Los roles se inactivan; eliminar y restaurar no se expusieron. En la matriz, marcar una acción marca "Ver" y quitar "Ver" quita las demás.
+
+**Probado (03-dic-2026):** eslint de los archivos tocados, `vite build` y navegador contra la API en el commit `d4a0b2b` (sin cambios locales) con una base PostgreSQL desechable. Cambio de contraseña obligatorio; alta de usuario con rol Ventas; al entrar con él el menú y las rutas quedan filtrados; edición de datos; asignar y quitar rol (incluido el rechazo de quitar el último); inactivar (el inicio de sesión responde 401) y reactivar; crear, editar, inactivar, reactivar y duplicar un rol; guardar permisos y ver el efecto al volver a entrar. Ancho de 375 px emulado sin desbordar la página (la matriz se desplaza dentro de su tabla).
+**No probado:** la base de datos habitual, un teléfono físico, una cuenta con permisos parciales de administración (p. ej. `usuarios.crear` sin `roles.editar`, o el 403 al otorgar permisos que no se tienen), ediciones simultáneas (409), cuentas bloqueadas y paginación con más de 20 usuarios.
+
+### Auditoría
+
+Solo lectura, en `src/components/pages/Settings/AuditSettings.jsx` y `audit/`, con `src/api/audit.js`. Pestaña **Cambios**: filtros por entidad (nombre exacto de la tabla), id del registro, usuario y fechas; cada renglón muestra el antes y después por campo. Pestaña **Accesos**: filtros por correo, resultado, fechas y cuenta (se elige desde un renglón, para no teclear el id). 20, 50 o 100 renglones por página. Las fechas se toman como día local completo.
+
+**Probado (03-dic-2026):** eslint de los archivos tocados, `vite build` y navegador contra la API en el commit `de4f0a6` (sin cambios locales) con una base PostgreSQL desechable. Acciones creado, modificado, eliminado y restaurado; detalle de un cambio; filtros de entidad, id, usuario sin resultados, fechas, correo, resultado (contraseña incorrecta y correo desconocido) y cuenta; limpiar filtros; paginación con 32 cambios y 100 por página; enlace en el menú; usuario sin permisos (sin enlace, `/unauthorized` y 403 de la API); hover de un botón; anchos de 375, 1024 y 1440 px.
+**No probado:** la base de datos habitual, un teléfono físico, los resultados `bloqueado` y `cuenta_inactiva`, cambios de módulos distintos de usuarios y roles, la paginación de Accesos con más de una página, el mensaje de error con la API caída y el hover de cada botón por separado (es el estilo global).
+
+### Falta en el backend
+
+1. Restablecer la contraseña de otro usuario desde administración, y exigir el cambio en las cuentas creadas por alta (hoy `register` no activa `mustChangePassword`).
+2. Desbloquear una cuenta bloqueada; el listado informa `isLockedOut` pero no hay endpoint.
+3. Cambiar el correo de una cuenta.
+4. Alta con roles en una sola operación; hoy son dos llamadas y el usuario puede quedar sin rol.
+5. Auditoría: un endpoint con las entidades presentes en la bitácora (hoy el filtro es texto exacto y el front solo sugiere las tablas de seguridad).
+6. Auditoría: filtro por `action` en `GET /audit`.
+
+### Pendiente de decidir
+
+- `/employeeFiles` pide `catalogos.ver`, así que Ventas y Lavador la ven. Conviene revisarlo al conectarla (sesión 4), igual que las cifras fijas del inicio.
+- Un cambio de permisos hecho por otra persona puede tardar hasta 5 minutos en reflejarse en el menú de una sesión abierta (caché del front).
 
 ```text
 Sesión 3: usuarios, roles y permisos.

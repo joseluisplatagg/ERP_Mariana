@@ -24,6 +24,13 @@ export const forgotPassword = (email) => apiClient.post('/login/forgot-password'
 export const resetPassword = ({ token, newPassword }) =>
   apiClient.post('/login/reset-password', { token, newPassword }, { auth: false });
 
+/** Cambia la contraseña propia. La API cierra las demás sesiones y devuelve tokens nuevos. */
+export const changePassword = async ({ currentPassword, newPassword }) => {
+  const tokens = await apiClient.post('/login/change-password', { currentPassword, newPassword });
+  session.set(tokens);
+  return tokens;
+};
+
 /** Roles y permisos (`modulo.accion`) del usuario con sesión. */
 export const getUserState = () => apiClient.get('/login/user-state');
 

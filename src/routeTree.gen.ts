@@ -14,8 +14,10 @@ import { Route as _authenticatedRouteImport } from './routes/__authenticated'
 import { Route as _publicRouteImport } from './routes/__public'
 import { Route as _authenticatedAccountPerPayRouteImport } from './routes/__authenticated/accountPerPay'
 import { Route as _authenticatedAccountingModuleRouteImport } from './routes/__authenticated/accountingModule'
+import { Route as _authenticatedAuditSettingsRouteImport } from './routes/__authenticated/auditSettings'
 import { Route as _authenticatedBenefitsRouteImport } from './routes/__authenticated/benefits'
 import { Route as _authenticatedCashFlowRouteImport } from './routes/__authenticated/cashFlow'
+import { Route as _authenticatedChangePasswordRouteImport } from './routes/__authenticated/changePassword'
 import { Route as _authenticatedControlCostsRouteImport } from './routes/__authenticated/controlCosts'
 import { Route as _authenticatedEmployeeAttendenceRouteImport } from './routes/__authenticated/employeeAttendence'
 import { Route as _authenticatedEmployeeFilesRouteImport } from './routes/__authenticated/employeeFiles'
@@ -67,6 +69,12 @@ const _authenticatedAccountingModuleRoute =
     path: '/accountingModule',
     getParentRoute: () => _authenticatedRoute,
   } as any)
+const _authenticatedAuditSettingsRoute =
+  _authenticatedAuditSettingsRouteImport.update({
+    id: '/auditSettings',
+    path: '/auditSettings',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
 const _authenticatedBenefitsRoute = _authenticatedBenefitsRouteImport.update({
   id: '/benefits',
   path: '/benefits',
@@ -77,6 +85,12 @@ const _authenticatedCashFlowRoute = _authenticatedCashFlowRouteImport.update({
   path: '/cashFlow',
   getParentRoute: () => _authenticatedRoute,
 } as any)
+const _authenticatedChangePasswordRoute =
+  _authenticatedChangePasswordRouteImport.update({
+    id: '/changePassword',
+    path: '/changePassword',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
 const _authenticatedControlCostsRoute =
   _authenticatedControlCostsRouteImport.update({
     id: '/controlCosts',
@@ -224,8 +238,10 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/accountPerPay': typeof _authenticatedAccountPerPayRoute
   '/accountingModule': typeof _authenticatedAccountingModuleRoute
+  '/auditSettings': typeof _authenticatedAuditSettingsRoute
   '/benefits': typeof _authenticatedBenefitsRoute
   '/cashFlow': typeof _authenticatedCashFlowRoute
+  '/changePassword': typeof _authenticatedChangePasswordRoute
   '/controlCosts': typeof _authenticatedControlCostsRoute
   '/employeeAttendence': typeof _authenticatedEmployeeAttendenceRoute
   '/employeeFiles': typeof _authenticatedEmployeeFilesRoute
@@ -256,8 +272,10 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/accountPerPay': typeof _authenticatedAccountPerPayRoute
   '/accountingModule': typeof _authenticatedAccountingModuleRoute
+  '/auditSettings': typeof _authenticatedAuditSettingsRoute
   '/benefits': typeof _authenticatedBenefitsRoute
   '/cashFlow': typeof _authenticatedCashFlowRoute
+  '/changePassword': typeof _authenticatedChangePasswordRoute
   '/controlCosts': typeof _authenticatedControlCostsRoute
   '/employeeAttendence': typeof _authenticatedEmployeeAttendenceRoute
   '/employeeFiles': typeof _authenticatedEmployeeFilesRoute
@@ -291,8 +309,10 @@ export interface FileRoutesById {
   '/__public': typeof _publicRouteWithChildren
   '/__authenticated/accountPerPay': typeof _authenticatedAccountPerPayRoute
   '/__authenticated/accountingModule': typeof _authenticatedAccountingModuleRoute
+  '/__authenticated/auditSettings': typeof _authenticatedAuditSettingsRoute
   '/__authenticated/benefits': typeof _authenticatedBenefitsRoute
   '/__authenticated/cashFlow': typeof _authenticatedCashFlowRoute
+  '/__authenticated/changePassword': typeof _authenticatedChangePasswordRoute
   '/__authenticated/controlCosts': typeof _authenticatedControlCostsRoute
   '/__authenticated/employeeAttendence': typeof _authenticatedEmployeeAttendenceRoute
   '/__authenticated/employeeFiles': typeof _authenticatedEmployeeFilesRoute
@@ -325,8 +345,10 @@ export interface FileRouteTypes {
     | '/'
     | '/accountPerPay'
     | '/accountingModule'
+    | '/auditSettings'
     | '/benefits'
     | '/cashFlow'
+    | '/changePassword'
     | '/controlCosts'
     | '/employeeAttendence'
     | '/employeeFiles'
@@ -357,8 +379,10 @@ export interface FileRouteTypes {
     | '/'
     | '/accountPerPay'
     | '/accountingModule'
+    | '/auditSettings'
     | '/benefits'
     | '/cashFlow'
+    | '/changePassword'
     | '/controlCosts'
     | '/employeeAttendence'
     | '/employeeFiles'
@@ -391,8 +415,10 @@ export interface FileRouteTypes {
     | '/__public'
     | '/__authenticated/accountPerPay'
     | '/__authenticated/accountingModule'
+    | '/__authenticated/auditSettings'
     | '/__authenticated/benefits'
     | '/__authenticated/cashFlow'
+    | '/__authenticated/changePassword'
     | '/__authenticated/controlCosts'
     | '/__authenticated/employeeAttendence'
     | '/__authenticated/employeeFiles'
@@ -463,6 +489,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof _authenticatedAccountingModuleRouteImport
       parentRoute: typeof _authenticatedRoute
     }
+    '/__authenticated/auditSettings': {
+      id: '/__authenticated/auditSettings'
+      path: '/auditSettings'
+      fullPath: '/auditSettings'
+      preLoaderRoute: typeof _authenticatedAuditSettingsRouteImport
+      parentRoute: typeof _authenticatedRoute
+    }
     '/__authenticated/benefits': {
       id: '/__authenticated/benefits'
       path: '/benefits'
@@ -475,6 +508,13 @@ declare module '@tanstack/react-router' {
       path: '/cashFlow'
       fullPath: '/cashFlow'
       preLoaderRoute: typeof _authenticatedCashFlowRouteImport
+      parentRoute: typeof _authenticatedRoute
+    }
+    '/__authenticated/changePassword': {
+      id: '/__authenticated/changePassword'
+      path: '/changePassword'
+      fullPath: '/changePassword'
+      preLoaderRoute: typeof _authenticatedChangePasswordRouteImport
       parentRoute: typeof _authenticatedRoute
     }
     '/__authenticated/controlCosts': {
@@ -658,8 +698,10 @@ declare module '@tanstack/react-router' {
 interface _authenticatedRouteChildren {
   _authenticatedAccountPerPayRoute: typeof _authenticatedAccountPerPayRoute
   _authenticatedAccountingModuleRoute: typeof _authenticatedAccountingModuleRoute
+  _authenticatedAuditSettingsRoute: typeof _authenticatedAuditSettingsRoute
   _authenticatedBenefitsRoute: typeof _authenticatedBenefitsRoute
   _authenticatedCashFlowRoute: typeof _authenticatedCashFlowRoute
+  _authenticatedChangePasswordRoute: typeof _authenticatedChangePasswordRoute
   _authenticatedControlCostsRoute: typeof _authenticatedControlCostsRoute
   _authenticatedEmployeeAttendenceRoute: typeof _authenticatedEmployeeAttendenceRoute
   _authenticatedEmployeeFilesRoute: typeof _authenticatedEmployeeFilesRoute
@@ -686,8 +728,10 @@ interface _authenticatedRouteChildren {
 const _authenticatedRouteChildren: _authenticatedRouteChildren = {
   _authenticatedAccountPerPayRoute: _authenticatedAccountPerPayRoute,
   _authenticatedAccountingModuleRoute: _authenticatedAccountingModuleRoute,
+  _authenticatedAuditSettingsRoute: _authenticatedAuditSettingsRoute,
   _authenticatedBenefitsRoute: _authenticatedBenefitsRoute,
   _authenticatedCashFlowRoute: _authenticatedCashFlowRoute,
+  _authenticatedChangePasswordRoute: _authenticatedChangePasswordRoute,
   _authenticatedControlCostsRoute: _authenticatedControlCostsRoute,
   _authenticatedEmployeeAttendenceRoute: _authenticatedEmployeeAttendenceRoute,
   _authenticatedEmployeeFilesRoute: _authenticatedEmployeeFilesRoute,

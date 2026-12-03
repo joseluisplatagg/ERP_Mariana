@@ -5,6 +5,7 @@ import { CATALOGS, findCatalog } from '../catalogs/definitions';
 const SCREENS = {
   '/homepage': null,
   '/unauthorized': null,
+  '/changepassword': null,
   // La API deja a cada trabajador registrar su propia jornada sin permisos de nómina.
   '/employeeattendence': null,
   '/employeefiles': 'catalogos.ver',
@@ -23,6 +24,7 @@ const SCREENS = {
   '/salesincomes': 'ingresos.ver',
   '/userssettings': 'usuarios.ver',
   '/permissionssettings': 'roles.ver',
+  '/auditsettings': 'auditoria.ver',
   '/priceservicessettings': 'servicios.ver',
   '/providerssettings': 'productos.ver',
   '/payrollsettings': 'nomina.ver',
