@@ -89,17 +89,17 @@ Listo cuando: sin sesión ninguna pantalla privada abre y un usuario sin permiso
 
 ## Sesión 2: registro de jornada contra la API real
 
-- [x] Levantar el backend y probar entrada, salida, resumen semanal, captura, corrección, aceptación y exportación CSV. **Con una limitación:** el supervisor no puede capturar un día anterior a registros ya guardados (punto 1 del backend).
+- [x] Levantar el backend y probar entrada, salida, resumen semanal, captura, corrección, aceptación y exportación CSV. La captura de un día anterior a registros ya guardados se resolvió después (ver abajo).
 - [x] Probar usuario sin empleado ligado y usuario sin permisos (la API responde 403 o `UserHasNoEmployee`).
 - [x] Revisar la semana y las horas extra contra lo que calcula la API. Con los valores 2026 aprobados, 72 h dan 48 ordinarias, 9 dobles, 4 triples y 11 fuera de tope. La semana de **46 h (2027) no se probó** con registros: la API no admite horas futuras.
 - [x] Revisar uso en teléfono y manejo de zona horaria.
 - [ ] Definir una medida temporal si no queda listo a tiempo (propuesta abajo; falta decidir).
 
-**Corregido en el front (sin commit):**
+**Corregido en el front:**
 - En teléfono los registros se muestran en fichas; antes la tabla escondía columnas y botones.
 - Fondo gris en las pantallas con sesión cuando el equipo usa modo oscuro (`UserLayout.jsx`).
 - Jornada abierta más de 24 h: se avisa al trabajador que la debe cerrar el supervisor.
-- Captura de supervisor: se valida el periodo antes de guardar, para no dejar una entrada a medias, y se explica el rechazo por traslape.
+- Captura de supervisor: con salida se guarda la jornada completa en una sola operación y pide motivo; admite días olvidados.
 - Turno nocturno: la salida muestra su fecha. Los parámetros faltantes se nombran en español y dicen dónde aprobarlos.
 
 **Probado (03-dic-2026):** API en el commit `f7cafdd` (sin los cambios locales de Inventory) con una base PostgreSQL desechable y datos de prueba. Trabajador: entrada, salida y aceptación. Supervisor: captura, cierre, corrección y CSV (7 renglones con BOM, corregidos incluidos). Teléfono emulado a 375 px. eslint de los archivos de jornada y `UserLayout.jsx`, y `vite build`.
@@ -113,7 +113,7 @@ Listo cuando: sin sesión ninguna pantalla privada abre y un usuario sin permiso
 
 ### Falta en el backend
 
-1. **Bloqueante para el supervisor:** `POST /time-entries/clock-in` valida la entrada como un periodo sin fin, así que responde `TimeEntryOverlaps` si existe cualquier registro posterior. No se puede capturar un día olvidado. Se necesita un alta cerrada en una sola operación (por ejemplo `POST /time-entries` con `employeeId`, `clockIn`, `clockOut`, `breakMinutes`, `reason`, permiso `nomina.crear`) que valide el traslape con inicio y fin, y exija motivo.
+1. ~~Capturar un día olvidado con registros posteriores.~~ **Resuelto (03-dic-2026, commit `d4a0b2b` de la API, sin desplegar):** `POST /time-entries` (`employeeId`, `clockIn`, `clockOut`, `breakMinutes`, `reason`, `location`; permiso `nomina.crear`) guarda la jornada cerrada y valida el traslape con inicio y fin. El motivo usa la columna de corrección (sin migración) y en el CSV la columna se llama "Motivo de captura o correccion". Probado: 149 pruebas de integración en verde sobre `b4feb10` más estos cambios, y la captura desde el navegador.
 2. El rol **Supervisor** sembrado no tiene permisos `nomina.*` (Contador sí). Decidir si se agregan.
 3. Anular un registro capturado por error, con motivo y sin borrarlo. Hoy solo se puede corregir.
 4. Registros pendientes de conformidad de todas las semanas, y forma de que el trabajador manifieste desacuerdo.
@@ -133,7 +133,7 @@ Listo cuando: sin sesión ninguna pantalla privada abre y un usuario sin permiso
 | Aceptación del trabajador | Parcial: registro por registro y semana por semana |
 | Exportación | Hecho (CSV), sin totales |
 
-**Falta en el front:** `/timeAttendenceSettings` (depende del punto 7), captura de días olvidados (punto 1), lista de pendientes de aceptar (punto 4), vista de toda la plantilla (punto 6) y aviso para cambiar contraseña (sesión 3).
+**Falta en el front:** `/timeAttendenceSettings` (depende del punto 7), lista de pendientes de aceptar (punto 4), vista de toda la plantilla (punto 6) y aviso para cambiar contraseña (sesión 3).
 
 ### Requisitos legales: por confirmar
 
@@ -148,7 +148,7 @@ Ninguno se verificó en fuente oficial en esta sesión.
 
 ### Medida temporal (propuesta)
 
-Si el sistema no está en producción el 01-ene-2027: hoja diaria con empleado, fecha, entrada, salida, descanso y firma. Después se captura en el sistema **en orden cronológico** por empleado y antes de que registre días posteriores (por el punto 1). Validar con el contador o abogado que sirve mientras tanto.
+Si el sistema no está en producción el 01-ene-2027: hoja diaria con empleado, fecha, entrada, salida, descanso y firma. Después se captura en el sistema desde Supervisión, con motivo. Validar con el contador o abogado que sirve mientras tanto.
 
 ```text
 Sesión 2: registro de jornada.

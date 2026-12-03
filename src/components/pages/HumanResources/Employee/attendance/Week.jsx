@@ -21,7 +21,7 @@ const PARAMETERS = {
 
 export function WeekPicker({ week, onChange }) {
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap lg:flex-nowrap items-center gap-2">
       <button type="button" aria-label="Semana anterior" onClick={() => onChange(addDays(week, -7))} className={secondary}><FontAwesomeIcon icon={faChevronLeft} /></button>
       <span className="text-xs font-bold text-gray-700 text-center sm:min-w-44">
         {formatDay(week)} – {formatDay(addDays(week, 6))}
