@@ -1,6 +1,5 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import 'devicon/devicon.min.css';
 import { 
   createRouter, 
   RouterProvider,

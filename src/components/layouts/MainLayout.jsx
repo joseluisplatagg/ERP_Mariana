@@ -1,11 +1,9 @@
 
-import { Outlet, useLocation } from '@tanstack/react-router'
+import { Outlet } from '@tanstack/react-router'
 import Header from './Header';
 import Footer from './Footer';
 
 const MainLayout = () => {
-  const location = useLocation();
-
   return ( 
     // Min-h-screen obliga a la app a medir toda la pantalla
     <div className="min-h-screen flex flex-col justify-between w-full bg-cyan-50">

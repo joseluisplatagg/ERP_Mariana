@@ -1,13 +1,6 @@
 import React, {useState, useEffect} from 'react';
-import { Link, Navigate, useNavigate } from '@tanstack/react-router';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faHouseChimney, faUsersViewfinder, faComputer, faPaperPlane
-  , faArrowRightToBracket
-  } from '@fortawesome/free-solid-svg-icons';
-import logoImg from '../../../public/logo.png'
 
 const Header = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [visible, setVisible] = useState(true);
   const [prevScrollPos, setPrevScrollPos] = useState(0);
   
@@ -23,7 +16,6 @@ const Header = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, [prevScrollPos]);
-  const toggleMenu = () => setMenuOpen(!menuOpen);
 
   return (
     /* CONTENEDOR FLOTANTE INVISIBLE: Controla la posición fija y la animación de ocultar */
