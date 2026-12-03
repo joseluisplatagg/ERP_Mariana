@@ -8,6 +8,8 @@ const money = (amount) =>
 
 const PublicSale = ({
   catalog,
+  isLoading,
+  isChecking,
   lines,
   ivaRate,
   subtotal,
@@ -68,12 +70,24 @@ const PublicSale = ({
                     <span className="block text-gray-900 font-bold">{product.name}</span>
                     <span className="text-[11px] font-medium text-gray-400">{product.sku} · {product.category}</span>
                   </td>
-                  <td className="p-4 hidden sm:table-cell font-mono text-gray-700">{money(product.price)}</td>
+                  <td className="p-4 hidden sm:table-cell font-mono text-gray-700">
+                    {product.price === null ? (
+                      <span className="font-sans text-[11px] text-amber-700">{product.priceNote}</span>
+                    ) : (
+                      <>
+                        {money(product.price)}
+                        <span className="block font-sans text-[10px] text-gray-400">
+                          {product.includesTax ? 'IVA incluido' : 'más IVA'}
+                        </span>
+                      </>
+                    )}
+                  </td>
                   <td className="p-4 text-right">
                     <button
                       type="button"
                       onClick={() => onAddProduct(product)}
-                      className="bg-emerald-900 hover:bg-emerald-800 text-white px-3 py-1.5 rounded-xl text-[11px] font-bold shadow-2xs cursor-pointer"
+                      disabled={product.price === null}
+                      className="disabled:opacity-40 disabled:pointer-events-none bg-emerald-900 hover:bg-emerald-800 text-white px-3 py-1.5 rounded-xl text-[11px] font-bold shadow-2xs cursor-pointer"
                     >
                       <FontAwesomeIcon className="pr-1.5 text-[10px]" icon={faPlus} />
                       Agregar
@@ -83,7 +97,7 @@ const PublicSale = ({
               )) : (
                 <tr>
                   <td colSpan="3" className="p-8 text-center text-gray-400 italic font-medium">
-                    No hay servicios que coincidan con la búsqueda.
+                    {isLoading ? 'Cargando servicios…' : 'No hay servicios que coincidan con la búsqueda.'}
                   </td>
                 </tr>
               )}
@@ -157,11 +171,11 @@ const PublicSale = ({
 
         <button
           type="button"
-          disabled={lines.length === 0}
+          disabled={lines.length === 0 || isChecking}
           onClick={onContinue}
           className="bg-emerald-900 hover:bg-emerald-800 disabled:opacity-40 disabled:pointer-events-none text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-2xs cursor-pointer"
         >
-          Continuar a confirmación
+          {isChecking ? 'Validando…' : 'Continuar a confirmación'}
         </button>
       </section>
     </div>

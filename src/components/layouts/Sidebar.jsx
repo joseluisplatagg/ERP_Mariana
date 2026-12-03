@@ -1,23 +1,20 @@
 import React, { useState } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faHouse, faMoneyBill1Wave, faPercentage, faStopwatch, faCarCrash
-  ,faAddressBook, faUsers, faDiceD6, faRightFromBracket, faFileInvoiceDollar
+import { faHouse, faMoneyBill1Wave, faStopwatch, faCarCrash
+  ,faAddressBook, faUsers, faDiceD6, faRightFromBracket
   ,faPersonCirclePlus, faFileInvoice, faSquareMinus, faSquarePlus, faMoneyCheckDollar
   ,faSackDollar, faFilterCircleDollar, faClock, faChartLine, faReceipt,
-  faCirclePlus, faBoxesStacked ,faCashRegister
+  faCirclePlus, faBoxesStacked ,faCashRegister, faList
 } from '@fortawesome/free-solid-svg-icons';
+import { logout } from '../../api/auth'
 import logoImg from '../../../public/pasion.gif'
 
 export function Sidebar({ isOpen, setIsOpen }) {
   const navigate = useNavigate()
-  const [isOpenMobile, setIsOpenMobile] = useState(false)
   
   // Estado para controlar qué dropdown está abierto de manera independiente
   const [openDropdowns, setOpenDropdowns] = useState({})
-
-  const userRole = localStorage.getItem('user_role') || 'admin' 
-  const userName = "Mariana Admin "
 
   // 1. Definición de rutas por sección 
   const menuPersonal = [
@@ -73,11 +70,12 @@ export function Sidebar({ isOpen, setIsOpen }) {
         { to: '/salesIncomes', label: ' Ventas e Ingresos', icon: faReceipt },
       ]
     },
-    { 
-      label: ' Configuración', 
+    {
+      label: ' Configuración',
       isDropdown: true,
       submenu: [
-        { to: '/userSettings', label: ' Usuarios REQUIRED', icon: faUsers },
+        { to: '/catalogs', label: ' Catálogos', icon: faList },
+        { to: '/usersSettings', label: ' Usuarios REQUIRED', icon: faUsers },
         { to: '/permissionsSettings', label: ' Roles y Permisos', icon: faDiceD6 },
         { to: '/priceServicesSettings', label: ' Servicios y Precios', icon: faCarCrash },
         { to: '/providersSettings', label: ' Proveedores', icon: faAddressBook },
@@ -87,7 +85,8 @@ export function Sidebar({ isOpen, setIsOpen }) {
     },
   ]
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await logout()
     localStorage.clear()
     navigate({ to: '/login' })
   }
@@ -99,8 +98,7 @@ export function Sidebar({ isOpen, setIsOpen }) {
     }))
   }
 
-  // Decidir qué menú renderizar según el rol
-  const activeMenu = userRole === 'paciente' ? menuPacientes : menuPersonal
+  const activeMenu = menuPersonal
 
   // Función Limpiadora de texto (Remueve emojis, viñetas y espacios sobrantes)
   const cleanLabel = (label) => label.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑ() ]/g, '').trim()

@@ -41,6 +41,8 @@ import { Route as _authenticatedSettingsRouteImport } from './routes/__authentic
 import { Route as _publicForgotPasswordRouteImport } from './routes/__public/forgotPassword'
 import { Route as _publicLoginRouteImport } from './routes/__public/login'
 import { Route as _publicRegisterRouteImport } from './routes/__public/register'
+import { Route as CatalogsIndexRouteImport } from './routes/catalogs.index'
+import { Route as CatalogsCatalogKeyRouteImport } from './routes/catalogs.$catalogKey'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -200,6 +202,16 @@ const _publicRegisterRoute = _publicRegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => _publicRoute,
 } as any)
+const CatalogsIndexRoute = CatalogsIndexRouteImport.update({
+  id: '/catalogs/',
+  path: '/catalogs/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CatalogsCatalogKeyRoute = CatalogsCatalogKeyRouteImport.update({
+  id: '/catalogs/$catalogKey',
+  path: '/catalogs/$catalogKey',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -232,6 +244,8 @@ export interface FileRoutesByFullPath {
   '/forgotPassword': typeof _publicForgotPasswordRoute
   '/login': typeof _publicLoginRoute
   '/register': typeof _publicRegisterRoute
+  '/catalogs/$catalogKey': typeof CatalogsCatalogKeyRoute
+  '/catalogs/': typeof CatalogsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -264,6 +278,8 @@ export interface FileRoutesByTo {
   '/forgotPassword': typeof _publicForgotPasswordRoute
   '/login': typeof _publicLoginRoute
   '/register': typeof _publicRegisterRoute
+  '/catalogs/$catalogKey': typeof CatalogsCatalogKeyRoute
+  '/catalogs': typeof CatalogsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -299,6 +315,8 @@ export interface FileRoutesById {
   '/__public/forgotPassword': typeof _publicForgotPasswordRoute
   '/__public/login': typeof _publicLoginRoute
   '/__public/register': typeof _publicRegisterRoute
+  '/catalogs/$catalogKey': typeof CatalogsCatalogKeyRoute
+  '/catalogs/': typeof CatalogsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -333,6 +351,8 @@ export interface FileRouteTypes {
     | '/forgotPassword'
     | '/login'
     | '/register'
+    | '/catalogs/$catalogKey'
+    | '/catalogs/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -365,6 +385,8 @@ export interface FileRouteTypes {
     | '/forgotPassword'
     | '/login'
     | '/register'
+    | '/catalogs/$catalogKey'
+    | '/catalogs'
   id:
     | '__root__'
     | '/'
@@ -399,6 +421,8 @@ export interface FileRouteTypes {
     | '/__public/forgotPassword'
     | '/__public/login'
     | '/__public/register'
+    | '/catalogs/$catalogKey'
+    | '/catalogs/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -428,6 +452,8 @@ export interface RootRouteChildren {
   SalesIncomesRoute: typeof SalesIncomesRoute
   TimeAttendenceSettingsRoute: typeof TimeAttendenceSettingsRoute
   UsersSettingsRoute: typeof UsersSettingsRoute
+  CatalogsCatalogKeyRoute: typeof CatalogsCatalogKeyRoute
+  CatalogsIndexRoute: typeof CatalogsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -656,6 +682,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof _publicRegisterRouteImport
       parentRoute: typeof _publicRoute
     }
+    '/catalogs/': {
+      id: '/catalogs/'
+      path: '/catalogs'
+      fullPath: '/catalogs/'
+      preLoaderRoute: typeof CatalogsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catalogs/$catalogKey': {
+      id: '/catalogs/$catalogKey'
+      path: '/catalogs/$catalogKey'
+      fullPath: '/catalogs/$catalogKey'
+      preLoaderRoute: typeof CatalogsCatalogKeyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -717,6 +757,8 @@ const rootRouteChildren: RootRouteChildren = {
   SalesIncomesRoute: SalesIncomesRoute,
   TimeAttendenceSettingsRoute: TimeAttendenceSettingsRoute,
   UsersSettingsRoute: UsersSettingsRoute,
+  CatalogsCatalogKeyRoute: CatalogsCatalogKeyRoute,
+  CatalogsIndexRoute: CatalogsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
