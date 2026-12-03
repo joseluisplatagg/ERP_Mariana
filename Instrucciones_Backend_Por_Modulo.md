@@ -187,7 +187,9 @@ Por definir con el contador:
 - Las extras se calculan por **acumulado semanal**; no por exceso de cada día, descanso semanal, prima dominical ni festivos.
 - El rol **Supervisor** no tiene permisos de `nomina`, así que no captura ni corrige jornadas de su equipo. Dárselos le abriría también salarios y parámetros fiscales; si debe capturar, conviene un módulo de permisos propio (`asistencia`).
 
-**Pendiente:** aplicar migraciones, ligar usuarios con empleados, aprobar los parámetros de jornada y construir `/employeeAttendence` y `/timeAttendenceSettings` en el front.
+**Estado al 2026-12-03:** migraciones aplicadas en la base de desarrollo. Pantalla `/employeeAttendence` construida (pestañas "Mi jornada" y "Supervisión") y probada en el navegador contra una base desechable.
+
+**Pendiente:** ligar usuarios con empleados (`userId`), aprobar los parámetros de jornada y construir `/timeAttendenceSettings`. La justificación de ausencias de la maqueta anterior se quitó: no tiene endpoint.
 
 ---
 
