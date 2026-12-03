@@ -23,6 +23,10 @@ export const Route = createFileRoute('/__authenticated')({
       throw error
     }
     if (!user.isActive) throw toLogin()
+    // Con contraseña por cambiar la API rechaza toda acción con permiso: primero se cambia.
+    if (session.get().mustChangePassword && location.pathname.toLowerCase() !== '/changepassword') {
+      throw redirect({ to: '/changePassword', replace: true })
+    }
     if (!canOpen(location.pathname, user.permissions)) throw redirect({ to: '/unauthorized', replace: true })
   },
   component: UserLayout,

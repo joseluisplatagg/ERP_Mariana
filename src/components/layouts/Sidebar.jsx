@@ -6,7 +6,7 @@ import { faHouse, faMoneyBill1Wave, faStopwatch, faCarCrash
   ,faAddressBook, faUsers, faDiceD6, faRightFromBracket
   ,faPersonCirclePlus, faFileInvoice, faSquareMinus, faSquarePlus, faMoneyCheckDollar
   ,faSackDollar, faFilterCircleDollar, faClock, faChartLine, faReceipt,
-  faCirclePlus, faBoxesStacked ,faCashRegister, faList
+  faCirclePlus, faBoxesStacked ,faCashRegister, faList, faKey, faClipboardList
 } from '@fortawesome/free-solid-svg-icons';
 import { canOpen } from '../../access/permissions'
 import { logout } from '../../api/auth'
@@ -84,6 +84,7 @@ export function Sidebar({ isOpen, setIsOpen }) {
         { to: '/catalogs', label: ' Catálogos', icon: faList },
         { to: '/usersSettings', label: ' Usuarios', icon: faUsers },
         { to: '/permissionsSettings', label: ' Roles y Permisos', icon: faDiceD6 },
+        { to: '/auditSettings', label: ' Auditoría', icon: faClipboardList },
         { to: '/priceServicesSettings', label: ' Servicios y Precios', icon: faCarCrash },
         { to: '/providersSettings', label: ' Proveedores', icon: faAddressBook },
         { to: '/payrollSettings', label: ' Configuración de Nómina', icon: faMoneyCheckDollar },
@@ -231,6 +232,9 @@ export function Sidebar({ isOpen, setIsOpen }) {
 
         {/* 3. PARTE INFERIOR: USUARIO Y BOTÓN DE LOGOUT */}
         <div className="pt-4 border-t border-gray-100 flex flex-col gap-3">
+          <Link to='/changePassword' onClick={closeOnMobile} className='btn px-5 text-xs font-bold text-emerald-900 hover:underline'>
+            <FontAwesomeIcon className='mr-1.5' icon={faKey} />Cambiar contraseña
+          </Link>
           {/* Tarjeta de Información del Usuario */}
           <div className="flex items-center gap-3 px-2 py-1.5 rounded-xl bg-gray-50/80">
             {/* Botón de Cerrar Sesión de forma elegante */}
