@@ -13,6 +13,7 @@ const SaleTicket = ({
   iva,
   total,
   ivaRate,
+  vehicleType,
   requestsInvoice,
   rfc,
   businessName,
@@ -44,6 +45,10 @@ const SaleTicket = ({
               {requestsInvoice ? (businessName || rfc) : 'Público en general'}
             </span>
           </div>
+          <div className="flex justify-between text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
+            <span>Vehículo</span>
+            <span className="normal-case tracking-normal text-gray-700">{vehicleType}</span>
+          </div>
           {requestsInvoice && (
             <div className="flex justify-between text-[11px] font-semibold text-gray-400 uppercase tracking-wider">
               <span>RFC</span>
@@ -66,6 +71,10 @@ const SaleTicket = ({
           </ul>
 
           <SaleTotals subtotal={subtotal} iva={iva} total={total} ivaRate={ivaRate} />
+
+          <p role="note" className="text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-100 rounded-xl p-2 text-center">
+            Folio provisional: la venta aún no se registra en el sistema.
+          </p>
 
           <div className="text-center pt-2">
             <p className="text-sm font-black text-emerald-950">Gracias por su preferencia</p>
