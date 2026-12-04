@@ -290,8 +290,8 @@ Con la jornada de 46 h y el mismo sueldo semanal, el costo por hora sube cerca d
 | `/sales` | Conservar para particulares; guardar la venta, forma de pago, corte de caja, CFDI nominativo o global | P1 |
 | `/salesHistory` | Ventas y órdenes con estatus, filtros, reimpresión y cancelación con motivo | P1 |
 | `/priceServicesSettings` | Atajo a catálogos de servicios, tiempos, recetas, paquetes y listas; simulador de margen | P1 |
-| `/purchases`, `/purchasesHistory` | Compra con carga de XML, lote y caducidad, validación de deducibilidad | P1 |
-| `/inventory` | Existencias por almacén, traspasos, conteos, ajustes, alertas | P1 |
+| `/purchases`, `/purchasesHistory` | Compra con carga de XML, lote y caducidad, validación de deducibilidad. **03-dic-2026:** conectadas (borrador, recepción con lote y caducidad, cancelación, historial); faltan XML y deducibilidad, sin API | P1 |
+| `/inventory` | Existencias por almacén, traspasos, conteos, ajustes, alertas. **03-dic-2026:** conectada (existencias, lotes, movimientos, ajustes, traspasos, conteo físico, alertas); faltan reabasto, autos posibles, diluciones y consumo ([brecha](Brecha_Inventario.md)) | P1 |
 | `/providersSettings` | Redirigir al catálogo de proveedores | P2 |
 | `/accountPerPay` | Desde compras y gastos reales; programación de pagos | P1 |
 | `/accountingModule` | Solo lectura desde pólizas; quitar edición de saldos; corregir `\$` visible en el flujo; cuentas de servicios, no de mercancías; PTU sobre renta gravable | P2 |
@@ -332,7 +332,7 @@ Con la jornada de 46 h y el mismo sueldo semanal, el costo por hora sube cerca d
 
 ### 7.1 Estado actual
 
-En la base solo existen los esquemas de negocio `cat` (módulo Catalogs) y `fac` (módulo Billing). Los demás se crean desacoplados cuando se construya cada módulo. `01_esquema_negocio.sql` del backend queda como diseño de referencia: sus tablas en plural (`cat.productos`, `cat.clientes`, `cat.empleados`) no son la base a seguir.
+En la base existen los esquemas de negocio `cat` (módulo Catalogs) y `fac` (módulo Billing); el módulo Inventory (`inv`) ya está en la API con sus migraciones (commit `de4f0a6`; no se revisó la base desplegada). Los demás se crean desacoplados cuando se construya cada módulo. `01_esquema_negocio.sql` del backend queda como diseño de referencia: sus tablas en plural (`cat.productos`, `cat.clientes`, `cat.empleados`) no son la base a seguir.
 
 ### 7.2 Módulos y archivos
 
@@ -341,7 +341,7 @@ En la base solo existen los esquemas de negocio `cat` (módulo Catalogs) y `fac`
 | 0 | `cat` | Catalogs | Existe; se amplía | [00_cat_ampliacion.sql](bd/00_cat_ampliacion.sql) |
 | 1 | `nom` | Payroll | Por crear | [01_nom_payroll.sql](bd/01_nom_payroll.sql) |
 | 2 | `ven` | Sales | Por crear | [02_ven_sales.sql](bd/02_ven_sales.sql) |
-| 3 | `inv` | Inventory | Por crear | [03_inv_inventory.sql](bd/03_inv_inventory.sql) |
+| 3 | `inv` | Inventory | Existe (entregas A a E); front parcial | [03_inv_inventory.sql](bd/03_inv_inventory.sql) |
 | 4 | `gas` | Expenses | Por crear | [04_gas_expenses.sql](bd/04_gas_expenses.sql) |
 | 5 | `fin` | Finance | Por crear | [05_fin_finance.sql](bd/05_fin_finance.sql) |
 | — | `fac` | Billing | Existe; se amplía | [06_fac_ampliacion.sql](bd/06_fac_ampliacion.sql) |
