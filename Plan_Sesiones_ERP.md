@@ -295,12 +295,17 @@ Listo cuando: emito una factura de prueba y queda claro qué falta para timbrar 
 
 ## Sesión 9: nómina
 
-- [ ] Periodos, empleados, conceptos de percepción y deducción.
-- [ ] ISR por tarifa vigente; hoy es una tasa editable de 16 %.
-- [ ] Cuotas patronales, destajo y recibo.
-- [ ] `/payrollSettings` y `/timeAttendenceSettings`: parámetros con vigencia, turnos y festivos.
+- [x] Periodos semanales y quincenales, empleados con alta y conceptos de percepción y deducción. Los conceptos son fijos: no hay catálogo ni clave SAT.
+- [x] ISR por tarifa vigente y subsidio al empleo, con valores que el contador aprueba. Se quitó la tasa editable de 16 %.
+- [ ] Cuotas patronales, destajo y recibo. **Hechos:** cuotas IMSS, Infonavit, impuesto sobre nómina, aguinaldo (ISR con el art. 174 del Reglamento) y recibo de control en PDF. **Falta:** destajo, PTU, finiquito y timbrado.
+- [ ] `/payrollSettings` y `/timeAttendenceSettings`: parámetros con vigencia, turnos y festivos. **Hechos:** `/payrollSettings` (valores y tarifas con vigencia, fuente y aprobación; descansos obligatorios). **Falta:** turnos y `/timeAttendenceSettings`.
 - [ ] `/benefits`: reemplazar datos fijos.
-- [ ] Decidir integración con un sistema certificado o PAC para cálculo y timbrado.
+- [x] Decidir integración o desarrollo. **04-dic-2026:** se decidió desarrollar el cálculo ([plan y valores oficiales](Plan_Nomina_Sesion9.md)). El timbrado queda para un PAC, sin elegir.
+- [ ] El contador revisa los valores, los criterios y valida un recibo.
+
+**Estado (04-dic-2026):** la API está en la rama `feat/nomina-calculo` (worktree `.claude/worktrees/payroll-calc`) y el front en la rama `feat/nomina`; **con commit, sin subir y sin llegar a `main`**. Las pantallas necesitan esa rama de la API.
+**Probado:** 181 pruebas de la API (con PostgreSQL desechable), entre ellas un periodo completo desde la jornada con cifras calculadas a mano; `eslint` de los archivos de nómina y `vite build`; en navegador contra esa API: aprobar un valor, calcular sin valores aprobados, calcular, recibo, bono, recálculo, visto bueno, cierre y descansos. El aguinaldo, en navegador: crear el año, calcular, recibo y sus requisitos. El PDF se generó fuera del navegador con los datos de esas pruebas.
+**No probado:** validación del contador; datos reales de la empresa; periodo quincenal en pantalla; usuario sin permisos o solo con `nomina.ver` en pantalla; agregar o quitar descansos en pantalla; incidencias, visto bueno y cierre del aguinaldo en pantalla (sí en las pruebas de la API); aguinaldo proporcional contra la base de datos (sí en el cálculo); descarga del PDF desde el botón; la vista en móvil (el menú lateral abierto la tapa).
 
 ```text
 Sesión 9: nómina.
