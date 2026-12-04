@@ -256,10 +256,23 @@ Listo cuando: registro una compra y veo la existencia y el movimiento resultante
 
 ## Sesión 6: venta guardada, caja e historial
 
-- [ ] Guardar la venta; hoy el folio se genera en el navegador y se pierde.
-- [ ] Forma de pago, apertura y corte de caja.
-- [ ] `/salesHistory`: filtros, reimpresión y cancelación con motivo.
-- [ ] Datos para CFDI nominativo o global.
+- [x] Verificar la API (commit `4603a92`): **no tiene módulo de ventas** ni caja. Existen los eventos de venta y `ISalesDirectory`, sin quien los publique o implemente.
+- [x] Contratos para el backend: [Especificación de ventas](Especificacion_Backend_Ventas.md) (cambios a `bd/02`, reglas, endpoints, errores, integración y pruebas). Es propuesta; faltan las decisiones de su sección 8.
+- [ ] Guardar la venta; hoy el folio se genera en el navegador y se pierde. **Bloqueado por backend.**
+- [ ] Forma de pago, apertura y corte de caja. **Bloqueado por backend.**
+- [ ] `/salesHistory`: filtros, reimpresión y cancelación con motivo. **Bloqueado por backend.**
+- [ ] Datos para CFDI nominativo o global. Definidos en la especificación (3.5); falta construirlos y que el contador confirme los requisitos.
+
+**Probado (03-dic-2026):** no se cambió código. `eslint` de las pantallas de venta y sus rutas, `vite build` y, en el navegador, que `/sales` y `/salesHistory` sin sesión llevan al inicio de sesión, sin errores en consola.
+**No probado:** `/sales` con sesión (la API no estaba levantada) y ningún contrato de la especificación, porque no hay nada que ejecutar.
+
+### Falta en el backend
+
+1. Módulo `Sales` (`ven`): `cash-shifts` (consultar, abrir, ingresos y retiros, corte) y `public-sales` (crear, listar, detalle, cancelar, datos fiscales). Contratos en la sección 4 de la especificación.
+2. Ampliar `ICatalogDirectory` con precio, impuesto, validación de la selección y claves SAT.
+3. Publicar `PublicSaleCompletedEvent` y `PublicSaleCancelledEvent`; implementar `ISalesDirectory`.
+4. Constantes `ventas.crear`, `ventas.editar` y `ventas.eliminar`, y ruta del módulo en `seg.modulos`.
+5. Para facturar ventas (sesión 8): receptor sin cliente de catálogo, CFDI global y marca de venta facturada.
 
 ```text
 Sesión 6: venta, caja e historial.
@@ -269,9 +282,26 @@ Listo cuando: una venta persiste, aparece en el historial y cuadra en el corte, 
 
 ## Sesión 7: órdenes de servicio
 
+- [x] Verificar la API (`main` en `4603a92` y rama `claude/sales-module-eb7643` en `3adbd2f`): **no hay endpoints de órdenes, inspección ni tablero.** Sí existen los catálogos que usa una orden.
+- [x] Contratos para el backend: [Especificación de órdenes](Especificacion_Backend_Ordenes.md) (cambios a `bd/02` fase B, reglas, estatus, endpoints, errores, integración y pruebas). Es propuesta; faltan las decisiones de su sección 8.
 - [ ] `/orders`: alta por lote (VIN), modalidad, precios congelados y operarios.
+  - [x] Captura del lote, cotización vigente (convenio o lista general), revisión de reglas y reparto de operarios.
+  - [ ] Registrar, folio y precios congelados. **Bloqueado por backend.**
 - [ ] Recepción y entrega: checklist, daños, fotos y firma desde el teléfono.
+  - [x] Pantalla `/orders/inspection` con el checklist y los daños de Catálogos, foto y firma.
+  - [ ] Guardar y ligar a la orden; subir archivos. **Bloqueado por backend.**
 - [ ] Tablero de piso con estatus y bahías.
+  - [x] `/orders/board` con los estatus, sus transiciones y las bahías de Catálogos.
+  - [ ] Órdenes, ocupación, tiempos y cambios de estatus. **Bloqueado por backend.**
+
+**El criterio "una orden recorre desde registro hasta entrega" no se cumple:** las tres pantallas son vista previa y lo dicen en pantalla; nada se guarda ni se simula.
+
+**Probado (04-dic-2026):** eslint de los archivos de la sesión, `vite build` y navegador contra la API en el commit `4603a92` (copia limpia) con una base PostgreSQL desechable y datos de prueba. Alta en instalaciones: VIN inválido señalado, orden de compra obligatoria, convenio no probado (cotizó con lista general), total por unidad y del lote, reparto 60/40 y revisión de reglas aceptada. Alta en sitio: sucursal y unidad móvil, rechazo de un adicional sin servicio base. Recepción a 375 px emulado: 8 puntos, daño con tipo y foto (archivo generado), firma con arrastre y captura conservada al alternar con Entrega. Tablero. `/orders`, recepción y tablero a 375 px sin desbordar la página. `/sales` sigue cotizando tras el cambio a `useSaleCatalog`.
+**No probado:** la base de datos habitual, un teléfono físico (cámara y firma táctil), precios de convenio, un usuario sin `ventas.ver`, `catalogos.ver` o `inventario.ver`, mensajes de error con la API caída, VIN repetido, bahías de sucursal y el hover de cada botón (es el estilo global).
+
+**Falta en el backend:** todo lo de la [Especificación de órdenes](Especificacion_Backend_Ordenes.md). Antes hay que integrar a `main` la rama del módulo `Sales`.
+
+**Pendiente de decidir:** permisos propios `ordenes.*` (hoy `/orders` y el tablero piden `ventas.ver`; la recepción, `catalogos.ver`).
 
 ```text
 Sesión 7: órdenes de servicio.
@@ -281,11 +311,24 @@ Listo cuando: una orden recorre desde registro hasta entrega.
 
 ## Sesión 8: facturación, cobranza, pagos y gastos
 
-- [ ] `/invoices`: series, facturas y notas de crédito (hay controladores).
-- [ ] Verificar timbrado con PAC y complemento de pago.
-- [ ] `/receivables`: antigüedad y aplicación de pagos.
-- [ ] Cuentas por pagar desde compras y gastos reales; hoy el pago es simulado y dice generar póliza.
-- [ ] `/expenses`: comprobantes, deducibilidad y centro de costo.
+- [x] `/invoices`: series, facturas y notas de crédito, contra la API (menú Finanzas, permiso `facturacion.ver`).
+- [x] Verificar timbrado con PAC y complemento de pago: **no existen** en la API (commit `4603a92`). "Emitir" solo cambia el estatus y guarda un UUID tecleado; la pantalla lo dice.
+- [x] Contratos faltantes de timbrado, cobranza, gastos y cuentas por pagar: [Especificación de cobranza y gastos](Especificacion_Backend_Cobranza_Gastos.md). Es propuesta; lo fiscal falta confirmarlo.
+- [ ] `/receivables`: antigüedad y aplicación de pagos. **Bloqueado por backend.**
+- [ ] Cuentas por pagar con saldos, vencimientos y pagos. **Bloqueado por backend.**
+  - [x] `/accountPerPay`: se quitaron los datos fijos, el pago simulado y los textos de SPEI y póliza. Ahora lista las compras recibidas y aclara que no es un saldo por pagar (pide además `inventario.ver`).
+- [ ] `/expenses`: comprobantes, deducibilidad y centro de costo. **Bloqueado por backend.**
+
+**Probado (04-dic-2026):** API en el commit `4603a92` (copia sin cambios locales) con una base PostgreSQL desechable y datos de prueba; front en una copia de `HEAD` más solo los cambios de esta sesión (`eslint src` y `vite build` en verde), porque otras sesiones editaban la carpeta. En el navegador: series (alta, rechazo de repetida, inactivar y reactivar, aviso sin serie activa); factura PRU-1 con un servicio y un producto, descuento y retención (la vista previa coincidió con la API), edición del borrador y emisión sin timbre; rechazo de nota que rebasa el total, alta y cancelación de nota, rechazo al cancelar la factura con nota vigente y cancelación posterior; rechazo al emitir a cliente sin datos fiscales; emisión con folio fiscal ficticio y rechazo de uno repetido; filtros de estatus y fecha; `/accountPerPay` con una compra recibida; usuario Contador (403 en servicios y productos); 375 px emulado sin desbordar `/accountPerPay`, ni la lista, el formulario y el detalle de facturas.
+**No probado:** timbrado, cobros y pagos (no existen); la base de datos habitual; un teléfono físico; usuarios Ventas, Finanzas o de solo lectura; `/accountPerPay` sin `inventario.ver`; filtro por cliente, paginación con más de 20 renglones, conflictos simultáneos, factura con 200 partidas y el hover de cada botón (es el estilo global). El `404` de `flowbite.min.js` en consola viene de `index.html` y es anterior.
+
+### Falta en el backend
+
+1. Contador y Finanzas no tienen `servicios.ver` ni `productos.ver`: no pueden capturar partidas. Es lo más urgente.
+2. PAC: timbrado, cancelación ante el SAT, XML, PDF; datos fiscales copiados en la factura; clave SAT en productos.
+3. Cobranza: pagos, saldos, antigüedad y complemento de pago.
+4. Módulo Expenses: gastos, cuentas por pagar y pagos a proveedores.
+5. Ajustes a Billing (tasas por partida, concurrencia, idempotencia, fechas en día local, ligar UUID después de emitir). Detalle en la especificación.
 
 ```text
 Sesión 8: facturación, cobranza, pagos y gastos.
@@ -295,12 +338,17 @@ Listo cuando: emito una factura de prueba y queda claro qué falta para timbrar 
 
 ## Sesión 9: nómina
 
-- [ ] Periodos, empleados, conceptos de percepción y deducción.
-- [ ] ISR por tarifa vigente; hoy es una tasa editable de 16 %.
-- [ ] Cuotas patronales, destajo y recibo.
-- [ ] `/payrollSettings` y `/timeAttendenceSettings`: parámetros con vigencia, turnos y festivos.
+- [x] Periodos semanales y quincenales, empleados con alta y conceptos de percepción y deducción. Los conceptos son fijos: no hay catálogo ni clave SAT.
+- [x] ISR por tarifa vigente y subsidio al empleo, con valores que el contador aprueba. Se quitó la tasa editable de 16 %.
+- [ ] Cuotas patronales, destajo y recibo. **Hechos:** cuotas IMSS, Infonavit, impuesto sobre nómina, aguinaldo (ISR con el art. 174 del Reglamento) y recibo de control en PDF. **Falta:** destajo, PTU, finiquito y timbrado.
+- [ ] `/payrollSettings` y `/timeAttendenceSettings`: parámetros con vigencia, turnos y festivos. **Hechos:** `/payrollSettings` (valores y tarifas con vigencia, fuente y aprobación; descansos obligatorios). **Falta:** turnos y `/timeAttendenceSettings`.
 - [ ] `/benefits`: reemplazar datos fijos.
-- [ ] Decidir integración con un sistema certificado o PAC para cálculo y timbrado.
+- [x] Decidir integración o desarrollo. **04-dic-2026:** se decidió desarrollar el cálculo ([plan y valores oficiales](Plan_Nomina_Sesion9.md)). El timbrado queda para un PAC, sin elegir.
+- [ ] El contador revisa los valores, los criterios y valida un recibo.
+
+**Estado (04-dic-2026):** la API está en la rama `feat/nomina-calculo` (worktree `.claude/worktrees/payroll-calc`) y el front en la rama `feat/nomina`; **con commit, sin subir y sin llegar a `main`**. Las pantallas necesitan esa rama de la API.
+**Probado:** 181 pruebas de la API (con PostgreSQL desechable), entre ellas un periodo completo desde la jornada con cifras calculadas a mano; `eslint` de los archivos de nómina y `vite build`; en navegador contra esa API: aprobar un valor, calcular sin valores aprobados, calcular, recibo, bono, recálculo, visto bueno, cierre y descansos. El aguinaldo, en navegador: crear el año, calcular, recibo y sus requisitos. El PDF se generó fuera del navegador con los datos de esas pruebas.
+**No probado:** validación del contador; datos reales de la empresa; periodo quincenal en pantalla; usuario sin permisos o solo con `nomina.ver` en pantalla; agregar o quitar descansos en pantalla; incidencias, visto bueno y cierre del aguinaldo en pantalla (sí en las pruebas de la API); aguinaldo proporcional contra la base de datos (sí en el cálculo); descarga del PDF desde el botón; la vista en móvil (el menú lateral abierto la tapa).
 
 ```text
 Sesión 9: nómina.
@@ -310,12 +358,24 @@ Listo cuando: un periodo de prueba se calcula desde la jornada y el contador val
 
 ## Sesión 10: contabilidad real y flujo de efectivo
 
-- [ ] Catálogo de cuentas, reglas contables, pólizas, periodos y cierre.
-- [ ] Balance, resultados, flujo y balanza derivados de pólizas y en solo lectura.
-- [ ] Quitar la edición manual de saldos.
-- [ ] PTU sobre renta gravable e impuestos según régimen, validados por el contador.
-- [ ] `/cashFlow`: real y proyectado a 13 semanas.
+- [x] Verificar la API (`main`, commit `4603a92`): **no tiene módulo de contabilidad**. Contratos en [Especificación de contabilidad](Especificacion_Backend_Contabilidad.md).
+- [ ] Catálogo de cuentas, reglas contables, pólizas, periodos y cierre. **Bloqueado por backend.**
+- [x] Balance, resultados, flujo y balanza derivados de pólizas y en solo lectura, un archivo por pestaña. **Con pólizas de ejemplo**, avisado en pantalla.
+- [x] Quitar la edición manual de saldos.
+- [ ] PTU sobre renta gravable e impuestos según régimen, validados por el contador. Se quitó la estimación de ISR 30 % y PTU 10 %; solo aparece lo registrado en pólizas.
+- [x] `/cashFlow`: real (hasta 13 semanas desde la primera póliza) y proyectado a 13 semanas. **Con datos de ejemplo.**
 - [ ] `/taxes`: papel de trabajo mensual.
+
+**Probado (04-dic-2026):** `eslint` de los archivos tocados y `vite build`. Un guion sobre el cálculo: los cuatro amarres cuadran en 325 periodos, la póliza de prueba se refleja en balanza, balance, resultados y flujo, y una póliza descuadrada se detecta. En el navegador, con sesión y permisos simulados: pestañas, póliza de prueba, periodo inválido, proyección y flujo real, sin errores en consola.
+**No probado:** contra la API (no hay módulo y no estaba levantada), con un usuario real o sin `finanzas.ver`, ni los contratos de la especificación. El criterio "Listo cuando" se cumple solo con datos de ejemplo.
+
+### Falta en el backend
+
+1. Módulo `Finance` (`fin`): `ledger-accounts`, `bank-accounts`, `accounting-rules`, `journal-entries` (con reversa), `accounting-periods`, `accounting-events` pendientes, `finance-reports` (balanza, balance, resultados, flujo, semanal, proyección, auxiliar) y `scheduled-cash-flows`. Contratos en la sección 4 de la especificación.
+2. Cambios a `bd/05`: actividad de flujo, reversa de póliza, auditoría de cierre, eventos pendientes y partidas programadas (sección 2).
+3. Constantes `PermissionCatalog.Finanzas`.
+4. Eventos: importes en los de venta; publicar facturación, cobros, nómina, gastos, mermas y reversa de consumo (sección 5).
+5. Decisiones del contador (sección 8).
 
 ```text
 Sesión 10: contabilidad.
@@ -325,9 +385,32 @@ Listo cuando: una póliza de prueba se refleja en balanza, balance, resultados y
 
 ## Sesión 11: tableros y costos
 
-- [ ] `/generalDashboard` y `/salesIncomes`: indicadores y alertas de cumplimiento.
+- [x] `/generalDashboard` y `/salesIncomes`: indicadores y alertas de cumplimiento, cada uno con su fuente. **Las cifras de venta y caja requieren integrar en la API la rama `claude/sales-module-eb7643`**; con `main` (`4603a92`) se muestran como "Sin dato".
 - [ ] `/controlCosts`: costo y margen por servicio, agencia y modalidad.
+  - [x] Margen por servicio (venta al público), costo real de insumos por servicio y tamaño, y desviación contra receta.
+  - [ ] Mano de obra e indirectos con datos del sistema: hoy son supuestos que captura el usuario y no se guardan. **Bloqueado por backend.**
+  - [ ] Destajo, traslado, agencia y modalidad. **Bloqueado por backend (órdenes).**
 - [ ] `/company` y `/compliance` si no se cubrieron antes.
+  - [x] `/company` lleva al catálogo `companies` (menú Configuración).
+  - [ ] `/compliance`: la API no tiene módulo; las alertas disponibles están en el tablero general.
+
+**Probado (04-dic-2026):** eslint de los archivos tocados, `vite build` y navegador contra una copia de la rama `claude/sales-module-eb7643` (`3adbd2f`) con PostgreSQL desechable y datos de prueba. Venta cobrada 1,334.00 (4 pagadas, 1 cancelada; 696.00 tarjeta y 638.00 efectivo), facturado 4,640.00, compras 3,400.00, insumos 68.00, inventario 3,307.00 (igual que `/inventory`), compras igual que `/purchasesHistory`, personal igual que Inicio, diferencia de caja −10.00, 13 h 15 min y desviación de consumo 125 %; coinciden con lo cargado. Costeo con supuestos revisado a mano. Usuario sin permisos de origen (cada cifra dice qué permiso falta). API `main` sin Ventas. `/company`. Tablero y costos a 375 px emulado sin desbordar la página.
+**No probado:** la base de datos habitual, un teléfono físico, volúmenes grandes (los totales recorren todas las páginas y el desglose pide cada venta por separado), notas de crédito con importe, listas por vencer, lotes caducados, alertas de reorden o pendientes con valor mayor que cero, órdenes de servicio, paginación de la desviación, cambio de periodo, el botón "Actualizar" y el hover de cada botón (es el estilo global; se revisó uno).
+
+**Coincidencia con módulos de origen:** `/salesHistory` y la pantalla de facturación no se compararon; venta, facturación, caja y consumo se cuadraron contra los datos cargados por API.
+
+### Falta en el backend
+
+1. Integrar el módulo Sales a `main`.
+2. Resúmenes agregados por periodo (ventas por día, servicio y forma de pago; facturado por cliente; valor de inventario; horas). Hoy el front recorre todas las páginas y pide el detalle venta por venta.
+3. Nómina calculada por periodo con cargas patronales, para costo por minuto real y costo laboral / ventas.
+4. Gastos e indirectos por centro de costo, y regla de asignación por servicio.
+5. Órdenes de servicio con cliente, modalidad, operarios, tiempos reales, destajo, retrabajo y bahía: margen por agencia y modalidad, unidades por operario y hora, tiempo contra estándar, ocupación.
+6. Cobranza (aplicación de pagos): días de cartera.
+7. Contabilidad (pólizas): utilidad, balance y flujo.
+8. Cumplimiento: REPSE, opiniones, permisos, contratos y vencimientos (`/compliance`).
+9. Filtro por fecha en `GET /credit-notes`, y costo por vehículo agrupado a la vez por servicio y tamaño.
+10. Filtro en `GET /time-entries` para jornadas abiertas sin importar el periodo.
 
 ```text
 Sesión 11: tableros y costos.

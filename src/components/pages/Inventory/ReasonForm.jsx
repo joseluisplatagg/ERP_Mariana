@@ -6,7 +6,7 @@ import { card, input, label, primary, secondary } from '../HumanResources/Employ
 import { Errors } from './shared/ui'
 
 /** Confirmación con motivo obligatorio (reversas y cancelaciones). `onSubmit` recibe `{ reason, idempotencyKey }`. */
-export default function ReasonForm({ title, hint, action, saving, error, onSubmit, onCancel }) {
+export default function ReasonForm({ title, hint, action, saving, error, onSubmit, onCancel, maxLength = 500 }) {
   const [key] = useState(newIdempotencyKey)
   const [reason, setReason] = useState('')
 
@@ -17,7 +17,7 @@ export default function ReasonForm({ title, hint, action, saving, error, onSubmi
         <p className="text-xs font-semibold text-gray-500">{hint}</p>
       </div>
       <label className={label}>Motivo
-        <input autoFocus className={input} required maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} />
+        <input autoFocus className={input} required maxLength={maxLength} value={reason} onChange={(e) => setReason(e.target.value)} />
       </label>
       <Errors of={[error]} />
       <div className="flex flex-wrap justify-end gap-2">
