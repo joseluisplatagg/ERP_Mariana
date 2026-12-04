@@ -231,11 +231,22 @@ Listo cuando: no quedan datos de otro giro y el lint pasa.
 
 ## Sesión 5: inventario y compras
 
-- [ ] Confirmar qué cubren `Lots`, `Purchases`, `Stock` y `StockMovements`.
-- [ ] `/inventory`: existencias por almacén, lotes, caducidad, movimientos y ajustes.
-- [ ] `/purchases` y `/purchasesHistory`: alta e historial.
-- [ ] Listar lo que falte: conteos, traspasos, consumo por auto, alertas.
-- [ ] Actualizar el desglose, que da el módulo de inventario por crear.
+- [x] Confirmar qué cubren `Lots`, `Purchases`, `Stock` y `StockMovements`.
+- [x] `/inventory`: existencias por almacén, lotes, caducidad, movimientos y ajustes (más las alertas de `GET /stock/alerts`).
+- [x] `/purchases` y `/purchasesHistory`: alta, edición de borrador, recepción, cancelación e historial.
+- [x] Listar lo que falte: conteos, traspasos, consumo por auto, alertas. Ver [Brecha de inventario](Brecha_Inventario.md).
+- [x] Actualizar el desglose, que daba el módulo de inventario por crear.
+- [x] Traspasos en `/inventory`: envío, detalle y recepción única, completa o parcial (faltante que regresa o se da como merma).
+- [x] Conteo físico en `/inventory`: abrir, captura a ciegas por partes, agregar lo no listado, terminar, aplicar y cancelar.
+
+**Probado (03-dic-2026):** eslint de los archivos tocados, `vite build` y navegador contra la API en el commit `de4f0a6` (copia sin cambios locales) con una base PostgreSQL desechable y datos de prueba. Compra de dos partidas, una con lote y caducidad: borrador, recepción, movimiento de entrada y existencia resultantes. Rechazo al recibir sin caducidad. Edición y cancelación de borrador. Merma, rechazo al cancelar la compra con existencia ya usada, reversa de la merma y cancelación de la compra. Saldo inicial, ajuste que suma, ajuste que resta y rechazo de salida sin existencia. Bloqueo, liberación y cambio de caducidad de un lote. Alerta de reorden. Usuario Supervisor: `/purchases` cerrado y recepción desde el historial. Inventario y formulario de compra a 375 px emulado sin desbordar la página.
+**No probado:** la base de datos habitual, la API con sus cambios locales sin commit, un teléfono físico, alerta de consumo pendiente (requiere Ventas), movimientos con varias partidas o con lote elegido a mano, filtros uno por uno, paginación con más de 20 renglones, conflictos de edición simultánea (409), usuario sin `productos.ver` o `catalogos.ver`, y el hover de cada botón (es el estilo global).
+
+**Probado, traspasos y conteo (03-dic-2026):** eslint de lo tocado, `vite build` y navegador contra la API en el commit `be96bf6` con una base PostgreSQL desechable. Traspaso de dos partidas (una con lote) enviado por el administrador y recibido por el Supervisor con una partida que regresa y otra en merma; existencia y movimientos correctos en ambos almacenes. Conteo abierto, guardado parcial y reabierto, producto no listado con lote nuevo, captura terminada, rechazo al aplicar quien capturó, aplicado por el Supervisor y existencia ajustada. Vista a ciegas y cancelación de un conteo. Detalle de conteo, lista y traspasos a 375 px emulado sin desbordar la página.
+**No probado en traspasos y conteo:** lote elegido a mano, empleado y observaciones, rechazo por existencia insuficiente, faltante gastado después del corte, conflicto de captura simultánea (409), filtros, paginación, formularios de envío, recepción y captura a 375 px, un teléfono físico, el hover de cada botón (es el estilo global) y el formulario de movimientos después de separar el selector de lote (solo eslint y build).
+
+**Falta en el front:** reabasto, autos posibles, diluciones, consumo y costo por auto.
+**Falta en el backend:** ver la sección 2 de [Brecha de inventario](Brecha_Inventario.md).
 
 ```text
 Sesión 5: inventario y compras.
