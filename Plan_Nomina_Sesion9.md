@@ -239,7 +239,7 @@ Leyes, decretos, Anexo 8 y comunicado de la UMA: texto extraído de los PDF o p�
 
 ## 8. Construido y pendiente (04-dic-2026)
 
-API en la rama `feat/nomina-calculo` y front en la rama `feat/nomina`. Los valores de §5 quedan sembrados como **pendientes de aprobar**; el impuesto sobre nómina y la prima de riesgo se capturan.
+API y front en `main`. Los valores de §5 quedan sembrados como **pendientes de aprobar**; el impuesto sobre nómina y la prima de riesgo se capturan.
 
 ### Endpoints nuevos (`/api/v1`)
 
