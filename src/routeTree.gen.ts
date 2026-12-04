@@ -18,12 +18,14 @@ import { Route as _authenticatedAuditSettingsRouteImport } from './routes/__auth
 import { Route as _authenticatedBenefitsRouteImport } from './routes/__authenticated/benefits'
 import { Route as _authenticatedCashFlowRouteImport } from './routes/__authenticated/cashFlow'
 import { Route as _authenticatedChangePasswordRouteImport } from './routes/__authenticated/changePassword'
+import { Route as _authenticatedCompanyRouteImport } from './routes/__authenticated/company'
 import { Route as _authenticatedControlCostsRouteImport } from './routes/__authenticated/controlCosts'
 import { Route as _authenticatedEmployeeAttendenceRouteImport } from './routes/__authenticated/employeeAttendence'
 import { Route as _authenticatedEmployeeFilesRouteImport } from './routes/__authenticated/employeeFiles'
 import { Route as _authenticatedGeneralDashboardRouteImport } from './routes/__authenticated/generalDashboard'
 import { Route as _authenticatedHomePageRouteImport } from './routes/__authenticated/homePage'
 import { Route as _authenticatedInventoryRouteImport } from './routes/__authenticated/inventory'
+import { Route as _authenticatedInvoicesRouteImport } from './routes/__authenticated/invoices'
 import { Route as _authenticatedPayrollCalculateRouteImport } from './routes/__authenticated/payrollCalculate'
 import { Route as _authenticatedPayrollSettingsRouteImport } from './routes/__authenticated/payrollSettings'
 import { Route as _authenticatedPermissionsSettingsRouteImport } from './routes/__authenticated/permissionsSettings'
@@ -43,6 +45,9 @@ import { Route as _publicRegisterRouteImport } from './routes/__public/register'
 import { Route as _publicResetPasswordRouteImport } from './routes/__public/resetPassword'
 import { Route as _authenticatedCatalogsIndexRouteImport } from './routes/__authenticated/catalogs.index'
 import { Route as _authenticatedCatalogsCatalogKeyRouteImport } from './routes/__authenticated/catalogs.$catalogKey'
+import { Route as _authenticatedOrdersIndexRouteImport } from './routes/__authenticated/orders.index'
+import { Route as _authenticatedOrdersBoardRouteImport } from './routes/__authenticated/orders.board'
+import { Route as _authenticatedOrdersInspectionRouteImport } from './routes/__authenticated/orders.inspection'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -91,6 +96,11 @@ const _authenticatedChangePasswordRoute =
     path: '/changePassword',
     getParentRoute: () => _authenticatedRoute,
   } as any)
+const _authenticatedCompanyRoute = _authenticatedCompanyRouteImport.update({
+  id: '/company',
+  path: '/company',
+  getParentRoute: () => _authenticatedRoute,
+} as any)
 const _authenticatedControlCostsRoute =
   _authenticatedControlCostsRouteImport.update({
     id: '/controlCosts',
@@ -123,6 +133,11 @@ const _authenticatedHomePageRoute = _authenticatedHomePageRouteImport.update({
 const _authenticatedInventoryRoute = _authenticatedInventoryRouteImport.update({
   id: '/inventory',
   path: '/inventory',
+  getParentRoute: () => _authenticatedRoute,
+} as any)
+const _authenticatedInvoicesRoute = _authenticatedInvoicesRouteImport.update({
+  id: '/invoices',
+  path: '/invoices',
   getParentRoute: () => _authenticatedRoute,
 } as any)
 const _authenticatedPayrollCalculateRoute =
@@ -233,6 +248,24 @@ const _authenticatedCatalogsCatalogKeyRoute =
     path: '/catalogs/$catalogKey',
     getParentRoute: () => _authenticatedRoute,
   } as any)
+const _authenticatedOrdersIndexRoute =
+  _authenticatedOrdersIndexRouteImport.update({
+    id: '/orders/',
+    path: '/orders/',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
+const _authenticatedOrdersBoardRoute =
+  _authenticatedOrdersBoardRouteImport.update({
+    id: '/orders/board',
+    path: '/orders/board',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
+const _authenticatedOrdersInspectionRoute =
+  _authenticatedOrdersInspectionRouteImport.update({
+    id: '/orders/inspection',
+    path: '/orders/inspection',
+    getParentRoute: () => _authenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -242,12 +275,14 @@ export interface FileRoutesByFullPath {
   '/benefits': typeof _authenticatedBenefitsRoute
   '/cashFlow': typeof _authenticatedCashFlowRoute
   '/changePassword': typeof _authenticatedChangePasswordRoute
+  '/company': typeof _authenticatedCompanyRoute
   '/controlCosts': typeof _authenticatedControlCostsRoute
   '/employeeAttendence': typeof _authenticatedEmployeeAttendenceRoute
   '/employeeFiles': typeof _authenticatedEmployeeFilesRoute
   '/generalDashboard': typeof _authenticatedGeneralDashboardRoute
   '/homePage': typeof _authenticatedHomePageRoute
   '/inventory': typeof _authenticatedInventoryRoute
+  '/invoices': typeof _authenticatedInvoicesRoute
   '/payrollCalculate': typeof _authenticatedPayrollCalculateRoute
   '/payrollSettings': typeof _authenticatedPayrollSettingsRoute
   '/permissionsSettings': typeof _authenticatedPermissionsSettingsRoute
@@ -266,7 +301,10 @@ export interface FileRoutesByFullPath {
   '/register': typeof _publicRegisterRoute
   '/resetPassword': typeof _publicResetPasswordRoute
   '/catalogs/$catalogKey': typeof _authenticatedCatalogsCatalogKeyRoute
+  '/orders/board': typeof _authenticatedOrdersBoardRoute
+  '/orders/inspection': typeof _authenticatedOrdersInspectionRoute
   '/catalogs/': typeof _authenticatedCatalogsIndexRoute
+  '/orders/': typeof _authenticatedOrdersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -276,12 +314,14 @@ export interface FileRoutesByTo {
   '/benefits': typeof _authenticatedBenefitsRoute
   '/cashFlow': typeof _authenticatedCashFlowRoute
   '/changePassword': typeof _authenticatedChangePasswordRoute
+  '/company': typeof _authenticatedCompanyRoute
   '/controlCosts': typeof _authenticatedControlCostsRoute
   '/employeeAttendence': typeof _authenticatedEmployeeAttendenceRoute
   '/employeeFiles': typeof _authenticatedEmployeeFilesRoute
   '/generalDashboard': typeof _authenticatedGeneralDashboardRoute
   '/homePage': typeof _authenticatedHomePageRoute
   '/inventory': typeof _authenticatedInventoryRoute
+  '/invoices': typeof _authenticatedInvoicesRoute
   '/payrollCalculate': typeof _authenticatedPayrollCalculateRoute
   '/payrollSettings': typeof _authenticatedPayrollSettingsRoute
   '/permissionsSettings': typeof _authenticatedPermissionsSettingsRoute
@@ -300,7 +340,10 @@ export interface FileRoutesByTo {
   '/register': typeof _publicRegisterRoute
   '/resetPassword': typeof _publicResetPasswordRoute
   '/catalogs/$catalogKey': typeof _authenticatedCatalogsCatalogKeyRoute
+  '/orders/board': typeof _authenticatedOrdersBoardRoute
+  '/orders/inspection': typeof _authenticatedOrdersInspectionRoute
   '/catalogs': typeof _authenticatedCatalogsIndexRoute
+  '/orders': typeof _authenticatedOrdersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -313,12 +356,14 @@ export interface FileRoutesById {
   '/__authenticated/benefits': typeof _authenticatedBenefitsRoute
   '/__authenticated/cashFlow': typeof _authenticatedCashFlowRoute
   '/__authenticated/changePassword': typeof _authenticatedChangePasswordRoute
+  '/__authenticated/company': typeof _authenticatedCompanyRoute
   '/__authenticated/controlCosts': typeof _authenticatedControlCostsRoute
   '/__authenticated/employeeAttendence': typeof _authenticatedEmployeeAttendenceRoute
   '/__authenticated/employeeFiles': typeof _authenticatedEmployeeFilesRoute
   '/__authenticated/generalDashboard': typeof _authenticatedGeneralDashboardRoute
   '/__authenticated/homePage': typeof _authenticatedHomePageRoute
   '/__authenticated/inventory': typeof _authenticatedInventoryRoute
+  '/__authenticated/invoices': typeof _authenticatedInvoicesRoute
   '/__authenticated/payrollCalculate': typeof _authenticatedPayrollCalculateRoute
   '/__authenticated/payrollSettings': typeof _authenticatedPayrollSettingsRoute
   '/__authenticated/permissionsSettings': typeof _authenticatedPermissionsSettingsRoute
@@ -337,7 +382,10 @@ export interface FileRoutesById {
   '/__public/register': typeof _publicRegisterRoute
   '/__public/resetPassword': typeof _publicResetPasswordRoute
   '/__authenticated/catalogs/$catalogKey': typeof _authenticatedCatalogsCatalogKeyRoute
+  '/__authenticated/orders/board': typeof _authenticatedOrdersBoardRoute
+  '/__authenticated/orders/inspection': typeof _authenticatedOrdersInspectionRoute
   '/__authenticated/catalogs/': typeof _authenticatedCatalogsIndexRoute
+  '/__authenticated/orders/': typeof _authenticatedOrdersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -349,12 +397,14 @@ export interface FileRouteTypes {
     | '/benefits'
     | '/cashFlow'
     | '/changePassword'
+    | '/company'
     | '/controlCosts'
     | '/employeeAttendence'
     | '/employeeFiles'
     | '/generalDashboard'
     | '/homePage'
     | '/inventory'
+    | '/invoices'
     | '/payrollCalculate'
     | '/payrollSettings'
     | '/permissionsSettings'
@@ -373,7 +423,10 @@ export interface FileRouteTypes {
     | '/register'
     | '/resetPassword'
     | '/catalogs/$catalogKey'
+    | '/orders/board'
+    | '/orders/inspection'
     | '/catalogs/'
+    | '/orders/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -383,12 +436,14 @@ export interface FileRouteTypes {
     | '/benefits'
     | '/cashFlow'
     | '/changePassword'
+    | '/company'
     | '/controlCosts'
     | '/employeeAttendence'
     | '/employeeFiles'
     | '/generalDashboard'
     | '/homePage'
     | '/inventory'
+    | '/invoices'
     | '/payrollCalculate'
     | '/payrollSettings'
     | '/permissionsSettings'
@@ -407,7 +462,10 @@ export interface FileRouteTypes {
     | '/register'
     | '/resetPassword'
     | '/catalogs/$catalogKey'
+    | '/orders/board'
+    | '/orders/inspection'
     | '/catalogs'
+    | '/orders'
   id:
     | '__root__'
     | '/'
@@ -419,12 +477,14 @@ export interface FileRouteTypes {
     | '/__authenticated/benefits'
     | '/__authenticated/cashFlow'
     | '/__authenticated/changePassword'
+    | '/__authenticated/company'
     | '/__authenticated/controlCosts'
     | '/__authenticated/employeeAttendence'
     | '/__authenticated/employeeFiles'
     | '/__authenticated/generalDashboard'
     | '/__authenticated/homePage'
     | '/__authenticated/inventory'
+    | '/__authenticated/invoices'
     | '/__authenticated/payrollCalculate'
     | '/__authenticated/payrollSettings'
     | '/__authenticated/permissionsSettings'
@@ -443,7 +503,10 @@ export interface FileRouteTypes {
     | '/__public/register'
     | '/__public/resetPassword'
     | '/__authenticated/catalogs/$catalogKey'
+    | '/__authenticated/orders/board'
+    | '/__authenticated/orders/inspection'
     | '/__authenticated/catalogs/'
+    | '/__authenticated/orders/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -517,6 +580,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof _authenticatedChangePasswordRouteImport
       parentRoute: typeof _authenticatedRoute
     }
+    '/__authenticated/company': {
+      id: '/__authenticated/company'
+      path: '/company'
+      fullPath: '/company'
+      preLoaderRoute: typeof _authenticatedCompanyRouteImport
+      parentRoute: typeof _authenticatedRoute
+    }
     '/__authenticated/controlCosts': {
       id: '/__authenticated/controlCosts'
       path: '/controlCosts'
@@ -557,6 +627,13 @@ declare module '@tanstack/react-router' {
       path: '/inventory'
       fullPath: '/inventory'
       preLoaderRoute: typeof _authenticatedInventoryRouteImport
+      parentRoute: typeof _authenticatedRoute
+    }
+    '/__authenticated/invoices': {
+      id: '/__authenticated/invoices'
+      path: '/invoices'
+      fullPath: '/invoices'
+      preLoaderRoute: typeof _authenticatedInvoicesRouteImport
       parentRoute: typeof _authenticatedRoute
     }
     '/__authenticated/payrollCalculate': {
@@ -692,6 +769,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof _authenticatedCatalogsCatalogKeyRouteImport
       parentRoute: typeof _authenticatedRoute
     }
+    '/__authenticated/orders/': {
+      id: '/__authenticated/orders/'
+      path: '/orders'
+      fullPath: '/orders/'
+      preLoaderRoute: typeof _authenticatedOrdersIndexRouteImport
+      parentRoute: typeof _authenticatedRoute
+    }
+    '/__authenticated/orders/board': {
+      id: '/__authenticated/orders/board'
+      path: '/orders/board'
+      fullPath: '/orders/board'
+      preLoaderRoute: typeof _authenticatedOrdersBoardRouteImport
+      parentRoute: typeof _authenticatedRoute
+    }
+    '/__authenticated/orders/inspection': {
+      id: '/__authenticated/orders/inspection'
+      path: '/orders/inspection'
+      fullPath: '/orders/inspection'
+      preLoaderRoute: typeof _authenticatedOrdersInspectionRouteImport
+      parentRoute: typeof _authenticatedRoute
+    }
   }
 }
 
@@ -702,12 +800,14 @@ interface _authenticatedRouteChildren {
   _authenticatedBenefitsRoute: typeof _authenticatedBenefitsRoute
   _authenticatedCashFlowRoute: typeof _authenticatedCashFlowRoute
   _authenticatedChangePasswordRoute: typeof _authenticatedChangePasswordRoute
+  _authenticatedCompanyRoute: typeof _authenticatedCompanyRoute
   _authenticatedControlCostsRoute: typeof _authenticatedControlCostsRoute
   _authenticatedEmployeeAttendenceRoute: typeof _authenticatedEmployeeAttendenceRoute
   _authenticatedEmployeeFilesRoute: typeof _authenticatedEmployeeFilesRoute
   _authenticatedGeneralDashboardRoute: typeof _authenticatedGeneralDashboardRoute
   _authenticatedHomePageRoute: typeof _authenticatedHomePageRoute
   _authenticatedInventoryRoute: typeof _authenticatedInventoryRoute
+  _authenticatedInvoicesRoute: typeof _authenticatedInvoicesRoute
   _authenticatedPayrollCalculateRoute: typeof _authenticatedPayrollCalculateRoute
   _authenticatedPayrollSettingsRoute: typeof _authenticatedPayrollSettingsRoute
   _authenticatedPermissionsSettingsRoute: typeof _authenticatedPermissionsSettingsRoute
@@ -722,7 +822,10 @@ interface _authenticatedRouteChildren {
   _authenticatedUnauthorizedRoute: typeof _authenticatedUnauthorizedRoute
   _authenticatedUsersSettingsRoute: typeof _authenticatedUsersSettingsRoute
   _authenticatedCatalogsCatalogKeyRoute: typeof _authenticatedCatalogsCatalogKeyRoute
+  _authenticatedOrdersBoardRoute: typeof _authenticatedOrdersBoardRoute
+  _authenticatedOrdersInspectionRoute: typeof _authenticatedOrdersInspectionRoute
   _authenticatedCatalogsIndexRoute: typeof _authenticatedCatalogsIndexRoute
+  _authenticatedOrdersIndexRoute: typeof _authenticatedOrdersIndexRoute
 }
 
 const _authenticatedRouteChildren: _authenticatedRouteChildren = {
@@ -732,12 +835,14 @@ const _authenticatedRouteChildren: _authenticatedRouteChildren = {
   _authenticatedBenefitsRoute: _authenticatedBenefitsRoute,
   _authenticatedCashFlowRoute: _authenticatedCashFlowRoute,
   _authenticatedChangePasswordRoute: _authenticatedChangePasswordRoute,
+  _authenticatedCompanyRoute: _authenticatedCompanyRoute,
   _authenticatedControlCostsRoute: _authenticatedControlCostsRoute,
   _authenticatedEmployeeAttendenceRoute: _authenticatedEmployeeAttendenceRoute,
   _authenticatedEmployeeFilesRoute: _authenticatedEmployeeFilesRoute,
   _authenticatedGeneralDashboardRoute: _authenticatedGeneralDashboardRoute,
   _authenticatedHomePageRoute: _authenticatedHomePageRoute,
   _authenticatedInventoryRoute: _authenticatedInventoryRoute,
+  _authenticatedInvoicesRoute: _authenticatedInvoicesRoute,
   _authenticatedPayrollCalculateRoute: _authenticatedPayrollCalculateRoute,
   _authenticatedPayrollSettingsRoute: _authenticatedPayrollSettingsRoute,
   _authenticatedPermissionsSettingsRoute:
@@ -755,7 +860,10 @@ const _authenticatedRouteChildren: _authenticatedRouteChildren = {
   _authenticatedUnauthorizedRoute: _authenticatedUnauthorizedRoute,
   _authenticatedUsersSettingsRoute: _authenticatedUsersSettingsRoute,
   _authenticatedCatalogsCatalogKeyRoute: _authenticatedCatalogsCatalogKeyRoute,
+  _authenticatedOrdersBoardRoute: _authenticatedOrdersBoardRoute,
+  _authenticatedOrdersInspectionRoute: _authenticatedOrdersInspectionRoute,
   _authenticatedCatalogsIndexRoute: _authenticatedCatalogsIndexRoute,
+  _authenticatedOrdersIndexRoute: _authenticatedOrdersIndexRoute,
 }
 
 const _authenticatedRouteWithChildren = _authenticatedRoute._addFileChildren(

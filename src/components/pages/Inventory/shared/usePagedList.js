@@ -1,13 +1,13 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 
-/** Listado paginado de inventario: filtros y página. Todo cuelga de ['inventory'] para refrescarse junto. */
-export default function usePagedList(key, fetcher, emptyFilters) {
+/** Listado paginado: filtros y página. Todo lo de un `scope` (el módulo) se refresca junto. */
+export default function usePagedList(key, fetcher, emptyFilters, scope = 'inventory') {
   const [filters, setFilters] = useState(emptyFilters)
   const [page, setPage] = useState(1)
   const query = { ...filters, page, pageSize: 20 }
   const list = useQuery({
-    queryKey: ['inventory', key, query],
+    queryKey: [scope, key, query],
     queryFn: () => fetcher(query),
     placeholderData: keepPreviousData,
   })

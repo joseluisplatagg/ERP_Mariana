@@ -6,7 +6,8 @@ import { faHouse, faMoneyBill1Wave, faStopwatch, faCarCrash
   ,faAddressBook, faUsers, faDiceD6, faRightFromBracket
   ,faPersonCirclePlus, faFileInvoice, faSquareMinus, faSquarePlus, faMoneyCheckDollar
   ,faSackDollar, faFilterCircleDollar, faClock, faChartLine, faReceipt,
-  faCirclePlus, faBoxesStacked ,faCashRegister, faList, faKey, faClipboardList
+  faCirclePlus, faBoxesStacked ,faCashRegister, faList, faKey, faClipboardList, faBuilding, faFileInvoiceDollar
+  , faCarSide, faClipboardCheck, faTableColumns
 } from '@fortawesome/free-solid-svg-icons';
 import { canOpen } from '../../access/permissions'
 import { logout } from '../../api/auth'
@@ -41,6 +42,7 @@ export function Sidebar({ isOpen, setIsOpen }) {
       isDropdown: true,
       submenu: [
         { to: '/accountingModule', label: ' Contabilidad General', icon: faFileInvoice},
+        { to: '/invoices', label: ' Facturación', icon: faFileInvoiceDollar},
         { to: '/accountPerPay', label: ' Cuentas por Pagar', icon: faCashRegister },
         { to: '/cashFlow', label: ' Flujo de efectivo', icon: faSackDollar },
         { to: '/controlCosts', label: ' Control y costos', icon: faFilterCircleDollar }
@@ -52,6 +54,15 @@ export function Sidebar({ isOpen, setIsOpen }) {
       submenu: [
         { to: '/sales', label: ' Crear Venta', icon: faCirclePlus},
         { to: '/salesHistory', label: ' Historial de Ventas', icon: faFileInvoice},
+      ]
+    },
+    { 
+      label: ' Órdenes de servicio', 
+      isDropdown: true,
+      submenu: [
+        { to: '/orders', label: ' Alta de órdenes', icon: faCarSide },
+        { to: '/orders/inspection', label: ' Recepción y entrega', icon: faClipboardCheck },
+        { to: '/orders/board', label: ' Tablero de piso', icon: faTableColumns },
       ]
     },
     { 
@@ -82,6 +93,7 @@ export function Sidebar({ isOpen, setIsOpen }) {
       isDropdown: true,
       submenu: [
         { to: '/catalogs', label: ' Catálogos', icon: faList },
+        { to: '/company', label: ' Datos de la Empresa', icon: faBuilding },
         { to: '/usersSettings', label: ' Usuarios', icon: faUsers },
         { to: '/permissionsSettings', label: ' Roles y Permisos', icon: faDiceD6 },
         { to: '/auditSettings', label: ' Auditoría', icon: faClipboardList },

@@ -13,13 +13,13 @@ export const catalogApi = (path) => ({
   action: (id, name) => apiClient.post(`/${path}/${id}/${name}`),
 });
 
-/** Todos los registros, para listas de selección. */
-export async function fetchAll(path) {
+/** Todos los registros de un listado paginado, recorriendo sus páginas. */
+export async function fetchAll(path, query) {
   const items = [];
   let page = 1;
   let data;
   do {
-    data = await apiClient.get(`/${path}`, { query: { page, pageSize: PAGE_SIZE_MAX } });
+    data = await apiClient.get(`/${path}`, { query: { ...query, page, pageSize: PAGE_SIZE_MAX } });
     items.push(...data.items);
     page += 1;
   } while (data.hasNextPage);

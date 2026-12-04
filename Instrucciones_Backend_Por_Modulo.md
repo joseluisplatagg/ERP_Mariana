@@ -197,6 +197,8 @@ Por definir con el contador:
 
 **Diseño:** `ven.caja_turno`, `ven.venta`, `ven.venta_detalle`, `ven.venta_pago` en [bd/02_ven_sales.sql](bd/02_ven_sales.sql)
 
+**Contratos detallados:** [Especificacion_Backend_Ventas.md](Especificacion_Backend_Ventas.md); donde difiera de esta lista, rige la especificación.
+
 1. Generar el módulo `Sales` (`--schema ven --permission ventas`).
 2. Ampliar el directorio de catálogos con precio (lista general), impuesto y servicio.
 3. Endpoints: `cash-shifts` (abrir, cerrar, consultar), `public-sales` (crear, consultar, cancelar con motivo).
@@ -249,6 +251,8 @@ Por definir con el contador:
 
 **Diseño:** [bd/06_fac_ampliacion.sql](bd/06_fac_ampliacion.sql)
 
+**Instrucciones detalladas:** [Instrucciones_Backend_Facturacion_Cobranza.md](Instrucciones_Backend_Facturacion_Cobranza.md); donde difieran de esta lista, rigen las detalladas.
+
 1. Facturar desde órdenes y ventas: por orden o consolidada (semanal, quincenal, mensual), desglose de paquetes y orden de compra.
 2. Integrar un **PAC** detrás de una interfaz: timbrado, cancelación con motivo SAT, XML y PDF. Hoy la emisión recibe el UUID como dato externo.
 3. CFDI global de ventas al público.
@@ -283,6 +287,8 @@ Por definir con el contador:
 ## Paso 7. Expenses
 
 **Diseño:** [bd/04_gas_expenses.sql](bd/04_gas_expenses.sql)
+
+**Instrucciones detalladas:** entrega C de [Instrucciones_Backend_Facturacion_Cobranza.md](Instrucciones_Backend_Facturacion_Cobranza.md).
 
 1. Generar el módulo (`--schema gas --permission gastos`).
 2. Endpoints: `expense-categories`, `received-documents`, `received-documents/import-xml`, `expense-payments`, `accounts-payable`.
